@@ -48,6 +48,7 @@ svg.i{width:20px;height:20px;flex:none}
   <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1 .8-1 1.5v.5"/></g><circle cx="12" cy="16.9" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5.5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-deep" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M5 4.8h14a1.6 1.6 0 0 1 1.6 1.6v8.8a1.6 1.6 0 0 1-1.6 1.6h-8.6l-4.6 3.6v-3.6H5a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 5 4.8z"/><circle cx="8.4" cy="10.8" r="1.2" fill="currentColor"/><circle cx="12" cy="10.8" r="1.2" fill="currentColor"/><circle cx="15.6" cy="10.8" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13.5M13 6l6 6-6 6"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
   <symbol id="i-again" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 7h3.4c2.4 0 3.7 1.2 4.9 3.5l1.1 2.1c1.2 2.3 2.5 3.4 4.9 3.4H20M17.3 13.4 20 16l-2.7 2.6M4 17h3.4c1.4 0 2.3-.4 3.1-1.1M20 7h-1.7c-1.4 0-2.3.4-3.1 1.1M17.3 4.4 20 7l-2.7 2.6"/></symbol>
 </svg>
@@ -250,39 +251,113 @@ svg.i{width:20px;height:20px;flex:none}
 .panel{background:#3a1529;width:min(560px,100%);max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0009;animation:up .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @media(min-width:600px){.sheet{align-items:center}.panel{border-radius:24px;padding:26px}}
-.panel h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 12px;color:var(--paper)}
-.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin-bottom:10px}
-.prow>i{width:36px;height:36px;border-radius:50%;background:var(--pc);display:block}
-.prow input{font:inherit;font-size:16px;color:var(--ink);background:#ffffff12;border:1.5px solid #ffffff38;border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
-.prow input::placeholder{color:#d9a9ba}
+.panel h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 6px;color:var(--paper)}
+.panel .sub2{font-size:15px;color:var(--mute);margin:0 0 18px}
+.pl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:10px;padding:12px;border-radius:18px;background:#ffffff0b;border:1px solid #ffffff14;margin-bottom:10px}
+.pl .av{align-self:center;width:48px;height:48px;border-radius:50%;background:var(--pc);color:#2a0d1a;display:grid;place-items:center;font:400 23px/1 Lalezar,sans-serif;font-style:normal;padding-top:3px}
+.plf{display:grid;gap:5px}
+.plf label{font-size:13px;font-weight:600;color:var(--mute)}
+.plf input{font:inherit;font-size:16px;color:var(--ink);background:#ffffff12;border:1.5px solid #ffffff38;border-radius:12px;padding:9px 12px;min-height:46px;width:100%}
+.plf input::placeholder{color:#c99aab}
 .seg{display:flex;border:1.5px solid #ffffff38;border-radius:12px;overflow:hidden}
-.seg button{border:0;background:none;padding:0 14px;min-height:44px;font-size:15px}
+.seg button{border:0;background:none;padding:0 14px;min-height:43px;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--paper);color:var(--wine);font-weight:600}
-.note{font-size:14px;color:var(--mute);margin:2px 0 18px}
-.rules{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:9px}
-.rules li{padding-inline-start:20px;position:relative;font-size:15px;color:#f6dbe3}
-.rules li::before{content:"";position:absolute;inset-inline-start:3px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.vs{display:flex;align-items:center;gap:10px;margin:-2px 0 8px;color:var(--mute);font-size:13px}
+.vs::before,.vs::after{content:"";flex:1;height:1px;background:#ffffff1c}
+.note{font-size:14px;color:var(--mute);margin:8px 0 18px}
 .pbtns{display:flex;gap:10px;flex-wrap:wrap}
 .pbtns .btn{flex:1 1 auto}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="panel">
     <h2 id="shT">مين بيلعب؟</h2>
-    <div class="prow"><i style="--pc:#ff8fa8"></i><input id="p0n" maxlength="18" placeholder="اسم اللاعب الأول" aria-label="اسم اللاعب الأول" autocomplete="off"><div class="seg" data-p="0"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
-    <div class="prow"><i style="--pc:#c3b3ff"></i><input id="p1n" maxlength="18" placeholder="اسم اللاعب التاني" aria-label="اسم اللاعب التاني" autocomplete="off"><div class="seg" data-p="1"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
-    <p class="note">الأسئلة بتتكتب لوحدها بصيغة الولد أو البنت حسب اللي بيجاوب.</p>
-    <h2>القواعد</h2>
-    <ul class="rules">
-      <li>اللي عليه الدور يسحب الكارت ويقراه بصوت عالي للتاني، والتاني يجاوب.</li>
-      <li>مفيش إجابة غلط، بس مفيش كدب. واسمع للآخر من غير مقاطعة.</li>
-      <li>مش عايز تجاوب؟ اضغط «مش هجاوب» وخد كارت جرأة بداله.</li>
-      <li>رفضت الجرأة كمان؟ التاني يسألك أي سؤال يختاره، ولازم تجاوب.</li>
-      <li>«عمّق» بيطلعلك سؤال متابعة عشان الكلام يفضل مفتوح. اضغطه أكتر من مرة.</li>
-      <li>تقدر تقفل أي نوع كروت من المربعات اللي فوق.</li>
-    </ul>
-    <div class="pbtns"><button class="btn main" id="okBtn" type="button">يلا نلعب</button><button class="btn" id="resetBtn" type="button"><svg><use href="#i-again"/></svg>دور جديد</button></div>
+    <p class="sub2">اكتبوا أساميكم، وكل واحد يختار ولد ولا بنت.</p>
+    <div class="pl"><i class="av" id="av0" style="--pc:#ff8fa8">١</i><div class="plf"><label for="p0n">أنا</label><input id="p0n" maxlength="18" placeholder="اسمك" autocomplete="off" enterkeyhint="next"></div><div class="seg" data-p="0" role="group" aria-label="أنا ولد ولا بنت"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
+    <p class="vs">قدام</p>
+    <div class="pl"><i class="av" id="av1" style="--pc:#c3b3ff">٢</i><div class="plf"><label for="p1n">الشريك</label><input id="p1n" maxlength="18" placeholder="اسم اللي قدامك" autocomplete="off" enterkeyhint="done"></div><div class="seg" data-p="1" role="group" aria-label="الشريك ولد ولا بنت"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
+    <p class="note">الأسئلة بتتكتب لوحدها بصيغة الولد أو البنت حسب اللي بيجاوب، و«أنا» هو اللي بيبدأ في كل دور جديد.</p>
+    <div class="pbtns"><button class="btn main" id="okBtn" type="button">تمام</button></div>
   </div>
 </div>
+
+<style>
+.page{position:fixed;inset:0;z-index:8;background:var(--table);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;visibility:hidden;transform:translateX(-100%);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s linear .35s}
+.page.open{visibility:visible;transform:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.ptop{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:#2a1221;border-bottom:1px solid #ffffff12}
+.ptop h2{font:400 28px/1 Lalezar,sans-serif;margin:0;color:var(--paper);padding-top:4px}
+.pbody{max-width:640px;margin:0 auto;padding:8px max(18px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.hero{margin:8px 0 6px}
+.hero svg{width:100%;height:auto;display:block;max-height:170px}
+.lead{font-size:17px;line-height:1.65;color:#f6dbe3;margin:0 0 6px;text-wrap:balance}
+.pbody h3{font:400 23px/1.1 Lalezar,sans-serif;color:var(--paper);margin:28px 0 12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff14}
+.steps .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 28%,transparent);color:color-mix(in srgb,var(--c) 60%,#fff)}
+.steps .ic svg{width:22px;height:22px}
+.steps b{display:block;font-weight:600;font-size:16px;color:var(--paper);line-height:1.4}
+.steps span{display:block;font-size:15px;color:#e7c3cf;line-height:1.55}
+.steps em{font-style:normal;color:var(--paper);font-weight:600}
+.pact{list-style:none;margin:0;padding:16px;display:grid;gap:10px;border-radius:18px;background:var(--paper);color:#3a1a2a}
+.pact li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:16px;font-weight:500;line-height:1.5}
+.pact svg{width:18px;height:18px;color:#e2546e;margin-top:3px}
+.pbody>.btn{width:100%;margin-top:26px}
+</style>
+<section class="page" id="rules" role="dialog" aria-modal="true" aria-labelledby="rT" aria-hidden="true">
+  <header class="ptop">
+    <button class="ib" id="rulesBack" type="button" aria-label="رجوع"><svg class="i"><use href="#i-back"/></svg></button>
+    <h2 id="rT">إزاي نلعب؟</h2>
+  </header>
+  <div class="pbody">
+    <figure class="hero" aria-hidden="true">
+      <svg viewBox="0 0 340 150">
+        <path d="M96 74Q118 36 140 50" fill="none" stroke="#c3b3ff" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+        <path d="M244 74Q222 36 200 50" fill="none" stroke="#ff8fa8" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+        <circle cx="62" cy="92" r="34" fill="#c3b3ff"/><circle cx="62" cy="80" r="11" fill="#2a0d1a" opacity=".85"/><path d="M42 116Q42 96 62 96Q82 96 82 116Z" fill="#2a0d1a" opacity=".85"/>
+        <circle cx="278" cy="92" r="34" fill="#ff8fa8"/><circle cx="278" cy="80" r="11" fill="#2a0d1a" opacity=".85"/><path d="M258 116Q258 96 278 96Q298 96 298 116Z" fill="#2a0d1a" opacity=".85"/>
+        <g transform="rotate(-8 170 78)"><rect x="137" y="26" width="72" height="102" rx="10" fill="#6a1b3a"/></g>
+        <g transform="rotate(5 170 76)">
+          <rect x="134" y="22" width="72" height="102" rx="10" fill="#fffaf2"/>
+          <rect x="140" y="28" width="60" height="44" rx="6" fill="#e2546e"/>
+          <path d="M170 63C160 56 155 51 155 45C155 41 158 38 162 38C166 38 168 40 170 43C172 40 174 38 178 38C182 38 185 41 185 45C185 51 180 56 170 63Z" fill="#fff4f1"/>
+          <rect x="146" y="82" width="48" height="5" rx="2.5" fill="#2a1620" opacity=".75"/>
+          <rect x="152" y="92" width="36" height="5" rx="2.5" fill="#2a1620" opacity=".75"/>
+          <rect x="146" y="108" width="48" height="1" fill="#e2546e" opacity=".5"/>
+        </g>
+        <path d="M120 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd6e1"/><path d="M226 120l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#ffd6e1"/><path d="M232 18l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#c3b3ff"/>
+      </svg>
+    </figure>
+    <p class="lead">لعبة كروت لاتنين. كل كارت سؤال أو تحدّي يفتح كلام حقيقي بينكم، ومفيش فايز ولا خسران.</p>
+
+    <h3>الدور بيمشي كده</h3>
+    <ol class="steps">
+      <li style="--c:#ff8fa8"><span class="ic"><svg><use href="#i-e"/></svg></span><div><b>اسحب الكارت</b><span>اللي عليه الدور يدوس على الكارت المقلوب، ويقراه بصوت عالي للتاني.</span></div></li>
+      <li style="--c:#e2546e"><span class="ic"><svg><use href="#i-f"/></svg></span><div><b>التاني يجاوب بصراحة</b><span>الأسئلة بتتكتب بصيغة اللي بيجاوب، ولد أو بنت، فاقراها زي ما هي.</span></div></li>
+      <li style="--c:#c3b3ff"><span class="ic"><svg><use href="#i-deep"/></svg></span><div><b>عايزين تكملوا الكلام؟</b><span>دوس <em>عمّق</em> وهيطلعلكم سؤال متابعة. تقدر تدوسه كذا مرة.</span></div></li>
+      <li style="--c:#f26430"><span class="ic"><svg><use href="#i-d"/></svg></span><div><b>مش عايز تجاوب؟</b><span>دوس <em>مش هجاوب</em>، والسؤال هيتبدل بكارت جرأة لازم تعمله.</span></div></li>
+      <li style="--c:#f26430"><span class="ic"><svg><use href="#i-x"/></svg></span><div><b>ورفضت الجرأة كمان؟</b><span>يبقى عقاب: التاني يسألك أي سؤال على مزاجه، ولازم تجاوب.</span></div></li>
+      <li style="--c:#fffaf2"><span class="ic"><svg><use href="#i-next"/></svg></span><div><b>اللي بعده</b><span>الكارت بيتشال والدور بيتبدل، فاللي جاوب هو اللي يسحب المرة الجاية.</span></div></li>
+    </ol>
+
+    <h3>أنواع الكروت</h3>
+    <ol class="steps" id="kinds"></ol>
+
+    <h3>زراير هتحتاجها</h3>
+    <ol class="steps">
+      <li style="--c:#c3b3ff"><span class="ic"><svg><use href="#i-users"/></svg></span><div><b>مين بيلعب؟</b><span>تكتبوا أساميكم وكل واحد يختار ولد ولا بنت. ودوسك على الشريط اللي فيه دور مين بيفتحها برضه.</span></div></li>
+      <li style="--c:#ff8fa8"><span class="ic"><svg><use href="#i-again"/></svg></span><div><b>دور جديد</b><span>كل الكروت اللي اتسحبت بترجع مكانها وتتخلط، والدور يبدأ من الأول.</span></div></li>
+      <li style="--c:#23978a"><span class="ic"><svg><use href="#i-m"/></svg></span><div><b>المربعات اللي فوق</b><span>دوس على أي نوع عشان تقفله أو تفتحه، والرقم اللي فيه هو الكروت اللي فاضلة منه.</span></div></li>
+    </ol>
+
+    <h3>اتفاق بينكم</h3>
+    <ul class="pact">
+      <li><svg><use href="#i-f"/></svg>مفيش إجابة غلط، بس مفيش كدب.</li>
+      <li><svg><use href="#i-f"/></svg>اسمع للآخر من غير مقاطعة ولا حكم.</li>
+      <li><svg><use href="#i-f"/></svg>اللي يتقال هنا يفضل بينكم.</li>
+      <li><svg><use href="#i-f"/></svg>الموبايل على الترابيزة، والعين في العين.</li>
+    </ul>
+    <button class="btn main" id="rulesGo" type="button">يلا نلعب</button>
+  </div>
+</section>
 
 <style>
 .ask .panel{text-align:center}
@@ -440,6 +515,7 @@ const FU=[
 const PEN='رفضت الجرأة؟ يبقى @A [يسألك|تسألك] أي سؤال على [مزاجه|مزاجها]، و{لازم تجاوب|لازم تجاوبي} بصراحة.';
 const TIPS=['اسمع للآخر من غير مقاطعة.','مفيش إجابة غلط… بس مفيش كدب.','دوس «عمّق» عشان الكلام ميقفش.','اللي يرفض يجاوب… ياخد جرأة.','الموبايل على الترابيزة، والعين في العين.','خدوا وقتكم، مفيش استعجال.'];
 const PC=['#ff8fa8','#c3b3ff'];
+const KD={f:'اللي جواكم ناحية بعض، ومش بيتقال كتير.',h:'اعترافات وحاجات اتسكت عليها.',d:'تحديات تتعمل دلوقتي، مش بعدين.',m:'لحظات عشتوها سوا، الحلوة والصعبة.',w:'«لو» والمستقبل اللي بتتخيلوه سوا.'};
 const CARDS=[];
 CATS.forEach(c=>Q[c.k].forEach((t,i)=>CARDS.push({id:c.k+i,c:c.k,i,t})));
 const CM=Object.fromEntries(CATS.map(c=>[c.k,c]));
@@ -606,15 +682,22 @@ $('cats').addEventListener('click',e=>{
 /* ---------- sheet ---------- */
 const sheet=$('sheet');
 function segs(){document.querySelectorAll('.seg').forEach(s=>{const p=+s.dataset.p;s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.p[p].g===b.dataset.g?'true':'false'))})}
-function openSheet(focusRules){$('p0n').value=S.p[0].n;$('p1n').value=S.p[1].n;segs();sheet.classList.add('open');if(focusRules)$('okBtn').focus()}
-function closeSheet(){sheet.classList.remove('open');renderAll()}
-$('playersBtn').addEventListener('click',()=>openSheet(0));
-$('turn').addEventListener('click',()=>openSheet(0));
-$('rulesBtn').addEventListener('click',()=>openSheet(1));
+function avs(){$('av0').textContent=ini(0);$('av1').textContent=ini(1)}
+function openSheet(){$('p0n').value=S.p[0].n;$('p1n').value=S.p[1].n;segs();avs();sheet.classList.add('open')}
+function closeSheet(){sheet.classList.remove('open');document.activeElement&&document.activeElement.blur&&document.activeElement.blur();renderAll()}
+$('playersBtn').addEventListener('click',openSheet);
+$('turn').addEventListener('click',openSheet);
 $('okBtn').addEventListener('click',closeSheet);
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
-['p0n','p1n'].forEach((id,i)=>$(id).addEventListener('input',e=>{S.p[i].n=e.target.value;renderTurn();save()}));
+['p0n','p1n'].forEach((id,i)=>{const el=$(id);el.addEventListener('input',e=>{S.p[i].n=e.target.value;avs();renderTurn();save()});el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(i===0)$('p1n').focus();else closeSheet()}})});
+const rules=$('rules');
+$('kinds').innerHTML=CATS.map(c=>`<li style="--c:${c.c}"><span class="ic"><svg><use href="#i-${c.k}"/></svg></span><div><b>${c.n} <small style="font-weight:400;color:var(--mute)">· ${ar(Q[c.k].length)} كارت</small></b><span>${KD[c.k]}</span></div></li>`).join('');
+function openRules(){rules.scrollTop=0;rules.setAttribute('aria-hidden','false');rules.classList.add('open');$('rulesBack').focus()}
+function closeRules(){rules.classList.remove('open');rules.setAttribute('aria-hidden','true');$('rulesBtn').focus()}
+$('rulesBtn').addEventListener('click',openRules);
+$('rulesBack').addEventListener('click',closeRules);
+$('rulesGo').addEventListener('click',closeRules);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(rules.classList.contains('open'))closeRules();else if(sheet.classList.contains('open'))closeSheet()});
 document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.p[+s.dataset.p].g=b.dataset.g;segs();save()}));
 let toastT=0;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
@@ -644,7 +727,7 @@ $('askNo').addEventListener('click',closeAsk);
 $('askYes').addEventListener('click',()=>{closeAsk();newRound()});
 ask.addEventListener('click',e=>{if(e.target===ask)closeAsk()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ask.classList.contains('open'))closeAsk()});
-$('resetBtn').addEventListener('click',()=>{sheet.classList.remove('open');openAsk()});
+
 
 /* ---------- start ---------- */
 function start(){
