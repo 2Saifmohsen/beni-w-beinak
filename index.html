@@ -40,6 +40,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
 svg.i{width:20px;height:20px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.view,.load,.sheet,.page{bottom:calc(-1*var(--gap,0px))!important}
 </style>
 </head>
 <body>
@@ -163,7 +164,7 @@ svg.i{width:20px;height:20px;flex:none}
 .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 Alexandria,sans-serif;color:#2a0d1a;background:var(--pc);padding-top:1px}
 .who svg{width:15px;height:15px;opacity:.85}
 .art{flex:1 1 auto;min-height:120px;position:relative;margin:0 calc(-1*max(20px,env(safe-area-inset-left)))}
-.art svg{position:absolute;left:-4%;top:-6%;width:108%;height:112%}
+.art svg{position:absolute;left:-4%;top:-4%;width:108%;height:104%}
 .qa{position:relative;z-index:1}
 .q{font:800 clamp(26px,7.8vw,34px)/1.42 Alexandria,sans-serif;margin:0;letter-spacing:-.3px;text-wrap:balance}
 .q.l{font-size:clamp(23px,6.9vw,30px)}
@@ -721,6 +722,18 @@ document.addEventListener('keydown',e=>{
 $('lmark').innerHTML=`<defs><radialGradient id="ig" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#3a2340"/><stop offset="1" stop-color="#120e14"/></radialGradient></defs><rect width="1024" height="1024" fill="url(#ig)"/>`+
   [['#6a4fe0',-22,140],['#12a38f',-11,70],['#ff6a2b',22,-140],['#2f6fe4',11,-70]].map(([c,r,x],i)=>`<g class="lc" style="--k:${r>0?4:-4}deg"><g transform="translate(${x} ${Math.abs(x)/5}) rotate(${r} 512 560)"><rect x="342" y="300" width="340" height="476" rx="44" fill="${c}"/></g></g>`).join('')+
   `<g transform="rotate(0 512 540)"><rect x="342" y="282" width="340" height="476" rx="44" fill="#000" opacity=".25" transform="translate(10 18)"/><rect x="342" y="282" width="340" height="476" rx="44" fill="#f8f2f4"/><circle cx="512" cy="500" r="110" fill="#e5405e"/><circle cx="474" cy="500" r="42" fill="none" stroke="#fff" stroke-width="15"/><circle cx="550" cy="500" r="42" fill="none" stroke="#ffd0d9" stroke-width="15"/><path d="M474 458A42 42 0 0 1 512 469" fill="none" stroke="#fff" stroke-width="15"/></g>`;
+
+/* ---------- iOS home-screen gap: the layout stops above the bottom edge, so stretch the layers ---------- */
+function fitGap(){
+  let g=0;
+  if(window.navigator.standalone===true&&innerHeight>innerWidth){
+    const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;visibility:hidden;pointer-events:none';
+    document.body.appendChild(pr);const hh=pr.getBoundingClientRect().height;pr.remove();
+    const sh=Math.max(screen.width||0,screen.height||0);g=sh-hh;if(!(g>0&&g<=80))g=0;
+  }
+  document.documentElement.style.setProperty('--gap',g+'px');
+}
+fitGap();addEventListener('resize',fitGap);addEventListener('orientationchange',()=>setTimeout(fitGap,300));
 
 /* ---------- start ---------- */
 function start(){
