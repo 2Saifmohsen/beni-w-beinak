@@ -14,120 +14,209 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1284x2778.png">
 <title>بيني وبينك</title>
 <style>
-@font-face{font-family:"El Messiri";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/el-messiri-arabic-500-normal.woff2) format("woff2")}
-@font-face{font-family:"El Messiri";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/el-messiri-arabic-600-normal.woff2) format("woff2")}
-@font-face{font-family:"El Messiri";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/el-messiri-arabic-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Lalezar";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lalezar-arabic-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Readex Pro";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/readex-pro-arabic-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Readex Pro";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/readex-pro-arabic-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Readex Pro";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/readex-pro-arabic-600-normal.woff2) format("woff2")}
 /* VOICE occasion: intimate, warm, a little playful
-   IDEA a deck of illustrated conversation cards laid on a wine-dark table
-   PICTURE the drawn card itself, large and centred, with a painted scene per category
-   COLOUR wine table #22101b, paper #fffaf2; rose, blue, flame, teal, night violet per category
+   IDEA a printed deck of conversation cards dealt on a wine-dark table
+   PICTURE the dealt card, large, with a painted scene per category; a shuffling deck on the loading screen
+   COLOUR wine table #22101b, paper #fffaf2, pink accent; rose, blue, flame, teal, night violet per category
    TYPE Lalezar for the name and labels, El Messiri for questions, Readex Pro for controls
-   LAYOUT one screen: name and players, category chips, the card, the buttons; same order on a phone */
-:root{color-scheme:dark;--bg:#22101b;--ink:#fbe9ee;--mute:#dcb0bf;--paper:#fffaf2;--pink:#ff8fa8;--wine:#5a1630}
+   LAYOUT one phone screen: header, five category tiles, whose turn, the card, buttons and progress */
+@font-face{font-family:"El Messiri";font-weight:500;font-display:swap;src:url(fonts/el-messiri-arabic-500-normal.woff2) format("woff2")}
+@font-face{font-family:"El Messiri";font-weight:600 700;font-display:swap;src:url(fonts/el-messiri-arabic-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Lalezar";font-weight:400;font-display:swap;src:url(fonts/lalezar-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Readex Pro";font-weight:400;font-display:swap;src:url(fonts/readex-pro-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Readex Pro";font-weight:500;font-display:swap;src:url(fonts/readex-pro-arabic-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Readex Pro";font-weight:600;font-display:swap;src:url(fonts/readex-pro-arabic-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#22101b;--ink:#fbe9ee;--mute:#dcb0bf;--paper:#fffaf2;--pink:#ff8fa8;--wine:#5a1630;--line:#ffffff26;--table:radial-gradient(ellipse 90% 70% at 50% 45%,#4a1d33,#22101b 75%) #22101b}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:radial-gradient(ellipse 90% 70% at 50% 45%,#4a1d33,var(--bg) 75%) var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip;overflow-y:auto;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-button,.card,.chip{touch-action:manipulation;-webkit-user-select:none;user-select:none}
-button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body{background:var(--table);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip;overflow-y:auto;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+svg.i{width:20px;height:20px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-f" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.6-4.5-9.4-9.1C1.3 7.9 3.5 4.3 7.2 4.3c2 0 3.7 1.1 4.8 2.8 1.1-1.7 2.8-2.8 4.8-2.8 3.7 0 5.9 3.6 4.6 7.1-1.8 4.6-9.4 9.1-9.4 9.1z"/></symbol>
+  <symbol id="i-h" viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="4.3" fill="currentColor"/><path fill="currentColor" d="M9.8 11.2h4.4l1.5 9H8.3z"/></symbol>
+  <symbol id="i-d" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.6 3.6 5.6 5.4 5.6 11 0 4.4-2.6 8-5.6 8s-5.6-3.6-5.6-8c0-3 1.7-4.4 2.4-6.6.9 1.5 1.4 2.6 1.7 3.3C11.6 7 11.3 4.6 12 2z"/></symbol>
+  <symbol id="i-m" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5.5 3h13A1.5 1.5 0 0 1 20 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-15A1.5 1.5 0 0 1 5.5 3zm1.2 2.4v9.8h10.6V5.4z"/></symbol>
+  <symbol id="i-w" viewBox="0 0 24 24"><path fill="currentColor" d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8z"/></symbol>
+  <symbol id="i-e" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.4 6.1 6.1 2.4-6.1 2.4L12 19.5l-2.4-6.1L3.5 11l6.1-2.4z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.3 19c.6-3 2.9-4.8 5.7-4.8s5.1 1.8 5.7 4.8"/><circle cx="16.8" cy="9.2" r="2.5"/><path d="M16.2 14.3c2.6-.2 4.5 1.4 5 4.2"/></g></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1 .8-1 1.5v.5"/></g><circle cx="12" cy="16.9" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5.5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-deep" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M5 4.8h14a1.6 1.6 0 0 1 1.6 1.6v8.8a1.6 1.6 0 0 1-1.6 1.6h-8.6l-4.6 3.6v-3.6H5a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 5 4.8z"/><circle cx="8.4" cy="10.8" r="1.2" fill="currentColor"/><circle cx="12" cy="10.8" r="1.2" fill="currentColor"/><circle cx="15.6" cy="10.8" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 7h3.4c2.4 0 3.7 1.2 4.9 3.5l1.1 2.1c1.2 2.3 2.5 3.4 4.9 3.4H20M17.3 13.4 20 16l-2.7 2.6M4 17h3.4c1.4 0 2.3-.4 3.1-1.1M20 7h-1.7c-1.4 0-2.3.4-3.1 1.1M17.3 4.4 20 7l-2.7 2.6"/></symbol>
+</svg>
 
 <style>
-.app{height:100%;min-height:620px;display:grid;grid-template-rows:auto auto minmax(360px,1fr) auto;max-width:760px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.brand{font:400 34px/1.05 Lalezar,"El Messiri",sans-serif;margin:0;color:var(--paper)}
-.who{display:flex;gap:8px;flex-wrap:wrap}
-.pill{border:1.5px solid #ffffff38;background:#ffffff12;border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;display:inline-flex;align-items:center;gap:8px;max-width:100%}
-.pill:hover{background:#ffffff22}
-.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.load{position:fixed;inset:0;z-index:20;background:var(--table);display:grid;place-content:center;justify-items:center;gap:22px;transition:opacity .5s ease,transform .5s ease}
+.load.out{opacity:0;transform:scale(1.05);pointer-events:none}
+.lmark{width:150px;height:150px;border-radius:34px;overflow:hidden;box-shadow:0 20px 50px #0008}
+.lmark svg{width:100%;height:100%;display:block}
+.load h2{font:400 44px/1 Lalezar,sans-serif;color:var(--paper);margin:0}
+.load .sub{margin:0;font-size:16px;color:var(--mute)}
+.lfoot{position:absolute;inset-inline:0;bottom:max(70px,calc(env(safe-area-inset-bottom) + 44px));display:grid;justify-items:center;gap:14px;padding:0 32px}
+.lbar{width:min(190px,52vw);height:4px;border-radius:2px;background:#ffffff1c;overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:var(--pink);border-radius:2px;transition:width 1.5s cubic-bezier(.3,.6,.3,1)}
+.load.go .lbar i{width:100%}
+.tip{margin:0;font-size:14px;color:#c99aab;text-align:center;text-wrap:balance}
+.c1,.c2,.rg{transform-box:view-box}
+.c1{transform-origin:512px 640px;animation:sw1 1.6s ease-in-out infinite}
+.c2{transform-origin:512px 640px;animation:sw2 1.6s ease-in-out infinite}
+.rg{transform-origin:512px 512px;animation:rg 1.6s ease-in-out infinite}
+@keyframes sw1{0%,100%{transform:none}50%{transform:rotate(-9deg) translate(-22px,6px)}}
+@keyframes sw2{0%,100%{transform:none}50%{transform:rotate(8deg) translate(22px,-8px)}}
+@keyframes rg{0%,100%{transform:none}50%{transform:scale(1.08)}}
+</style>
+<div class="load" id="load" aria-hidden="true">
+  <div class="lmark">
+    <svg viewBox="0 0 1024 1024">
+      <defs>
+        <radialGradient id="ibg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#b43d66"/><stop offset="1" stop-color="#4a1029"/></radialGradient>
+        <pattern id="ilat" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H64M0 0V64" stroke="#fff" stroke-opacity=".07" stroke-width="3"/></pattern>
+      </defs>
+      <rect width="1024" height="1024" fill="url(#ibg)"/><rect width="1024" height="1024" fill="url(#ilat)"/>
+      <g class="c1"><g transform="rotate(-11 512 540)">
+        <rect x="326" y="274" width="400" height="560" rx="46" fill="#2a0a18" opacity=".35"/>
+        <rect x="312" y="252" width="400" height="560" rx="46" fill="#e2546e"/>
+        <rect x="338" y="278" width="348" height="508" rx="30" fill="none" stroke="#ffd9e3" stroke-opacity=".55" stroke-width="5"/>
+      </g></g>
+      <g class="c2"><g transform="rotate(7 512 520)">
+        <rect x="328" y="258" width="400" height="560" rx="46" fill="#2a0a18" opacity=".4"/>
+        <rect x="312" y="232" width="400" height="560" rx="46" fill="#fffaf2"/>
+        <rect x="338" y="258" width="348" height="508" rx="30" fill="none" stroke="#e2546e" stroke-opacity=".35" stroke-width="5"/>
+        <g class="rg">
+          <circle cx="468" cy="512" r="92" fill="none" stroke="#8f2648" stroke-width="30"/>
+          <circle cx="556" cy="512" r="92" fill="none" stroke="#e2546e" stroke-width="30"/>
+          <path d="M468 420A92 92 0 0 1 512 431" fill="none" stroke="#8f2648" stroke-width="30"/>
+        </g>
+      </g></g>
+    </svg>
+  </div>
+  <h2>بيني وبينك</h2>
+  <p class="sub">كلام من القلب</p>
+  <div class="lfoot"><div class="lbar"><i></i></div><p class="tip" id="tip"></p></div>
+</div>
+
+<style>
+.app{height:100%;min-height:640px;display:flex;flex-direction:column;max-width:720px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+.logo{display:flex;align-items:center;gap:9px}
+.logo svg{width:36px;height:36px;flex:none}
+.logo h1{font:400 28px/1 Lalezar,sans-serif;margin:0;color:var(--paper);padding-top:4px}
+.tools{display:flex;gap:8px}
+.ib{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#ffffff0f;display:grid;place-items:center;padding:0}
+.ib:hover{background:#ffffff1f}
 </style>
 <div class="app">
 <header class="top">
-  <h1 class="brand">بيني وبينك</h1>
-  <div class="who">
-    <button class="pill" id="playersBtn" type="button"><span id="pnames">لاعب ١ و لاعب ٢</span></button>
-    <button class="pill" id="rulesBtn" type="button">إزاي نلعب؟</button>
+  <div class="logo">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="24" r="10" fill="none" stroke="#fffaf2" stroke-width="4"/><circle cx="29" cy="24" r="10" fill="none" stroke="#ff8fa8" stroke-width="4"/><path d="M19 14A10 10 0 0 1 24 15.3" fill="none" stroke="#fffaf2" stroke-width="4"/></svg>
+    <h1>بيني وبينك</h1>
+  </div>
+  <div class="tools">
+    <button class="ib" id="playersBtn" type="button" aria-label="اللاعبين"><svg class="i"><use href="#i-users"/></svg></button>
+    <button class="ib" id="rulesBtn" type="button" aria-label="إزاي نلعب؟"><svg class="i"><use href="#i-help"/></svg></button>
   </div>
 </header>
 
 <style>
-.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 32%,transparent);font-size:14px;font-weight:500}
-.chip[aria-pressed=false]{background:transparent;border-color:#ffffff30;color:var(--mute)}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-.chip[aria-pressed=false] i{background:transparent;border:1.5px solid #ffffff60}
-.chip b{font-weight:400;opacity:.8;font-size:13px}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.chip{display:grid;justify-items:center;align-content:center;gap:2px;min-height:58px;padding:7px 2px 6px;border-radius:15px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 24%,transparent);font-size:13px;font-weight:500;line-height:1.25;transition:background .2s,border-color .2s,opacity .2s}
+.chip .n{display:flex;align-items:center;gap:5px}
+.chip svg{width:19px;height:19px;color:color-mix(in srgb,var(--c) 62%,#fff)}
+.chip b{font-weight:400;color:var(--mute)}
+.chip[aria-pressed=false]{background:transparent;border-color:var(--line);color:#9c7787}
+.chip[aria-pressed=false] svg{color:#6f4e5c}
+.chip[aria-pressed=false] b{color:#7d5a69}
 </style>
 <nav class="cats" id="cats" aria-label="أنواع الكروت"></nav>
 
 <style>
-.stage{position:relative;container-type:size;display:grid;place-items:center}
-.turn{position:absolute;top:2px;inset-inline:0;text-align:center;font-size:15px;color:var(--mute);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
-.turn strong{color:var(--paper);font-weight:600}
-.slot{position:relative;width:min(86vw,330px);width:min(94cqw,410px,calc((100cqh - 44px)*.714));aspect-ratio:5/7;margin-top:30px;perspective:1400px;container-type:inline-size}
-.ghost{position:absolute;inset:0;border-radius:20px;background:#7d2140;box-shadow:0 10px 24px #0006}
-.ghost.g1{transform:rotate(-5deg) translate(12px,6px)}
-.ghost.g2{transform:rotate(4deg) translate(-10px,9px);background:#6b1c37}
-.card{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.turn{align-self:center;display:flex;align-items:center;gap:12px;margin-top:12px;padding:6px;padding-inline-end:16px;border-radius:999px;border:1.5px solid var(--line);background:#ffffff0c;max-width:100%}
+.turn:hover{background:#ffffff16}
+.turn>svg{color:var(--mute);width:18px;height:18px}
+.tok{display:flex;align-items:center;gap:8px}
+.tok i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:400 19px/1 Lalezar,sans-serif;font-style:normal;background:var(--pc);color:#2a0d1a;padding-top:3px}
+.tok span{display:grid;line-height:1.2;text-align:start}
+.tok strong{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:7em}
+.tok small{font-size:13px;color:var(--mute)}
+.turn.flash{animation:fl .45s ease}
+@keyframes fl{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+</style>
+<button class="turn" id="turn" type="button" aria-live="polite" aria-label="مين بيسأل ومين بيجاوب"></button>
+
+<style>
+.stage{flex:1 1 auto;min-height:330px;position:relative;container-type:size;display:grid;place-items:center;margin:12px 0 6px}
+.slot{position:relative;width:min(86vw,330px);width:min(94cqw,410px,calc((100cqh - 14px)*.714));aspect-ratio:5/7;container-type:inline-size}
+.ghost{position:absolute;inset:0;border-radius:22px;background:#6a1b3a;box-shadow:0 8px 20px #0005}
+.ghost.g1{transform:rotate(-4deg) translate(9px,6px)}
+.ghost.g2{transform:rotate(3deg) translate(-8px,8px);background:#561431}
+.mover{position:absolute;inset:0;perspective:1500px}
+.mover.shake{animation:sh .4s ease}
+@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.card{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
 .card.up{transform:rotateY(180deg)}
 .card.still{transition:none}
 .card:not(.up){cursor:pointer}
-.side{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 18px 40px #0009}
+.side{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 22px 44px #000a}
 .back svg{position:absolute;inset:0;width:100%;height:100%}
-.bk{position:absolute;inset-inline:0;bottom:15%;text-align:center;display:grid;gap:4px}
-.bk span:first-child{font:400 clamp(26px,11cqi,40px)/1 Lalezar,sans-serif;color:var(--paper)}
+.bk{position:absolute;inset-inline:0;bottom:14%;text-align:center;display:grid;gap:6px}
+.bk span:first-child{font:400 clamp(28px,11cqi,42px)/1 Lalezar,sans-serif;color:var(--paper)}
 .bk span:last-child{font-size:14px;color:#ffd6e1}
-.front{transform:rotateY(180deg);background:var(--paper);color:#2a1620;padding:9px;display:grid;grid-template-rows:52% minmax(0,1fr);transition:grid-template-rows .35s}
-.card.deep .front{grid-template-rows:26% minmax(0,1fr)}
-.art{border-radius:13px;overflow:hidden;position:relative;background:var(--c)}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
-.no{position:absolute;top:8px;inset-inline-start:8px;min-width:32px;height:32px;padding:0 8px;border-radius:16px;background:#fffaf2;color:var(--c);font:400 17px/32px Lalezar,sans-serif;text-align:center}
-.txt{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:10px 8px 8px;overflow-y:auto}
-.tag{display:flex;align-items:center;gap:7px;font:400 17px/1.1 Lalezar,sans-serif;color:var(--c);margin:0}
-.tag i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.q{font:600 clamp(17px,7cqi,27px)/1.5 "El Messiri",serif;margin:0;text-wrap:balance}
-.q.l{font-size:clamp(16px,6.2cqi,24px)}
-.q.xl{font-size:clamp(15px,5.6cqi,21px)}
-.fu{margin:2px 0 0;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,#fff);font-size:15px;line-height:1.5}
+.front{transform:rotateY(180deg);background:var(--paper);color:#2a1620;padding:10px;display:grid;grid-template-rows:50% minmax(0,1fr) auto;transition:grid-template-rows .35s}
+.front::after{content:"";position:absolute;inset:5px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);pointer-events:none}
+.card.deep .front{grid-template-rows:30% minmax(0,1fr) auto}
+.art{border-radius:15px;overflow:hidden;position:relative;background:var(--c)}
+#art,#art svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;bottom:10px;inset-inline-start:10px;display:flex;align-items:center;gap:6px;padding:6px 10px 4px 12px;border-radius:999px;background:var(--paper);color:var(--c);font:400 16px/1.1 Lalezar,sans-serif;box-shadow:0 4px 14px #0003}
+.tag svg{width:16px;height:16px;margin-top:-2px}
+.txt{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px 10px;overflow-y:auto}
+.q{font:600 clamp(17px,7cqi,28px)/1.55 "El Messiri",serif;margin:0;text-wrap:balance}
+.q.l{font-size:clamp(16px,6.3cqi,25px)}
+.q.xl{font-size:clamp(15px,5.6cqi,22px)}
+.fu{margin:0;padding:10px 13px 11px;border-radius:16px 16px 16px 5px;background:color-mix(in srgb,var(--c) 13%,#fff);font-size:15px;line-height:1.55}
 .fu[hidden]{display:none}
-.fu small{display:block;font-size:13px;color:color-mix(in srgb,var(--c) 75%,#000);font-weight:600}
+.fu small{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:color-mix(in srgb,var(--c) 80%,#000);margin-bottom:2px}
+.fu small svg{width:15px;height:15px}
+.fu.pop{animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:translateY(8px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.cf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 6px;padding:8px 0 2px;border-top:1px dashed color-mix(in srgb,var(--c) 40%,transparent);font-size:13px;color:#8a7180}
+.cf b{font:400 15px/1 Lalezar,sans-serif;color:var(--c);padding-top:2px}
 </style>
 <main class="stage">
-  <p class="turn" id="turn" aria-live="polite"></p>
   <div class="slot">
     <div class="ghost g1"></div><div class="ghost g2"></div>
-    <div class="card" id="card" role="button" tabindex="0" aria-label="اسحب كارت">
-      <div class="side back">
-        <svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><pattern id="lat" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H22M0 0V22" stroke="#b8466f" stroke-width="1.3"/></pattern>
-          <radialGradient id="bg0" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#a52f57"/><stop offset="1" stop-color="#7c1f3f"/></radialGradient></defs>
-          <rect width="250" height="350" fill="url(#bg0)"/>
-          <rect width="250" height="350" fill="url(#lat)" opacity=".55"/>
-          <rect x="12" y="12" width="226" height="326" rx="14" fill="none" stroke="#ffd9e3" stroke-opacity=".6" stroke-width="1.5"/>
-          <rect x="19" y="19" width="212" height="312" rx="9" fill="none" stroke="#ffd9e3" stroke-opacity=".3"/>
-          <circle cx="125" cy="150" r="66" fill="#6e1a38"/>
-          <circle cx="125" cy="150" r="66" fill="none" stroke="#ffd9e3" stroke-opacity=".55" stroke-width="1.5"/>
-          <circle cx="125" cy="150" r="58" fill="none" stroke="#ffd9e3" stroke-opacity=".25" stroke-dasharray="2 5"/>
-          <circle cx="108" cy="150" r="27" fill="none" stroke="#fffaf2" stroke-width="6"/>
-          <circle cx="142" cy="150" r="27" fill="none" stroke="#ff8fa8" stroke-width="6"/>
-          <path d="M108 123A27 27 0 0 1 125 129" fill="none" stroke="#fffaf2" stroke-width="6"/>
-        </svg>
-        <div class="bk"><span>بيني وبينك</span><span>اضغط عشان تسحب كارت</span></div>
-      </div>
-      <div class="side front" id="front">
-        <div class="art"><div id="art"></div><span class="no" id="no"></span></div>
-        <div class="txt">
-          <p class="tag"><i></i><span id="tag"></span></p>
-          <p class="q" id="q"></p>
-          <p class="fu" id="fu" hidden><small>سؤال متابعة</small><span id="fut"></span></p>
+    <div class="mover" id="mover">
+      <div class="card" id="card" role="button" tabindex="0" aria-label="اسحب كارت">
+        <div class="side back">
+          <svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><pattern id="lat" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H22M0 0V22" stroke="#b8466f" stroke-width="1.3"/></pattern>
+            <radialGradient id="bg0" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#a52f57"/><stop offset="1" stop-color="#7c1f3f"/></radialGradient></defs>
+            <rect width="250" height="350" fill="url(#bg0)"/>
+            <rect width="250" height="350" fill="url(#lat)" opacity=".55"/>
+            <rect x="12" y="12" width="226" height="326" rx="14" fill="none" stroke="#ffd9e3" stroke-opacity=".6" stroke-width="1.5"/>
+            <rect x="19" y="19" width="212" height="312" rx="9" fill="none" stroke="#ffd9e3" stroke-opacity=".3"/>
+            <circle cx="125" cy="148" r="66" fill="#6e1a38"/>
+            <circle cx="125" cy="148" r="66" fill="none" stroke="#ffd9e3" stroke-opacity=".55" stroke-width="1.5"/>
+            <circle cx="125" cy="148" r="58" fill="none" stroke="#ffd9e3" stroke-opacity=".25" stroke-dasharray="2 5"/>
+            <circle cx="108" cy="148" r="27" fill="none" stroke="#fffaf2" stroke-width="6"/>
+            <circle cx="142" cy="148" r="27" fill="none" stroke="#ff8fa8" stroke-width="6"/>
+            <path d="M108 121A27 27 0 0 1 125 127" fill="none" stroke="#fffaf2" stroke-width="6"/>
+          </svg>
+          <div class="bk"><span>بيني وبينك</span><span>اضغط عشان تسحب كارت</span></div>
+        </div>
+        <div class="side front" id="front">
+          <div class="art"><div id="art"></div><span class="tag"><svg><use id="tagi" href="#i-f"/></svg><span id="tag"></span></span></div>
+          <div class="txt">
+            <p class="q" id="q"></p>
+            <p class="fu" id="fu" hidden><small><svg><use href="#i-deep"/></svg>سؤال متابعة</small><span id="fut"></span></p>
+          </div>
+          <div class="cf"><b>بيني وبينك</b><span id="cnt"></span></div>
         </div>
       </div>
     </div>
@@ -135,46 +224,51 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 </main>
 
 <style>
-.foot{padding-top:12px}
-.ctrl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{min-height:50px;padding:10px 18px;border-radius:14px;border:1.5px solid #ffffff40;background:#ffffff10;font-weight:500;font-size:16px;white-space:nowrap}
-.btn:hover{background:#ffffff22}
-.btn:active{transform:translateY(1px)}
-.btn.main{background:var(--paper);color:var(--wine);border-color:var(--paper);font-weight:600;min-width:9em}
+.ctrl{display:flex;gap:8px}
+.btn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:54px;padding:10px 6px;border-radius:16px;border:1.5px solid #ffffff38;background:#ffffff0f;font-weight:500;font-size:16px;white-space:nowrap;transition:transform .12s,background .2s}
+.btn:hover{background:#ffffff1f}
+.btn:active{transform:scale(.96)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.main{flex:1.2 1 0;background:var(--paper);color:var(--wine);border-color:var(--paper);font-weight:600}
 .btn.main:hover{background:#fff}
-.left{text-align:center;font-size:13px;color:var(--mute);margin:10px 0 0}
-@media(max-width:430px){.ctrl .btn{flex:1 1 0;padding:10px 6px;font-size:15px}.ctrl .btn.main{flex:1.35 1 0;min-width:0}}
+.prog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--mute)}
+.prog .bar{flex:1;height:4px;border-radius:2px;background:#ffffff1a;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:2px;transition:width .5s ease}
+.prog span{white-space:nowrap}
+@media(max-width:370px){.btn{font-size:15px;gap:5px}.btn svg{display:none}}
 </style>
-<footer class="foot">
+<footer>
   <div class="ctrl" id="ctrl"></div>
-  <p class="left" id="left"></p>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="left"></span></div>
 </footer>
 </div>
 
 <style>
 .sheet{position:fixed;inset:0;background:#0b0409b8;display:none;align-items:flex-end;justify-content:center;z-index:5}
 .sheet.open{display:flex}
-.panel{background:#3a1529;width:min(560px,100%);max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px max(22px,env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0009}
-@media(min-width:600px){.sheet{align-items:center}.panel{border-radius:22px;padding:24px 26px}}
+.panel{background:#3a1529;width:min(560px,100%);max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0009;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:600px){.sheet{align-items:center}.panel{border-radius:24px;padding:26px}}
 .panel h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 12px;color:var(--paper)}
-.panel h2+.rules{margin-top:4px}
-.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:10px}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin-bottom:10px}
+.prow>i{width:36px;height:36px;border-radius:50%;background:var(--pc);display:block}
 .prow input{font:inherit;font-size:16px;color:var(--ink);background:#ffffff12;border:1.5px solid #ffffff38;border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
 .prow input::placeholder{color:#d9a9ba}
 .seg{display:flex;border:1.5px solid #ffffff38;border-radius:12px;overflow:hidden}
-.seg button{border:0;background:none;padding:0 16px;min-height:44px;font-size:15px}
+.seg button{border:0;background:none;padding:0 14px;min-height:44px;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--paper);color:var(--wine);font-weight:600}
 .note{font-size:14px;color:var(--mute);margin:2px 0 18px}
 .rules{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:9px}
 .rules li{padding-inline-start:20px;position:relative;font-size:15px;color:#f6dbe3}
 .rules li::before{content:"";position:absolute;inset-inline-start:3px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--pink)}
 .pbtns{display:flex;gap:10px;flex-wrap:wrap}
+.pbtns .btn{flex:1 1 auto}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="panel">
     <h2 id="shT">مين بيلعب؟</h2>
-    <div class="prow"><input id="p0n" maxlength="18" placeholder="اسم اللاعب الأول" aria-label="اسم اللاعب الأول" autocomplete="off"><div class="seg" data-p="0"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
-    <div class="prow"><input id="p1n" maxlength="18" placeholder="اسم اللاعب التاني" aria-label="اسم اللاعب التاني" autocomplete="off"><div class="seg" data-p="1"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
+    <div class="prow"><i style="--pc:#ff8fa8"></i><input id="p0n" maxlength="18" placeholder="اسم اللاعب الأول" aria-label="اسم اللاعب الأول" autocomplete="off"><div class="seg" data-p="0"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
+    <div class="prow"><i style="--pc:#c3b3ff"></i><input id="p1n" maxlength="18" placeholder="اسم اللاعب التاني" aria-label="اسم اللاعب التاني" autocomplete="off"><div class="seg" data-p="1"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
     <p class="note">الأسئلة بتتكتب لوحدها بصيغة الولد أو البنت حسب اللي بيجاوب.</p>
     <h2>القواعد</h2>
     <ul class="rules">
@@ -183,8 +277,9 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
       <li>مش عايز تجاوب؟ اضغط «مش هجاوب» وخد كارت جرأة بداله.</li>
       <li>رفضت الجرأة كمان؟ التاني يسألك أي سؤال يختاره، ولازم تجاوب.</li>
       <li>«عمّق» بيطلعلك سؤال متابعة عشان الكلام يفضل مفتوح. اضغطه أكتر من مرة.</li>
+      <li>تقدر تقفل أي نوع كروت من المربعات اللي فوق.</li>
     </ul>
-    <div class="pbtns"><button class="btn main" id="okBtn" type="button">يلا نلعب</button><button class="btn" id="resetBtn" type="button">نخلط الكروت من الأول</button></div>
+    <div class="pbtns"><button class="btn main" id="okBtn" type="button">يلا نلعب</button><button class="btn" id="resetBtn" type="button"><svg><use href="#i-again"/></svg>نخلط من الأول</button></div>
   </div>
 </div>
 
@@ -195,7 +290,7 @@ const CATS=[
   {k:'h',n:'صراحة',c:'#3577d4'},
   {k:'d',n:'جرأة',c:'#f26430'},
   {k:'m',n:'ذكريات',c:'#23978a'},
-  {k:'w',n:'لو وأحلام',c:'#5a46b4'}
+  {k:'w',n:'أحلام',c:'#5a46b4'}
 ];
 /* {مذكر|مؤنث} = حسب اللي بيجاوب ، [مذكر|مؤنث] = حسب اللي بيسأل */
 const Q={
@@ -320,15 +415,19 @@ const FU=[
 'ده بيأثر علينا إزاي النهارده؟'
 ];
 const PEN='رفضت الجرأة؟ يبقى @A [يسألك|تسألك] أي سؤال على [مزاجه|مزاجها]، و{لازم تجاوب|لازم تجاوبي} بصراحة.';
+const TIPS=['اسمع للآخر من غير مقاطعة.','مفيش إجابة غلط… بس مفيش كدب.','دوس «عمّق» عشان الكلام ميقفش.','اللي يرفض يجاوب… ياخد جرأة.','الموبايل على الترابيزة، والعين في العين.','خدوا وقتكم، مفيش استعجال.'];
+const PC=['#ff8fa8','#c3b3ff'];
 const CARDS=[];
 CATS.forEach(c=>Q[c.k].forEach((t,i)=>CARDS.push({id:c.k+i,c:c.k,i,t})));
 const CM=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const KEY='bwb-v1';
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const ar=n=>Number(n).toLocaleString('ar-EG');
 const fresh=()=>({p:[{n:'',g:'m'},{n:'',g:'f'}],turn:0,cats:{f:1,h:1,d:1,m:1,w:1},seen:[],cur:null,ref:0,fu:-1,fuo:[],up:false,deep:false});
 let S=fresh(),busy=false;
 const nm=i=>(S.p[i].n||'').trim()||(i?'لاعب ٢':'لاعب ١');
+const ini=i=>{const n=(S.p[i].n||'').trim();return n?[...n][0]:(i?'٢':'١')};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function tpl(s){
   const a=S.turn,b=1-S.turn;
@@ -340,10 +439,10 @@ const card=()=>CARDS.find(c=>c.id===S.cur)||null;
 const pool=()=>CARDS.filter(c=>S.cats[c.c]&&!S.seen.includes(c.id));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-/* ---------- drawings ---------- */
+/* ---------- card paintings ---------- */
 const rng=seed=>{let s=(seed*7919)%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647};
 const STAR='<path id="st" d="M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z"/>';
-function sparks(r,n,col,maxY){let o='',k=0;for(let i=0;i<n&&k<400;k++){const x=12+r()*276,y=10+r()*(maxY-10);if(Math.hypot(x-150,y-95)<78)continue;const sc=.5+r()*.8;o+=`<use href="#st" x="0" y="0" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(2)})" fill="${col}" opacity="${(.55+r()*.45).toFixed(2)}"/>`;i++}return o}
+function sparks(r,n,col,maxY){let o='',k=0;for(let i=0;i<n&&k<400;k++){const x=12+r()*276,y=10+r()*(maxY-10);if(Math.hypot(x-150,y-95)<78)continue;const sc=.5+r()*.8;o+=`<use href="#st" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(2)})" fill="${col}" opacity="${(.55+r()*.45).toFixed(2)}"/>`;i++}return o}
 const SV=(inner,defs='')=>`<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${STAR}${defs}</defs>${inner}</svg>`;
 const HEART='M150 148C112 122 92 100 92 78C92 60 106 48 122 48C135 48 145 56 150 67C155 56 165 48 178 48C194 48 208 60 208 78C208 100 188 122 150 148Z';
 const FLAME='M150 24C160 56 194 72 194 114C194 142 174 158 150 158C126 158 106 142 106 114C106 90 120 80 125 60C133 74 137 82 141 86C146 64 143 46 150 24Z';
@@ -362,14 +461,14 @@ h:r=>SV(`<rect width="300" height="190" fill="url(#gh)"/>${sparks(r,10,'#d9e9ff'
 ${[45,135,225,315].map(a=>`<circle cx="${(150+59*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(92+59*Math.sin(a*Math.PI/180)).toFixed(1)}" r="3" fill="#86b6f4"/>`).join('')}
 <path d="M135 124H165L238 190H62Z" fill="#ffe9a8" opacity=".26"/>
 <circle cx="150" cy="80" r="30" fill="#ffe9a8" opacity=".22"/><circle cx="150" cy="80" r="15" fill="#ffeab0"/><path d="M142 88H158L165 124H135Z" fill="#ffeab0"/>
-${[0,1,2,3,4,5].map(i=>`<circle cx="${(120+r()*60).toFixed(1)}" cy="${(135+r()*45).toFixed(1)}" r="${(1+r()*1.4).toFixed(1)}" fill="#fff6d6" opacity=".8"/>`).join('')}`,
+${[0,1,2,3,4,5].map(()=>`<circle cx="${(120+r()*60).toFixed(1)}" cy="${(135+r()*45).toFixed(1)}" r="${(1+r()*1.4).toFixed(1)}" fill="#fff6d6" opacity=".8"/>`).join('')}`,
 `<linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f93ea"/><stop offset="1" stop-color="#2a5fb8"/></linearGradient>`),
 d:r=>SV(`<rect width="300" height="190" fill="url(#gd)"/>${sparks(r,9,'#ffe7b8',120)}
 <circle cx="150" cy="104" r="80" fill="#fff" opacity=".1"/><circle cx="150" cy="110" r="56" fill="#ffd36e" opacity=".18"/>
 <path d="M0 166Q150 148 300 166V190H0Z" fill="#a9301b"/>
 <rect x="106" y="148" width="88" height="15" rx="7.5" fill="#5c2416" transform="rotate(-11 150 156)"/><rect x="106" y="148" width="88" height="15" rx="7.5" fill="#742e1c" transform="rotate(11 150 156)"/>
 <path d="${FLAME}" fill="#ffb02e"/><path d="${FLAME}" fill="#ffd75e" transform="translate(150 158) scale(.7) translate(-150 -158)"/><path d="${FLAME}" fill="#fff3c2" transform="translate(150 158) scale(.42) translate(-150 -158)"/>
-${[0,1,2,3,4,5,6].map(i=>`<circle cx="${(110+r()*80).toFixed(1)}" cy="${(14+r()*40).toFixed(1)}" r="${(1.2+r()*1.8).toFixed(1)}" fill="#ffe08a"/>`).join('')}`,
+${[0,1,2,3,4,5,6].map(()=>`<circle cx="${(110+r()*80).toFixed(1)}" cy="${(14+r()*40).toFixed(1)}" r="${(1.2+r()*1.8).toFixed(1)}" fill="#ffe08a"/>`).join('')}`,
 `<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8549"/><stop offset="1" stop-color="#dc4022"/></linearGradient>`),
 m:r=>SV(`<rect width="300" height="190" fill="url(#gm)"/>${sparks(r,8,'#d8fff7',150)}
 ${pol(38,40,-14,'#ffd2a8','#fff3d6',0)}${pol(176,38,11,'#c9e6ff','#ffffff',0)}${pol(107,58,-3,'#ffc3cf','#fff6c9',1)}`,
@@ -389,42 +488,55 @@ ${CATS.map((c,i)=>`<path d="M${62+i*13} 176A${88-i*13} ${88-i*13} 0 0 1 ${238-i*
 };
 
 /* ---------- render ---------- */
-const cardEl=$('card');
+const cardEl=$('card'),mover=$('mover');
 function renderFront(){
-  const c=card();let cat,text,label,no='',seed=1;
-  if(S.cur==='END'){cat={k:'e',c:'#c94a68'};label='خلصتوا الكروت';text=`عدّيتوا على ${ar(S.seen.length)} كارت سوا. نخلطهم ونبدأ من الأول؟`;seed=99}
-  else if(S.cur==='PEN'){cat=CM.d;label='عقاب';text=tpl(PEN);seed=77}
-  else{cat=CM[c.c];label=S.ref?'رفضت؟ يبقى جرأة':cat.n;text=tpl(c.t);no=ar(c.i+1);seed=c.i+3}
+  const c=card();let cat,text,label,icon,cnt='',seed=1;
+  if(S.cur==='END'){cat={k:'e',c:'#c94a68'};label='خلصت الكروت';icon='e';text=`عدّيتوا على ${ar(S.seen.length)} كارت سوا. نخلطهم ونبدأ من الأول؟`;seed=99}
+  else if(S.cur==='PEN'){cat=CM.d;label='عقاب';icon='d';text=tpl(PEN);seed=77}
+  else{cat=CM[c.c];label=S.ref?'رفضت؟ يبقى جرأة':cat.n;icon=c.c;text=tpl(c.t);cnt=`${ar(c.i+1)} من ${ar(Q[c.c].length)}`;seed=c.i+3}
   $('front').style.setProperty('--c',cat.c);
   $('art').innerHTML=ART[cat.k](rng(seed));
-  $('no').textContent=no;$('no').hidden=!no;
+  $('tagi').setAttribute('href','#i-'+icon);
   $('tag').textContent=label;
+  $('cnt').textContent=cnt;
   const q=$('q');q.textContent=text;q.className='q'+(text.length>95?' xl':text.length>60?' l':'');
-  if(S.deep&&S.fu>=0){$('fut').textContent=tpl(FU[S.fuo[S.fu]]);$('fu').hidden=false}else $('fu').hidden=true;
+  const fu=$('fu');
+  if(S.deep&&S.fu>=0){$('fut').textContent=tpl(FU[S.fuo[S.fu]]);fu.hidden=false}else fu.hidden=true;
   cardEl.classList.toggle('deep',!!S.deep);
 }
+let lastTurn=-1;
 function renderTurn(){
-  const a=S.turn,b=1-a,t=$('turn');t.textContent='';
-  const add=(s,strong)=>{const e=document.createElement(strong?'strong':'span');e.textContent=s;t.appendChild(e)};
-  add('دور ');add(nm(a),1);add('، '+(S.p[a].g==='f'?'اسألي':'اسأل')+' ');add(nm(b),1);
-  $('pnames').textContent=nm(0)+' و '+nm(1);
+  const a=S.turn,b=1-a,f=i=>S.p[i].g==='f',t=$('turn');
+  t.innerHTML=`<span class="tok" style="--pc:${PC[a]}"><i></i><span><strong></strong><small>${f(a)?'بتسأل':'بيسأل'}</small></span></span><svg class="i"><use href="#i-next"/></svg><span class="tok" style="--pc:${PC[b]}"><i></i><span><strong></strong><small>${f(b)?'بتجاوب':'بيجاوب'}</small></span></span>`;
+  const is=t.querySelectorAll('.tok i'),ss=t.querySelectorAll('.tok strong');
+  is[0].textContent=ini(a);is[1].textContent=ini(b);ss[0].textContent=nm(a);ss[1].textContent=nm(b);
+  if(lastTurn!==-1&&lastTurn!==a){t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}
+  lastTurn=a;
 }
 function renderChips(){
-  $('cats').innerHTML=CATS.map(c=>{const left=CARDS.filter(x=>x.c===c.k&&!S.seen.includes(x.id)).length;return `<button type="button" class="chip" style="--c:${c.c}" data-k="${c.k}" aria-pressed="${S.cats[c.k]?'true':'false'}"><i></i>${c.n} <b>${ar(left)}</b></button>`}).join('');
+  $('cats').innerHTML=CATS.map(c=>{const left=CARDS.filter(x=>x.c===c.k&&!S.seen.includes(x.id)).length;return `<button type="button" class="chip" style="--c:${c.c}" data-k="${c.k}" aria-pressed="${S.cats[c.k]?'true':'false'}" aria-label="${c.n}، فاضل ${ar(left)}"><span class="n"><svg><use href="#i-${c.k}"/></svg><b>${ar(left)}</b></span><span>${c.n}</span></button>`}).join('');
 }
+const B=(act,ic,txt,main)=>`<button class="btn${main?' main':''}" data-act="${act}" type="button"><svg><use href="#i-${ic}"/></svg>${txt}</button>`;
 function renderCtrl(){
   const c=card();let h;
-  if(!S.up)h='<button class="btn main" data-act="draw" type="button">اسحب كارت</button>';
-  else if(S.cur==='END')h='<button class="btn main" data-act="again" type="button">نخلط ونبدأ تاني</button>';
-  else if(S.cur==='PEN')h='<button class="btn main" data-act="next" type="button">اللي بعده ←</button>';
-  else if(c&&c.c==='d')h='<button class="btn" data-act="refuse" type="button">مش هعمل</button><button class="btn main" data-act="next" type="button">اللي بعده ←</button>';
-  else h='<button class="btn" data-act="refuse" type="button">مش هجاوب</button><button class="btn" data-act="deep" type="button">عمّق</button><button class="btn main" data-act="next" type="button">اللي بعده ←</button>';
+  if(!S.up)h=B('draw','e','اسحب كارت',1);
+  else if(S.cur==='END')h=B('again','again','نخلط ونبدأ تاني',1);
+  else if(S.cur==='PEN')h=B('next','next','اللي بعده',1);
+  else if(c&&c.c==='d')h=B('refuse','x','مش هعمل')+B('next','next','اللي بعده',1);
+  else h=B('refuse','d','مش هجاوب')+B('deep','deep','عمّق')+B('next','next','اللي بعده',1);
   $('ctrl').innerHTML=h;
-  const total=CARDS.filter(x=>S.cats[x.c]).length;
-  $('left').textContent=`فاضل ${ar(pool().length)} كارت من ${ar(total)}`;
+  const total=CARDS.filter(x=>S.cats[x.c]).length,left=pool().length;
+  $('left').textContent=`فاضل ${ar(left)} من ${ar(total)}`;
+  $('pbar').style.width=(total?(total-left)/total*100:0)+'%';
   cardEl.setAttribute('aria-label',S.up?$('q').textContent:'اسحب كارت');
 }
 function renderAll(){renderTurn();if(S.cur)renderFront();renderChips();renderCtrl();save()}
+
+/* ---------- motion ---------- */
+const done=a=>a&&a.finished?a.finished.catch(()=>{}):Promise.resolve();
+function dealIn(){if(RM||!mover.animate)return Promise.resolve();return done(mover.animate([{transform:'translateY(26px) scale(.92) rotate(2deg)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'}))}
+function throwOut(){if(RM||!mover.animate)return Promise.resolve(null);const a=mover.animate([{transform:'none',opacity:1},{transform:'translate(-118%,-3%) rotate(-15deg)',opacity:0}],{duration:360,easing:'cubic-bezier(.55,0,.8,.25)',fill:'forwards'});return done(a).then(()=>a)}
+function flip(up){S.up=up;cardEl.classList.toggle('up',up)}
 
 /* ---------- actions ---------- */
 function pick(){
@@ -432,12 +544,21 @@ function pick(){
   if(!p.length){S.cur='END'}else{const c=p[Math.floor(Math.random()*p.length)];S.cur=c.id;S.seen.push(c.id)}
   S.ref=0;S.fu=-1;S.deep=false;
 }
-function flip(up){S.up=up;cardEl.classList.toggle('up',up)}
-function swapCard(change){busy=true;flip(false);setTimeout(()=>{change();renderFront();renderTurn();requestAnimationFrame(()=>requestAnimationFrame(()=>{flip(true);busy=false;renderAll()}))},460)}
+function swapCard(change){
+  busy=true;mover.classList.remove('shake');void mover.offsetWidth;mover.classList.add('shake');
+  setTimeout(()=>{flip(false);setTimeout(()=>{change();renderFront();requestAnimationFrame(()=>requestAnimationFrame(()=>{flip(true);busy=false;renderAll()}))},460)},RM?0:380);
+}
 function act(a){
   if(busy)return;
   if(a==='draw'){pick();renderFront();requestAnimationFrame(()=>{flip(true);renderAll()});return}
-  if(a==='next'){busy=true;flip(false);renderCtrl();setTimeout(()=>{S.turn^=1;busy=false;renderAll()},460);return}
+  if(a==='next'){
+    busy=true;
+    throwOut().then(anim=>{
+      S.turn^=1;S.deep=false;cardEl.classList.add('still');flip(false);renderAll();
+      const d=dealIn();if(anim)anim.cancel();
+      requestAnimationFrame(()=>cardEl.classList.remove('still'));
+      d.then(()=>{busy=false});
+    });return}
   if(a==='again'){S.seen=S.seen.filter(id=>!S.cats[id[0]]);swapCard(pick);return}
   if(a==='refuse'){
     const c=card();
@@ -448,7 +569,7 @@ function act(a){
     });return}
   if(a==='deep'){
     if(!S.fuo.length||S.fu>=S.fuo.length-1){S.fuo=shuffle(FU.map((_,i)=>i));S.fu=-1}
-    S.fu++;S.deep=true;renderFront();save();return}
+    S.fu++;S.deep=true;renderFront();const fu=$('fu');fu.classList.remove('pop');void fu.offsetWidth;fu.classList.add('pop');save();return}
 }
 $('ctrl').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act)});
 cardEl.addEventListener('click',()=>{if(!S.up)act('draw')});
@@ -462,28 +583,36 @@ $('cats').addEventListener('click',e=>{
 /* ---------- sheet ---------- */
 const sheet=$('sheet');
 function segs(){document.querySelectorAll('.seg').forEach(s=>{const p=+s.dataset.p;s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.p[p].g===b.dataset.g?'true':'false'))})}
-function openSheet(focusRules){$('p0n').value=S.p[0].n;$('p1n').value=S.p[1].n;segs();sheet.classList.add('open');if(focusRules)$('okBtn').focus();else $('p0n').focus()}
+function openSheet(focusRules){$('p0n').value=S.p[0].n;$('p1n').value=S.p[1].n;segs();sheet.classList.add('open');if(focusRules)$('okBtn').focus()}
 function closeSheet(){sheet.classList.remove('open');renderAll()}
 $('playersBtn').addEventListener('click',()=>openSheet(0));
+$('turn').addEventListener('click',()=>openSheet(0));
 $('rulesBtn').addEventListener('click',()=>openSheet(1));
 $('okBtn').addEventListener('click',closeSheet);
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
 ['p0n','p1n'].forEach((id,i)=>$(id).addEventListener('input',e=>{S.p[i].n=e.target.value;renderTurn();save()}));
 document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.p[+s.dataset.p].g=b.dataset.g;segs();save()}));
-$('resetBtn').addEventListener('click',()=>{S.seen=[];S.cur=null;S.turn=0;S.deep=false;flip(false);closeSheet()});
+$('resetBtn').addEventListener('click',()=>{S.seen=[];S.cur=null;S.turn=0;S.deep=false;cardEl.classList.add('still');flip(false);closeSheet();requestAnimationFrame(()=>cardEl.classList.remove('still'))});
 
 /* ---------- start ---------- */
-function start(d){
-  let saved=d&&d.p?d:null;
-  if(!saved){try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){saved=null}}
+function start(){
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){saved=null}
   if(saved&&Array.isArray(saved.p)&&saved.cats)S=Object.assign(fresh(),saved);
   if(!S.cur){pick();S.up=true}
   cardEl.classList.add('still');cardEl.classList.toggle('up',!!S.up);
   renderAll();
   requestAnimationFrame(()=>requestAnimationFrame(()=>cardEl.classList.remove('still')));
 }
-start({});
+const load=$('load'),t0=performance.now();
+$('tip').textContent=TIPS[Math.floor(Math.random()*TIPS.length)];
+requestAnimationFrame(()=>requestAnimationFrame(()=>load.classList.add('go')));
+start();
+const fontsReady=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+Promise.race([fontsReady,new Promise(r=>setTimeout(r,2500))]).then(()=>{
+  setTimeout(()=>{load.classList.add('out');dealIn();setTimeout(()=>load.remove(),520)},Math.max(0,1700-(performance.now()-t0)));
+});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
