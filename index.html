@@ -556,24 +556,25 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* ---------- paintings, one per category (viewBox 520x420): moments between two people, gently animated ---------- */
 const HEAD='M58 420C66 368 84 326 96 292C72 270 42 238 40 190C38 120 82 70 140 66C190 62 222 96 226 140C228 156 232 168 244 186C248 192 244 196 236 197C238 204 236 208 232 211C236 216 234 222 228 224C230 236 226 246 214 248C200 250 192 254 190 264C188 278 194 290 206 300C252 318 290 350 300 420Z';
-const MAN='M36 420C50 372 76 334 92 300C70 280 46 252 42 206C38 140 76 82 136 74C152 72 168 72 182 78C206 88 222 110 226 138C228 150 228 160 232 170C236 180 246 188 248 196C249 200 244 202 238 202C240 208 238 212 234 214C238 220 236 226 230 228C232 238 232 250 222 256C212 262 200 262 194 268C190 276 194 284 200 290C204 294 202 298 200 302C254 318 304 352 318 420Z';
-const MANHAIR='M202 92C184 68 146 60 112 70C76 82 50 118 44 162C42 178 42 192 46 206C56 198 64 182 68 164C78 132 106 108 146 100C170 96 188 98 202 92Z';
-const WOMAN='M74 420C84 380 98 344 106 314C88 296 70 270 66 232C60 160 98 100 150 94C196 90 224 120 228 156C229 166 232 176 240 188C244 194 242 198 236 199C239 204 238 208 234 210C239 214 239 220 234 223C235 232 230 240 220 244C210 247 202 250 199 258C197 268 200 280 208 290C246 312 274 346 282 420Z';
-const WHAIR='M218 118C198 82 152 72 114 84C68 100 44 146 46 204C48 262 40 318 18 372C10 394 30 410 54 400C86 386 100 348 106 316C88 296 72 268 70 232C68 190 80 160 104 140C130 122 170 116 218 118Z';
+const MAN2='M20 420C34 372 62 336 86 306C64 286 44 254 40 210C34 140 74 78 140 70C196 64 230 96 236 136C238 148 238 156 242 164C248 176 258 190 260 200C261 206 256 208 250 208C252 214 250 218 246 220C250 226 248 232 242 234C246 248 244 262 232 270C216 280 202 282 196 290C192 298 196 306 204 312C258 330 314 362 330 420Z';
+const MHAIR2='M236 134C226 92 190 64 140 68C84 74 44 120 40 180C40 196 42 210 46 222C54 206 62 194 72 186C80 152 106 124 146 114C176 106 206 110 224 122C230 126 234 130 236 134Z';
+const BEARD='M117 192C120 234 144 268 186 284C208 291 228 286 238 272C247 260 248 246 244 236C238 239 232 239 228 235C232 230 234 226 236 222C226 226 214 225 206 220C190 236 162 230 146 204C140 196 128 190 117 192Z';
+const WOMAN2='M76 420C86 382 98 348 106 318C88 298 70 270 66 232C60 162 98 104 150 98C196 94 222 122 226 156C228 166 232 176 238 186C242 192 240 196 234 197C237 203 236 207 232 209C238 214 238 221 232 224C233 234 228 242 218 246C208 249 200 252 197 260C195 272 198 284 206 294C244 314 272 348 280 420Z';
+const WHAIR2='M228 152C224 110 192 84 148 84C94 86 54 130 52 196C50 254 46 304 24 356C16 378 20 398 40 402C70 406 94 376 106 332C90 306 76 276 74 240C72 196 86 160 114 138C144 116 186 120 212 138C220 142 224 146 228 152Z';
 const FLAME='M260 34C282 100 352 132 352 222C352 286 310 330 260 330C210 330 168 286 168 222C168 172 198 150 210 108C226 136 234 152 241 162C252 116 246 78 260 34Z';
 const MASK='M0-80C46-80 68-40 66 0C64 54 36 90 0 96C-36 90-64 54-66 0C-68-40-46-80 0-80ZM-38-12C-30-24-14-24-8-12C-14-2-30-2-38-12ZM38-12C30-24 14-24 8-12C14-2 30-2 38-12Z';
 const dust=(n,seed,col,y0,y1,cls)=>{let s=seed,o='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<n;i++){o+=`<circle class="${cls||'a-dust'}" style="animation-duration:${(4+r()*6).toFixed(1)}s;animation-delay:-${(r()*9).toFixed(1)}s" cx="${(r()*520).toFixed(1)}" cy="${(y0+r()*(y1-y0)).toFixed(1)}" r="${(.8+r()*2.2).toFixed(1)}" fill="${col}"/>`}return o};
 const ART={
 /* feelings: a man and a woman in profile, foreheads almost touching, a small heart beating between them */
 f:()=>`<defs><radialGradient id="fg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe3ea" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb3c2" stop-opacity=".45"/><stop offset="1" stop-color="#ff8aa0" stop-opacity="0"/></radialGradient>
-<linearGradient id="fm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a0c22"/><stop offset="1" stop-color="#86163a"/></linearGradient>
-<linearGradient id="fw" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#8e1b3d"/><stop offset="1" stop-color="#b0284c"/></linearGradient></defs>
+<linearGradient id="fm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a0a1c"/><stop offset="1" stop-color="#6e1230"/></linearGradient>
+<linearGradient id="fw" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#a4284e"/><stop offset="1" stop-color="#c23c62"/></linearGradient></defs>
 <circle cx="260" cy="190" r="196" fill="#fff" opacity=".06"/><circle cx="260" cy="190" r="140" fill="#fff" opacity=".06"/>
-<circle class="a-glow" cx="262" cy="204" r="150" fill="url(#fg)"/>
+<circle class="a-glow" cx="264" cy="200" r="150" fill="url(#fg)"/>
 ${dust(22,11,'#fff',40,330)}
-<g class="a-lean2"><g transform="translate(260 430) scale(.84) translate(-260 -430)"><g transform="translate(514 26) scale(-1 1)"><path d="${WOMAN}" fill="url(#fw)"/><path d="${WHAIR}" fill="#5e0d27"/><circle cx="130" cy="236" r="5" fill="#ffd6df"/></g></g></g>
-<g class="a-lean1"><g transform="translate(260 430) scale(.84) translate(-260 -430)"><g transform="translate(2 4)"><path d="${MAN}" fill="url(#fm)"/><path d="${MANHAIR}" fill="#3d0817"/><ellipse cx="118" cy="196" rx="11" ry="17" fill="#6c1030"/></g></g></g>
-<g class="a-beat"><path transform="translate(0 38)" d="M262 186C249 177 241 170 241 160C241 153 246 148 252 148C257 148 260 151 262 156C264 151 267 148 272 148C278 148 283 153 283 160C283 170 275 177 262 186Z" fill="#fff"/></g>`,
+<g class="a-lean2"><g transform="translate(260 430) scale(.84) translate(-260 -430)"><g transform="translate(538 30) scale(-1 1)"><path d="${WOMAN2}" fill="url(#fw)"/><path d="${WHAIR2}" fill="#4a0a1e"/><path d="M227 166L236 159M229 171L239 167M230 176L239 175" stroke="#4a0a1e" stroke-width="3" stroke-linecap="round"/><path d="M134 228v10" stroke="#ffd6df" stroke-width="3" stroke-linecap="round"/><circle cx="134" cy="243" r="5" fill="#ffd6df"/></g></g></g>
+<g class="a-lean1"><g transform="translate(260 430) scale(.84) translate(-260 -430)"><g transform="translate(-30 0)"><path d="${MAN2}" fill="url(#fm)"/><path d="${BEARD}" fill="#2e0611"/><path d="${MHAIR2}" fill="#2a0510"/><ellipse cx="124" cy="182" rx="12" ry="19" fill="#5e1028"/></g></g></g>
+<g class="a-beat"><path transform="translate(2 40)" d="M262 186C249 177 241 170 241 160C241 153 246 148 252 148C257 148 260 151 262 156C264 151 267 148 272 148C278 148 283 153 283 160C283 170 275 177 262 186Z" fill="#fff"/></g>`,
 
 /* honesty: a mask floating away from a face, light where the face was hidden */
 h:()=>`<defs><radialGradient id="hg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
