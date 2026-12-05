@@ -121,6 +121,7 @@ svg.i{width:20px;height:20px;flex:none}
   <div class="tools">
     <button class="ib" id="playersBtn" type="button" aria-label="اللاعبين"><svg class="i"><use href="#i-users"/></svg></button>
     <button class="ib" id="rulesBtn" type="button" aria-label="إزاي نلعب؟"><svg class="i"><use href="#i-help"/></svg></button>
+    <button class="ib" id="roundBtn" type="button" aria-label="دور جديد"><svg class="i"><use href="#i-again"/></svg></button>
   </div>
 </header>
 
@@ -279,9 +280,31 @@ svg.i{width:20px;height:20px;flex:none}
       <li>«عمّق» بيطلعلك سؤال متابعة عشان الكلام يفضل مفتوح. اضغطه أكتر من مرة.</li>
       <li>تقدر تقفل أي نوع كروت من المربعات اللي فوق.</li>
     </ul>
-    <div class="pbtns"><button class="btn main" id="okBtn" type="button">يلا نلعب</button><button class="btn" id="resetBtn" type="button"><svg><use href="#i-again"/></svg>نخلط من الأول</button></div>
+    <div class="pbtns"><button class="btn main" id="okBtn" type="button">يلا نلعب</button><button class="btn" id="resetBtn" type="button"><svg><use href="#i-again"/></svg>دور جديد</button></div>
   </div>
 </div>
+
+<style>
+.ask .panel{text-align:center}
+.ask .art2{width:96px;height:96px;margin:4px auto 14px;display:block}
+.ask p{font-size:16px;color:#f3d6df;margin:0 0 20px;text-wrap:balance}
+.ask p b{color:var(--paper);font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 120px);transform:translate(-50%,14px);z-index:6;background:var(--paper);color:var(--wine);padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 10px 30px #0008;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="sheet ask" id="ask" role="dialog" aria-modal="true" aria-labelledby="askT">
+  <div class="panel">
+    <svg class="art2" viewBox="0 0 96 96" aria-hidden="true">
+      <g transform="rotate(-14 48 54)"><rect x="24" y="16" width="44" height="62" rx="7" fill="#e2546e"/></g>
+      <g transform="rotate(4 48 54)"><rect x="28" y="18" width="44" height="62" rx="7" fill="#8f2648" stroke="#ffd9e3" stroke-opacity=".5"/></g>
+      <g transform="rotate(16 48 54)"><rect x="30" y="16" width="44" height="62" rx="7" fill="#fffaf2"/><circle cx="47" cy="47" r="8" fill="none" stroke="#8f2648" stroke-width="3"/><circle cx="56" cy="47" r="8" fill="none" stroke="#e2546e" stroke-width="3"/></g>
+    </svg>
+    <h2 id="askT">نبدأ دور جديد؟</h2>
+    <p id="askTxt"></p>
+    <div class="pbtns"><button class="btn main" id="askYes" type="button"><svg><use href="#i-again"/></svg>أيوه، نبدأ من الأول</button><button class="btn" id="askNo" type="button">لأ، نكمّل</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
@@ -593,7 +616,35 @@ sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
 ['p0n','p1n'].forEach((id,i)=>$(id).addEventListener('input',e=>{S.p[i].n=e.target.value;renderTurn();save()}));
 document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.p[+s.dataset.p].g=b.dataset.g;segs();save()}));
-$('resetBtn').addEventListener('click',()=>{S.seen=[];S.cur=null;S.turn=0;S.deep=false;cardEl.classList.add('still');flip(false);closeSheet();requestAnimationFrame(()=>cardEl.classList.remove('still'))});
+let toastT=0;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+function newRound(){
+  if(busy)return;busy=true;
+  (S.up?throwOut():Promise.resolve(null)).then(anim=>{
+    S.seen=[];S.cur=null;S.turn=0;S.deep=false;S.ref=0;S.fu=-1;S.fuo=[];
+    cardEl.classList.add('still');flip(false);renderAll();
+    const d=dealIn();if(anim)anim.cancel();
+    requestAnimationFrame(()=>cardEl.classList.remove('still'));
+    d.then(()=>{busy=false});
+    toast('الكروت رجعت كلها… دور جديد!');
+  });
+}
+const ask=$('ask');
+function openAsk(){
+  const n=S.seen.length,t=$('askTxt');t.textContent='';
+  const add=(s,b)=>{const e=document.createElement(b?'b':'span');e.textContent=s;t.appendChild(e)};
+  if(n){const w=n===1?'كارت واحد':n===2?'كارتين':n<=10?ar(n)+' كروت':ar(n)+' كارت';add('كل الكروت اللي اتسحبت (');add(w,1);add(') هترجع مكانها وتتخلط من تاني، والدور يبدأ من ');}
+  else add('الكروت هتتخلط من تاني، والدور يبدأ من ');
+  add(nm(0),1);add('. الأسامي والأنواع اللي اخترتوها هتفضل زي ما هي.');
+  ask.classList.add('open');$('askNo').focus();
+}
+function closeAsk(){ask.classList.remove('open')}
+$('roundBtn').addEventListener('click',openAsk);
+$('askNo').addEventListener('click',closeAsk);
+$('askYes').addEventListener('click',()=>{closeAsk();newRound()});
+ask.addEventListener('click',e=>{if(e.target===ask)closeAsk()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ask.classList.contains('open'))closeAsk()});
+$('resetBtn').addEventListener('click',()=>{sheet.classList.remove('open');openAsk()});
 
 /* ---------- start ---------- */
 function start(){
