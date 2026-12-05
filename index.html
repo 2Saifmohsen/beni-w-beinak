@@ -187,6 +187,43 @@ svg.i{width:20px;height:20px;flex:none}
 .cv.show .art svg{animation:grow .8s .12s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @keyframes grow{from{opacity:0;transform:scale(.85)}}
+.art .a-glow{animation:glw 3.4s ease-in-out infinite}
+@keyframes glw{50%{opacity:.55}}
+.art .a-beat{transform-box:fill-box;transform-origin:50% 50%;animation:beat 1.9s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}12%{transform:scale(1.2)}24%{transform:scale(1)}36%{transform:scale(1.12)}}
+.art .a-dust{animation:drift linear infinite}
+@keyframes drift{0%{transform:translateY(16px);opacity:0}25%{opacity:.75}100%{transform:translateY(-50px);opacity:0}}
+.art .a-tw{animation:tw ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.12}50%{opacity:.95}}
+.art .a-lean1{transform-box:view-box;transform-origin:170px 440px;animation:lean1 5.5s ease-in-out infinite}
+.art .a-lean2{transform-box:view-box;transform-origin:350px 440px;animation:lean2 5.5s ease-in-out infinite}
+@keyframes lean1{50%{transform:rotate(1.2deg)}}
+@keyframes lean2{50%{transform:rotate(-1.2deg)}}
+.art .a-bob{transform-box:view-box;transform-origin:350px 168px;animation:bob 4.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(10px,-12px) rotate(3deg)}}
+.art .a-wave{animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,100%{opacity:.1;transform:translateX(-4px)}50%{opacity:.8;transform:translateX(6px)}}
+.art .a-flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.95,1.06) skewX(2.5deg)}50%{transform:scale(1.04,.96) skewX(-2deg)}75%{transform:scale(.97,1.04) skewX(1.5deg)}}
+.art .a-flg{animation:flg 1.4s ease-in-out infinite}
+@keyframes flg{0%,100%{opacity:1}30%{opacity:.7}60%{opacity:.95}80%{opacity:.78}}
+.art .a-spark{animation:spark 2.2s ease-out infinite}
+@keyframes spark{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-84px);opacity:0}}
+.art .a-smoke{animation:smoke 3.6s ease-in-out infinite}
+@keyframes smoke{0%{opacity:0;transform:translateY(14px)}40%{opacity:.5}100%{opacity:0;transform:translate(6px,-34px)}}
+.art .a-sway{transform-box:fill-box;transform-origin:50% 0%;animation:sway 4.6s ease-in-out infinite}
+.art .a-sway2{transform-box:fill-box;transform-origin:50% 0%;animation:sway 5.8s ease-in-out -1.5s infinite reverse}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.art .a-sun{transform-box:fill-box;transform-origin:50% 50%;animation:sun 3.6s ease-in-out infinite}
+@keyframes sun{50%{transform:scale(1.09)}}
+.art .a-shoot{animation:shoot 7s ease-in infinite}
+@keyframes shoot{0%,60%{transform:translate(-90px,-45px);opacity:0}64%{opacity:1}80%{transform:translate(190px,95px);opacity:0}100%{opacity:0}}
+.art .a-nod{transform-box:view-box;transform-origin:256px 322px;animation:nod 6s ease-in-out infinite}
+@keyframes nod{50%{transform:rotate(-5deg)}}
+.art .a-fall{animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-60px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(160px) rotate(160deg);opacity:0}}
+.art .a-pulse{transform-box:fill-box;transform-origin:50% 50%;animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
 .cv.swap .art,.cv.swap .qa,.cv.swap .pill{opacity:0;transition:opacity .2s}
 .art,.qa,.pill{transition:opacity .25s}
 .cv.shake .qa{animation:sh .4s ease}
@@ -515,77 +552,82 @@ const card=()=>CARDS.find(c=>c.id===S.cur)||null;
 const pool=()=>CARDS.filter(c=>S.cats[c.c]&&!S.seen.includes(c.id));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-/* ---------- paintings, one per category (viewBox 520x420): moments between two people ---------- */
+/* ---------- paintings, one per category (viewBox 520x420): moments between two people, gently animated ---------- */
 const HEAD='M58 420C66 368 84 326 96 292C72 270 42 238 40 190C38 120 82 70 140 66C190 62 222 96 226 140C228 156 232 168 244 186C248 192 244 196 236 197C238 204 236 208 232 211C236 216 234 222 228 224C230 236 226 246 214 248C200 250 192 254 190 264C188 278 194 290 206 300C252 318 290 350 300 420Z';
+const MAN='M36 420C50 372 76 334 92 300C70 280 46 252 42 206C38 140 76 82 136 74C152 72 168 72 182 78C206 88 222 110 226 138C228 150 228 160 232 170C236 180 246 188 248 196C249 200 244 202 238 202C240 208 238 212 234 214C238 220 236 226 230 228C232 238 232 250 222 256C212 262 200 262 194 268C190 276 194 284 200 290C204 294 202 298 200 302C254 318 304 352 318 420Z';
+const MANHAIR='M202 92C184 68 146 60 112 70C76 82 50 118 44 162C42 178 42 192 46 206C56 198 64 182 68 164C78 132 106 108 146 100C170 96 188 98 202 92Z';
+const WOMAN='M74 420C84 380 98 344 106 314C88 296 70 270 66 232C60 160 98 100 150 94C196 90 224 120 228 156C229 166 232 176 240 188C244 194 242 198 236 199C239 204 238 208 234 210C239 214 239 220 234 223C235 232 230 240 220 244C210 247 202 250 199 258C197 268 200 280 208 290C246 312 274 346 282 420Z';
+const WHAIR='M218 118C198 82 152 72 114 84C68 100 44 146 46 204C48 262 40 318 18 372C10 394 30 410 54 400C86 386 100 348 106 316C88 296 72 268 70 232C68 190 80 160 104 140C130 122 170 116 218 118Z';
 const FLAME='M260 34C282 100 352 132 352 222C352 286 310 330 260 330C210 330 168 286 168 222C168 172 198 150 210 108C226 136 234 152 241 162C252 116 246 78 260 34Z';
 const MASK='M0-80C46-80 68-40 66 0C64 54 36 90 0 96C-36 90-64 54-66 0C-68-40-46-80 0-80ZM-38-12C-30-24-14-24-8-12C-14-2-30-2-38-12ZM38-12C30-24 14-24 8-12C14-2 30-2 38-12Z';
-const dust=(n,seed,col,y0,y1)=>{let s=seed,o='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<n;i++){o+=`<circle cx="${(r()*520).toFixed(1)}" cy="${(y0+r()*(y1-y0)).toFixed(1)}" r="${(.8+r()*2.2).toFixed(1)}" fill="${col}" opacity="${(.25+r()*.6).toFixed(2)}"/>`}return o};
+const dust=(n,seed,col,y0,y1,cls)=>{let s=seed,o='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<n;i++){o+=`<circle class="${cls||'a-dust'}" style="animation-duration:${(4+r()*6).toFixed(1)}s;animation-delay:-${(r()*9).toFixed(1)}s" cx="${(r()*520).toFixed(1)}" cy="${(y0+r()*(y1-y0)).toFixed(1)}" r="${(.8+r()*2.2).toFixed(1)}" fill="${col}"/>`}return o};
 const ART={
-/* feelings: two profiles, foreheads almost touching, a small light between them */
-f:()=>`<defs><radialGradient id="fg" cx="50%" cy="42%" r="50%"><stop offset="0" stop-color="#ffe3ea" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb3c2" stop-opacity=".45"/><stop offset="1" stop-color="#ff8aa0" stop-opacity="0"/></radialGradient>
-<linearGradient id="fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a1230"/><stop offset="1" stop-color="#a51f41"/></linearGradient>
-<linearGradient id="fr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#5e0d25"/><stop offset="1" stop-color="#8a1835"/></linearGradient></defs>
+/* feelings: a man and a woman in profile, foreheads almost touching, a small heart beating between them */
+f:()=>`<defs><radialGradient id="fg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe3ea" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb3c2" stop-opacity=".45"/><stop offset="1" stop-color="#ff8aa0" stop-opacity="0"/></radialGradient>
+<linearGradient id="fm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a0c22"/><stop offset="1" stop-color="#86163a"/></linearGradient>
+<linearGradient id="fw" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#8e1b3d"/><stop offset="1" stop-color="#b0284c"/></linearGradient></defs>
 <circle cx="260" cy="190" r="196" fill="#fff" opacity=".06"/><circle cx="260" cy="190" r="140" fill="#fff" opacity=".06"/>
-<circle cx="260" cy="176" r="150" fill="url(#fg)"/>
-${dust(22,11,'#fff',20,300)}
-<path d="${HEAD}" fill="url(#fl)" transform="translate(6 10)"/>
-<path d="${HEAD}" fill="url(#fr)" transform="translate(514 10) scale(-1 1)"/>
-<path d="M260 214C246 204 238 196 238 186C238 179 243 174 249 174C254 174 258 177 260 182C262 177 266 174 271 174C277 174 282 179 282 186C282 196 274 204 260 214Z" fill="#fff"/>`,
+<circle class="a-glow" cx="262" cy="204" r="150" fill="url(#fg)"/>
+${dust(22,11,'#fff',40,330)}
+<g class="a-lean2"><g transform="translate(260 430) scale(.84) translate(-260 -430)"><g transform="translate(514 26) scale(-1 1)"><path d="${WOMAN}" fill="url(#fw)"/><path d="${WHAIR}" fill="#5e0d27"/><circle cx="130" cy="236" r="5" fill="#ffd6df"/></g></g></g>
+<g class="a-lean1"><g transform="translate(260 430) scale(.84) translate(-260 -430)"><g transform="translate(2 4)"><path d="${MAN}" fill="url(#fm)"/><path d="${MANHAIR}" fill="#3d0817"/><ellipse cx="118" cy="196" rx="11" ry="17" fill="#6c1030"/></g></g></g>
+<g class="a-beat"><path transform="translate(0 38)" d="M262 186C249 177 241 170 241 160C241 153 246 148 252 148C257 148 260 151 262 156C264 151 267 148 272 148C278 148 283 153 283 160C283 170 275 177 262 186Z" fill="#fff"/></g>`,
 
-/* honesty: a mask lifted away from a face, light where the face was hidden */
+/* honesty: a mask floating away from a face, light where the face was hidden */
 h:()=>`<defs><radialGradient id="hg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <linearGradient id="hp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f2a6e"/><stop offset="1" stop-color="#1b44a8"/></linearGradient>
 <linearGradient id="hm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".5" stop-color="#d9e5ff"/><stop offset="1" stop-color="#c6d7ff"/></linearGradient></defs>
 <circle cx="250" cy="190" r="196" fill="#fff" opacity=".06"/><circle cx="250" cy="190" r="138" fill="#fff" opacity=".06"/>
-<circle cx="214" cy="170" r="120" fill="url(#hg)"/>
-${dust(18,7,'#fff',20,300)}
+<circle class="a-glow" cx="214" cy="170" r="120" fill="url(#hg)"/>
+${dust(18,7,'#fff',30,320)}
 <path d="${HEAD}" fill="url(#hp)" transform="translate(-34 12)"/>
-<g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"><path d="M234 150Q252 140 266 150"/><path d="M238 178Q260 170 276 182"/><path d="M234 206Q254 204 268 216"/></g>
-<g transform="translate(350 168) rotate(16)"><path d="${MASK}" fill="#0b2366" opacity=".25" transform="translate(8 10)"/><path d="${MASK}" fill="url(#hm)" fill-rule="evenodd"/><path d="M0 0L-7 30H7" fill="none" stroke="#9db8f5" stroke-width="2.5" stroke-linejoin="round"/></g>`,
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path class="a-wave" d="M234 150Q252 140 266 150"/><path class="a-wave" style="animation-delay:.3s" d="M238 178Q260 170 276 182"/><path class="a-wave" style="animation-delay:.6s" d="M234 206Q254 204 268 216"/></g>
+<g class="a-bob"><g transform="translate(350 168) rotate(16)"><path d="${MASK}" fill="#0b2366" opacity=".25" transform="translate(8 10)"/><path d="${MASK}" fill="url(#hm)" fill-rule="evenodd"/><path d="M0 0L-7 30H7" fill="none" stroke="#9db8f5" stroke-width="2.5" stroke-linejoin="round"/></g></g>`,
 
-/* dare: one struck match, an upright flame, a thin line of smoke */
+/* dare: one struck match, a living flame, sparks and a thread of smoke */
 d:()=>`<g transform="translate(-14 34)"><defs><radialGradient id="dg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2c4" stop-opacity=".7"/><stop offset=".5" stop-color="#ffc56b" stop-opacity=".25"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
 <linearGradient id="df" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
 <linearGradient id="dw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbe3bd"/><stop offset=".5" stop-color="#fbe3bd"/><stop offset=".5" stop-color="#e9c48e"/><stop offset="1" stop-color="#e9c48e"/></linearGradient></defs>
 <circle cx="276" cy="200" r="196" fill="#fff" opacity=".06"/><circle cx="276" cy="200" r="136" fill="#fff" opacity=".06"/>
-<circle cx="286" cy="110" r="150" fill="url(#dg)"/>
-<path d="M290 22C278 4 300-12 288-30" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+<circle class="a-flg" cx="286" cy="110" r="150" fill="url(#dg)"/>
+<path class="a-smoke" d="M290 22C278 4 300-12 288-30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
 <g transform="translate(286 176) rotate(28)"><rect x="-10" y="0" width="20" height="300" rx="6" fill="#a8380f" opacity=".35" transform="translate(10 8)"/><rect x="-10" y="0" width="20" height="300" rx="6" fill="url(#dw)"/><ellipse cx="0" cy="-2" rx="17" ry="24" fill="#7d1a08"/><ellipse cx="-5" cy="-9" rx="5" ry="8" fill="#b23515"/></g>
-<path d="${FLAME}" fill="url(#df)" transform="translate(286 170) scale(.5) translate(-260 -330)"/>
-<path d="${FLAME}" fill="#ffd36b" transform="translate(286 170) scale(.34) translate(-260 -330)"/>
-<path d="${FLAME}" fill="#fff6dc" transform="translate(286 170) scale(.19) translate(-260 -330)"/>
-<g fill="#ffe7a8"><circle cx="228" cy="96" r="3"/><circle cx="350" cy="72" r="2.4"/><circle cx="246" cy="44" r="2"/><circle cx="336" cy="128" r="2.6"/><circle cx="208" cy="150" r="1.8"/></g></g>`,
+<g class="a-flick"><path d="${FLAME}" fill="url(#df)" transform="translate(286 170) scale(.5) translate(-260 -330)"/></g>
+<g class="a-flick" style="animation-duration:.7s;animation-delay:-.2s"><path d="${FLAME}" fill="#ffd36b" transform="translate(286 170) scale(.34) translate(-260 -330)"/></g>
+<g class="a-flick" style="animation-duration:.55s;animation-delay:-.4s"><path d="${FLAME}" fill="#fff6dc" transform="translate(286 170) scale(.19) translate(-260 -330)"/></g>
+<g fill="#ffe7a8">${[[262,110,0],[300,96,.5],[280,120,1.1],[310,116,1.6],[270,100,.8]].map(([x,y,d])=>`<circle class="a-spark" style="animation-delay:-${d}s" cx="${x}" cy="${y}" r="${2+(x%3)}"/>`).join('')}</g></g>`,
 
-/* memories: an old photo of two people sitting close at sunset, another photo behind */
+/* memories: an old photo of two people at sunset, swaying as if pinned */
 m:()=>`<defs><clipPath id="mc"><rect x="-108" y="-108" width="216" height="186"/></clipPath>
 <linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb995"/><stop offset=".7" stop-color="#ffe2c4"/></linearGradient></defs>
 <circle cx="260" cy="200" r="196" fill="#fff" opacity=".06"/><circle cx="260" cy="200" r="136" fill="#fff" opacity=".06"/>
-${dust(16,5,'#fff',10,320)}
-<g transform="translate(330 184) rotate(11)"><rect x="-124" y="-124" width="248" height="268" rx="6" fill="#00463e" opacity=".28" transform="translate(10 12)"/><rect x="-124" y="-124" width="248" height="268" rx="6" fill="#f6f2e9"/><rect x="-108" y="-108" width="216" height="186" fill="#7fcfc2"/><path d="M-108 30Q-40-10 20 20T108 0V78H-108Z" fill="#3e9d8f"/></g>
-<g transform="translate(220 196) rotate(-6)">
+${dust(16,5,'#fff',20,330)}
+<g class="a-sway2"><g transform="translate(330 184) rotate(11)"><rect x="-124" y="-124" width="248" height="268" rx="6" fill="#00463e" opacity=".28" transform="translate(10 12)"/><rect x="-124" y="-124" width="248" height="268" rx="6" fill="#f6f2e9"/><rect x="-108" y="-108" width="216" height="186" fill="#7fcfc2"/><path d="M-108 30Q-40-10 20 20T108 0V78H-108Z" fill="#3e9d8f"/></g></g>
+<g class="a-sway"><g transform="translate(220 196) rotate(-6)">
 <rect x="-124" y="-124" width="248" height="268" rx="6" fill="#00463e" opacity=".3" transform="translate(10 14)"/>
 <rect x="-124" y="-124" width="248" height="268" rx="6" fill="#fdfaf3"/>
-<g clip-path="url(#mc)"><rect x="-108" y="-108" width="216" height="186" fill="url(#ms)"/><circle cx="30" cy="10" r="46" fill="#fff4e0"/>
+<g clip-path="url(#mc)"><rect x="-108" y="-108" width="216" height="186" fill="url(#ms)"/><circle class="a-sun" cx="30" cy="10" r="46" fill="#fff4e0"/>
 <path d="M-108 40Q-30 6 40 24T108 22V78H-108Z" fill="#0d6b5f"/>
 <g fill="#063d36"><circle cx="-6" cy="-2" r="11"/><path d="M-26 36C-26 16-18 8-6 8C6 8 14 16 14 36Z"/><circle cx="18" cy="2" r="10" transform="rotate(-14 18 2)"/><path d="M2 38C2 20 8 12 18 12C30 12 36 20 36 38Z"/></g></g>
 <path d="M-92 108C-70 98-56 116-34 104S2 98 18 108" fill="none" stroke="#6d8f8a" stroke-width="2.5" stroke-linecap="round"/>
-<rect x="-40" y="-136" width="80" height="26" fill="#fff" opacity=".55" transform="rotate(-4)"/></g>`,
+<rect x="-40" y="-136" width="80" height="26" fill="#fff" opacity=".55" transform="rotate(-4)"/></g></g>`,
 
-/* dreams: two people on a hill under a huge moon, one head on the other's shoulder */
+/* dreams: two people under a huge moon, stars twinkling, a shooting star now and then */
 w:()=>`<defs><radialGradient id="wg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<linearGradient id="wm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9ddff"/></linearGradient></defs>
-${dust(34,3,'#fff',0,250)}
-<circle cx="300" cy="200" r="190" fill="url(#wg)"/>
+<linearGradient id="wm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9ddff"/></linearGradient>
+<linearGradient id="ws" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+${dust(36,3,'#fff',0,250,'a-tw')}
+<circle class="a-glow" cx="300" cy="200" r="190" fill="url(#wg)"/>
 <circle cx="300" cy="200" r="128" fill="url(#wm)"/>
 <g fill="#d8c9ff" opacity=".55"><circle cx="262" cy="166" r="18"/><circle cx="336" cy="232" r="12"/><circle cx="322" cy="150" r="8"/><circle cx="250" cy="246" r="9"/></g>
-<path d="M92 60L178 104" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M60 44L92 60" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+<g class="a-shoot"><path d="M60 50L150 96" stroke="url(#ws)" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="96" r="3" fill="#fff"/></g>
 <path d="M0 316Q130 278 270 300T520 286V440H0Z" fill="#4b33b5"/>
 <path d="M0 352Q150 318 300 340T520 338V440H0Z" fill="#2c1b7a"/>
-<g fill="#160b45"><circle cx="232" cy="296" r="17"/><path d="M198 348C198 320 212 312 232 312C252 312 264 322 266 348Z"/><circle cx="260" cy="306" r="15" transform="rotate(-18 260 306)"/><path d="M244 350C246 328 256 320 270 320C286 320 294 330 296 350Z"/></g>`,
+<g fill="#160b45"><circle cx="232" cy="296" r="17"/><path d="M198 348C198 320 212 312 232 312C252 312 264 322 266 348Z"/><g class="a-nod"><circle cx="260" cy="306" r="15" transform="rotate(-18 260 306)"/></g><path d="M244 350C246 328 256 320 270 320C286 320 294 330 296 350Z"/></g>`,
 
-/* end of the deck: the two rings with confetti in the category colours */
-e:()=>`${dust(30,9,'#fff',10,400)}${CATS.map((c,i)=>`<circle cx="${60+i*100}" cy="${60+(i%2)*60}" r="${8+i*2}" fill="${c.c}"/><rect x="${30+i*96}" y="${300+(i%2)*40}" width="20" height="20" rx="4" fill="${c.c}" transform="rotate(${i*25} ${40+i*96} ${310+(i%2)*40})"/>`).join('')}
-<circle cx="226" cy="210" r="86" fill="none" stroke="#fff" stroke-width="20"/><circle cx="294" cy="210" r="86" fill="none" stroke="#ff8fa8" stroke-width="20"/><path d="M226 124A86 86 0 0 1 260 131" fill="none" stroke="#fff" stroke-width="20"/>`
+/* end of the deck: the two rings, confetti falling in the category colours */
+e:()=>`${dust(30,9,'#fff',10,400,'a-tw')}${CATS.map((c,i)=>`<g class="a-fall" style="animation-duration:${4+i*.7}s;animation-delay:-${i*.9}s"><circle cx="${60+i*100}" cy="${60+(i%2)*60}" r="${8+i*2}" fill="${c.c}"/></g><g class="a-fall" style="animation-duration:${5+i*.6}s;animation-delay:-${i*1.3+.4}s"><rect x="${30+i*96}" y="${200+(i%2)*40}" width="20" height="20" rx="4" fill="${c.c}"/></g>`).join('')}
+<g class="a-pulse"><circle cx="226" cy="210" r="86" fill="none" stroke="#fff" stroke-width="20"/><circle cx="294" cy="210" r="86" fill="none" stroke="#ff8fa8" stroke-width="20"/><path d="M226 124A86 86 0 0 1 260 131" fill="none" stroke="#fff" stroke-width="20"/></g>`
 };
 
 const paint=k=>`<svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid slice">${ART[k]()}</svg>`;
