@@ -1,4 +1,4 @@
-const V='bwb-v5';
+const V='bwb-v6';
 const FILES=[
   './',
   'index.html',
@@ -6,12 +6,18 @@ const FILES=[
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
-  'fonts/el-messiri-arabic-500-normal.woff2',
-  'fonts/el-messiri-arabic-600-normal.woff2',
-  'fonts/lalezar-arabic-400-normal.woff2',
-  'fonts/readex-pro-arabic-400-normal.woff2',
-  'fonts/readex-pro-arabic-500-normal.woff2',
-  'fonts/readex-pro-arabic-600-normal.woff2',
+  'fonts/alexandria-arabic-700-normal.woff2',
+  'fonts/alexandria-arabic-800-normal.woff2',
+  'fonts/alexandria-latin-700-normal.woff2',
+  'fonts/alexandria-latin-800-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-latin-400-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-latin-500-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-latin-600-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-latin-700-normal.woff2'
 ];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

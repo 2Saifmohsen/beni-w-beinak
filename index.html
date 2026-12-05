@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#22101b">
+<meta name="theme-color" content="#120e14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,24 +14,30 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1284x2778.png">
 <title>بيني وبينك</title>
 <style>
-/* VOICE occasion: intimate, warm, a little playful
-   IDEA a printed deck of conversation cards dealt on a wine-dark table
-   PICTURE the dealt card, large, with a painted scene per category; a shuffling deck on the loading screen
-   COLOUR wine table #22101b, paper #fffaf2, pink accent; rose, blue, flame, teal, night violet per category
-   TYPE Lalezar for the name and labels, El Messiri for questions, Readex Pro for controls
-   LAYOUT one phone screen: header, five category tiles, whose turn, the card, buttons and progress */
-@font-face{font-family:"El Messiri";font-weight:500;font-display:swap;src:url(fonts/el-messiri-arabic-500-normal.woff2) format("woff2")}
-@font-face{font-family:"El Messiri";font-weight:600 700;font-display:swap;src:url(fonts/el-messiri-arabic-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Lalezar";font-weight:400;font-display:swap;src:url(fonts/lalezar-arabic-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Readex Pro";font-weight:400;font-display:swap;src:url(fonts/readex-pro-arabic-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Readex Pro";font-weight:500;font-display:swap;src:url(fonts/readex-pro-arabic-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Readex Pro";font-weight:600;font-display:swap;src:url(fonts/readex-pro-arabic-600-normal.woff2) format("woff2")}
-:root{color-scheme:dark;--bg:#22101b;--ink:#fbe9ee;--mute:#dcb0bf;--paper:#fffaf2;--pink:#ff8fa8;--wine:#5a1630;--line:#ffffff26;--table:radial-gradient(ellipse 90% 70% at 50% 45%,#4a1d33,#22101b 75%) #22101b}
+/* VOICE occasion: intimate and playful, like a modern stories app
+   IDEA a deck of conversation cards; each drawn card floods the whole screen with its colour
+   PICTURE the fanned deck before drawing; after drawing, a giant painted symbol per category
+   COLOUR night plum #120e14; rose, blue, orange, teal, violet fill the screen per category; white type
+   TYPE Alexandria 800 for questions and headings, IBM Plex Sans Arabic for everything else
+   LAYOUT one phone screen: header, whose turn, the deck or the painted symbol, the question, actions */
+@font-face{font-family:"Alexandria";font-weight:700;font-display:swap;src:url(fonts/alexandria-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:700;font-display:swap;src:url(fonts/alexandria-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Alexandria";font-weight:800;font-display:swap;src:url(fonts/alexandria-arabic-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:800;font-display:swap;src:url(fonts/alexandria-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Plex";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Plex";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Plex";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Plex";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:dark;--bg:#120e14;--panel:#1e1722;--mute:#cbbfd0;--dim:#9a8ea0;--line:#ffffff24;--c:#e5405e;--safeT:max(10px,env(safe-area-inset-top));--safeB:max(16px,env(safe-area-inset-bottom))}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-body{background:var(--table);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip;overflow-y:auto;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-touch-callout:none}
-button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;overscroll-behavior:none}
+body{color:#fff;font:16px/1.55 Plex,system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
 svg.i{width:20px;height:20px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -47,260 +53,219 @@ svg.i{width:20px;height:20px;flex:none}
   <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.3 19c.6-3 2.9-4.8 5.7-4.8s5.1 1.8 5.7 4.8"/><circle cx="16.8" cy="9.2" r="2.5"/><path d="M16.2 14.3c2.6-.2 4.5 1.4 5 4.2"/></g></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1 .8-1 1.5v.5"/></g><circle cx="12" cy="16.9" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5.5M11 6l-6 6 6 6"/></symbol>
-  <symbol id="i-deep" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M5 4.8h14a1.6 1.6 0 0 1 1.6 1.6v8.8a1.6 1.6 0 0 1-1.6 1.6h-8.6l-4.6 3.6v-3.6H5a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 5 4.8z"/><circle cx="8.4" cy="10.8" r="1.2" fill="currentColor"/><circle cx="12" cy="10.8" r="1.2" fill="currentColor"/><circle cx="15.6" cy="10.8" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13.5M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-deep" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M5 4.8h14a1.6 1.6 0 0 1 1.6 1.6v8.8a1.6 1.6 0 0 1-1.6 1.6h-8.6l-4.6 3.6v-3.6H5a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 5 4.8z"/><circle cx="8.4" cy="10.8" r="1.2" fill="currentColor"/><circle cx="12" cy="10.8" r="1.2" fill="currentColor"/><circle cx="15.6" cy="10.8" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
   <symbol id="i-again" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 7h3.4c2.4 0 3.7 1.2 4.9 3.5l1.1 2.1c1.2 2.3 2.5 3.4 4.9 3.4H20M17.3 13.4 20 16l-2.7 2.6M4 17h3.4c1.4 0 2.3-.4 3.1-1.1M20 7h-1.7c-1.4 0-2.3.4-3.1 1.1M17.3 4.4 20 7l-2.7 2.6"/></symbol>
+  <symbol id="i-rings" viewBox="0 0 48 48"><circle cx="19" cy="24" r="10" fill="none" stroke="#fff" stroke-width="4"/><circle cx="29" cy="24" r="10" fill="none" stroke="#ff8fa8" stroke-width="4"/><path d="M19 14A10 10 0 0 1 24 15.3" fill="none" stroke="#fff" stroke-width="4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></symbol>
 </svg>
 
+<!-- ============ LOADING ============ -->
 <style>
-.load{position:fixed;inset:0;z-index:20;background:var(--table);display:grid;place-content:center;justify-items:center;gap:22px;transition:opacity .5s ease,transform .5s ease}
-.load.out{opacity:0;transform:scale(1.05);pointer-events:none}
-.lmark{width:150px;height:150px;border-radius:34px;overflow:hidden;box-shadow:0 20px 50px #0008}
+.load{position:fixed;inset:0;z-index:30;background:radial-gradient(ellipse 85% 60% at 50% 45%,#2a1a2c,#120e14 72%) #120e14;display:grid;place-content:center;justify-items:center;gap:22px;transition:opacity .5s ease,transform .5s ease}
+.load.out{opacity:0;transform:scale(1.06);pointer-events:none}
+.lmark{width:150px;height:150px;border-radius:34px;overflow:hidden;box-shadow:0 20px 50px #0009}
 .lmark svg{width:100%;height:100%;display:block}
-.load h2{font:400 44px/1 Lalezar,sans-serif;color:var(--paper);margin:0}
+.load h2{font:800 42px/1 Alexandria,sans-serif;margin:0;letter-spacing:-.5px}
 .load .sub{margin:0;font-size:16px;color:var(--mute)}
-.lfoot{position:absolute;inset-inline:0;bottom:max(70px,calc(env(safe-area-inset-bottom) + 44px));display:grid;justify-items:center;gap:14px;padding:0 32px}
+.lfoot{position:absolute;inset-inline:0;bottom:calc(var(--safeB) + 54px);display:grid;justify-items:center;gap:14px;padding:0 32px}
 .lbar{width:min(190px,52vw);height:4px;border-radius:2px;background:#ffffff1c;overflow:hidden}
-.lbar i{display:block;height:100%;width:0;background:var(--pink);border-radius:2px;transition:width 1.5s cubic-bezier(.3,.6,.3,1)}
+.lbar i{display:block;height:100%;width:0;background:#fff;border-radius:2px;transition:width 1.5s cubic-bezier(.3,.6,.3,1)}
 .load.go .lbar i{width:100%}
-.tip{margin:0;font-size:14px;color:#c99aab;text-align:center;text-wrap:balance}
-.c1,.c2,.rg{transform-box:view-box}
-.c1{transform-origin:512px 640px;animation:sw1 1.6s ease-in-out infinite}
-.c2{transform-origin:512px 640px;animation:sw2 1.6s ease-in-out infinite}
-.rg{transform-origin:512px 512px;animation:rg 1.6s ease-in-out infinite}
-@keyframes sw1{0%,100%{transform:none}50%{transform:rotate(-9deg) translate(-22px,6px)}}
-@keyframes sw2{0%,100%{transform:none}50%{transform:rotate(8deg) translate(22px,-8px)}}
-@keyframes rg{0%,100%{transform:none}50%{transform:scale(1.08)}}
+.tip{margin:0;font-size:14px;color:var(--dim);text-align:center;text-wrap:balance}
+.lc{transform-box:view-box;transform-origin:512px 760px}
+.load .lc{animation:fanx 1.8s ease-in-out infinite}
+@keyframes fanx{0%,100%{transform:rotate(0)}50%{transform:rotate(var(--k))}}
 </style>
 <div class="load" id="load" aria-hidden="true">
-  <div class="lmark">
-    <svg viewBox="0 0 1024 1024">
-      <defs>
-        <radialGradient id="ibg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#b43d66"/><stop offset="1" stop-color="#4a1029"/></radialGradient>
-        <pattern id="ilat" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H64M0 0V64" stroke="#fff" stroke-opacity=".07" stroke-width="3"/></pattern>
-      </defs>
-      <rect width="1024" height="1024" fill="url(#ibg)"/><rect width="1024" height="1024" fill="url(#ilat)"/>
-      <g class="c1"><g transform="rotate(-11 512 540)">
-        <rect x="326" y="274" width="400" height="560" rx="46" fill="#2a0a18" opacity=".35"/>
-        <rect x="312" y="252" width="400" height="560" rx="46" fill="#e2546e"/>
-        <rect x="338" y="278" width="348" height="508" rx="30" fill="none" stroke="#ffd9e3" stroke-opacity=".55" stroke-width="5"/>
-      </g></g>
-      <g class="c2"><g transform="rotate(7 512 520)">
-        <rect x="328" y="258" width="400" height="560" rx="46" fill="#2a0a18" opacity=".4"/>
-        <rect x="312" y="232" width="400" height="560" rx="46" fill="#fffaf2"/>
-        <rect x="338" y="258" width="348" height="508" rx="30" fill="none" stroke="#e2546e" stroke-opacity=".35" stroke-width="5"/>
-        <g class="rg">
-          <circle cx="468" cy="512" r="92" fill="none" stroke="#8f2648" stroke-width="30"/>
-          <circle cx="556" cy="512" r="92" fill="none" stroke="#e2546e" stroke-width="30"/>
-          <path d="M468 420A92 92 0 0 1 512 431" fill="none" stroke="#8f2648" stroke-width="30"/>
-        </g>
-      </g></g>
-    </svg>
-  </div>
+  <div class="lmark"><svg viewBox="0 0 1024 1024" id="lmark"></svg></div>
   <h2>بيني وبينك</h2>
   <p class="sub">كلام من القلب</p>
   <div class="lfoot"><div class="lbar"><i></i></div><p class="tip" id="tip"></p></div>
 </div>
 
+<!-- ============ HEADER ============ -->
 <style>
-.app{height:100%;min-height:640px;display:flex;flex-direction:column;max-width:720px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
-.logo{display:flex;align-items:center;gap:9px}
-.logo svg{width:36px;height:36px;flex:none}
-.logo h1{font:400 28px/1 Lalezar,sans-serif;margin:0;color:var(--paper);padding-top:4px}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:var(--safeT) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));height:calc(var(--safeT) + 56px);pointer-events:none}
+.hdr>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:8px;font:800 22px/1 Alexandria,sans-serif;margin:0}
+.logo svg{width:30px;height:30px}
 .tools{display:flex;gap:8px}
-.ib{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#ffffff0f;display:grid;place-items:center;padding:0}
-.ib:hover{background:#ffffff1f}
+.ib{width:44px;height:44px;border-radius:50%;background:#ffffff21;display:grid;place-items:center;color:#fff;transition:background .2s,transform .12s}
+.ib:active{transform:scale(.92)}
 </style>
-<div class="app">
-<header class="top">
-  <div class="logo">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="24" r="10" fill="none" stroke="#fffaf2" stroke-width="4"/><circle cx="29" cy="24" r="10" fill="none" stroke="#ff8fa8" stroke-width="4"/><path d="M19 14A10 10 0 0 1 24 15.3" fill="none" stroke="#fffaf2" stroke-width="4"/></svg>
-    <h1>بيني وبينك</h1>
-  </div>
+<header class="hdr">
+  <h1 class="logo"><svg aria-hidden="true"><use href="#i-rings"/></svg>بيني وبينك</h1>
   <div class="tools">
-    <button class="ib" id="playersBtn" type="button" aria-label="اللاعبين"><svg class="i"><use href="#i-users"/></svg></button>
+    <button class="ib" id="playersBtn" type="button" aria-label="مين بيلعب؟"><svg class="i"><use href="#i-users"/></svg></button>
     <button class="ib" id="rulesBtn" type="button" aria-label="إزاي نلعب؟"><svg class="i"><use href="#i-help"/></svg></button>
     <button class="ib" id="roundBtn" type="button" aria-label="دور جديد"><svg class="i"><use href="#i-again"/></svg></button>
   </div>
 </header>
 
+<!-- ============ DECK VIEW ============ -->
 <style>
-.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
-.chip{display:grid;justify-items:center;align-content:center;gap:2px;min-height:58px;padding:7px 2px 6px;border-radius:15px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 24%,transparent);font-size:13px;font-weight:500;line-height:1.25;transition:background .2s,border-color .2s,opacity .2s}
-.chip .n{display:flex;align-items:center;gap:5px}
-.chip svg{width:19px;height:19px;color:color-mix(in srgb,var(--c) 62%,#fff)}
-.chip b{font-weight:400;color:var(--mute)}
-.chip[aria-pressed=false]{background:transparent;border-color:var(--line);color:#9c7787}
-.chip[aria-pressed=false] svg{color:#6f4e5c}
-.chip[aria-pressed=false] b{color:#7d5a69}
-</style>
-<nav class="cats" id="cats" aria-label="أنواع الكروت"></nav>
-
-<style>
-.turn{align-self:center;display:flex;align-items:center;gap:12px;margin-top:12px;padding:6px;padding-inline-end:16px;border-radius:999px;border:1.5px solid var(--line);background:#ffffff0c;max-width:100%}
-.turn:hover{background:#ffffff16}
-.turn>svg{color:var(--mute);width:18px;height:18px}
-.tok{display:flex;align-items:center;gap:8px}
-.tok i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:400 19px/1 Lalezar,sans-serif;font-style:normal;background:var(--pc);color:#2a0d1a;padding-top:3px}
-.tok span{display:grid;line-height:1.2;text-align:start}
-.tok strong{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:7em}
-.tok small{font-size:13px;color:var(--mute)}
-.turn.flash{animation:fl .45s ease}
-@keyframes fl{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
-</style>
-<button class="turn" id="turn" type="button" aria-live="polite" aria-label="مين بيسأل ومين بيجاوب"></button>
-
-<style>
-.stage{flex:1 1 auto;min-height:330px;position:relative;container-type:size;display:grid;place-items:center;margin:12px 0 6px}
-.slot{position:relative;width:min(86vw,330px);width:min(94cqw,410px,calc((100cqh - 14px)*.714));aspect-ratio:5/7;container-type:inline-size}
-.ghost{position:absolute;inset:0;border-radius:22px;background:#6a1b3a;box-shadow:0 8px 20px #0005}
-.ghost.g1{transform:rotate(-4deg) translate(9px,6px)}
-.ghost.g2{transform:rotate(3deg) translate(-8px,8px);background:#561431}
-.mover{position:absolute;inset:0;perspective:1500px}
-.mover.shake{animation:sh .4s ease}
-@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
-.card{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
-.card.up{transform:rotateY(180deg)}
-.card.still{transition:none}
-.card:not(.up){cursor:pointer}
-.side{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 22px 44px #000a}
-.back svg{position:absolute;inset:0;width:100%;height:100%}
-.bk{position:absolute;inset-inline:0;bottom:14%;text-align:center;display:grid;gap:6px}
-.bk span:first-child{font:400 clamp(28px,11cqi,42px)/1 Lalezar,sans-serif;color:var(--paper)}
-.bk span:last-child{font-size:14px;color:#ffd6e1}
-.front{transform:rotateY(180deg);background:var(--paper);color:#2a1620;padding:10px;display:grid;grid-template-rows:50% minmax(0,1fr) auto;transition:grid-template-rows .35s}
-.front::after{content:"";position:absolute;inset:5px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);pointer-events:none}
-.card.deep .front{grid-template-rows:30% minmax(0,1fr) auto}
-.art{border-radius:15px;overflow:hidden;position:relative;background:var(--c)}
-#art,#art svg{position:absolute;inset:0;width:100%;height:100%}
-.tag{position:absolute;bottom:10px;inset-inline-start:10px;display:flex;align-items:center;gap:6px;padding:6px 10px 4px 12px;border-radius:999px;background:var(--paper);color:var(--c);font:400 16px/1.1 Lalezar,sans-serif;box-shadow:0 4px 14px #0003}
-.tag svg{width:16px;height:16px;margin-top:-2px}
-.txt{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px 10px;overflow-y:auto}
-.q{font:600 clamp(17px,7cqi,28px)/1.55 "El Messiri",serif;margin:0;text-wrap:balance}
-.q.l{font-size:clamp(16px,6.3cqi,25px)}
-.q.xl{font-size:clamp(15px,5.6cqi,22px)}
-.fu{margin:0;padding:10px 13px 11px;border-radius:16px 16px 16px 5px;background:color-mix(in srgb,var(--c) 13%,#fff);font-size:15px;line-height:1.55}
-.fu[hidden]{display:none}
-.fu small{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:color-mix(in srgb,var(--c) 80%,#000);margin-bottom:2px}
-.fu small svg{width:15px;height:15px}
-.fu.pop{animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
-@keyframes pop{from{transform:translateY(8px) scale(.96);opacity:0}to{transform:none;opacity:1}}
-.cf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 6px;padding:8px 0 2px;border-top:1px dashed color-mix(in srgb,var(--c) 40%,transparent);font-size:13px;color:#8a7180}
-.cf b{font:400 15px/1 Lalezar,sans-serif;color:var(--c);padding-top:2px}
-</style>
-<main class="stage">
-  <div class="slot">
-    <div class="ghost g1"></div><div class="ghost g2"></div>
-    <div class="mover" id="mover">
-      <div class="card" id="card" role="button" tabindex="0" aria-label="اسحب كارت">
-        <div class="side back">
-          <svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs><pattern id="lat" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H22M0 0V22" stroke="#b8466f" stroke-width="1.3"/></pattern>
-            <radialGradient id="bg0" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#a52f57"/><stop offset="1" stop-color="#7c1f3f"/></radialGradient></defs>
-            <rect width="250" height="350" fill="url(#bg0)"/>
-            <rect width="250" height="350" fill="url(#lat)" opacity=".55"/>
-            <rect x="12" y="12" width="226" height="326" rx="14" fill="none" stroke="#ffd9e3" stroke-opacity=".6" stroke-width="1.5"/>
-            <rect x="19" y="19" width="212" height="312" rx="9" fill="none" stroke="#ffd9e3" stroke-opacity=".3"/>
-            <circle cx="125" cy="148" r="66" fill="#6e1a38"/>
-            <circle cx="125" cy="148" r="66" fill="none" stroke="#ffd9e3" stroke-opacity=".55" stroke-width="1.5"/>
-            <circle cx="125" cy="148" r="58" fill="none" stroke="#ffd9e3" stroke-opacity=".25" stroke-dasharray="2 5"/>
-            <circle cx="108" cy="148" r="27" fill="none" stroke="#fffaf2" stroke-width="6"/>
-            <circle cx="142" cy="148" r="27" fill="none" stroke="#ff8fa8" stroke-width="6"/>
-            <path d="M108 121A27 27 0 0 1 125 127" fill="none" stroke="#fffaf2" stroke-width="6"/>
-          </svg>
-          <div class="bk"><span>بيني وبينك</span><span>اضغط عشان تسحب كارت</span></div>
-        </div>
-        <div class="side front" id="front">
-          <div class="art"><div id="art"></div><span class="tag"><svg><use id="tagi" href="#i-f"/></svg><span id="tag"></span></span></div>
-          <div class="txt">
-            <p class="q" id="q"></p>
-            <p class="fu" id="fu" hidden><small><svg><use href="#i-deep"/></svg>سؤال متابعة</small><span id="fut"></span></p>
-          </div>
-          <div class="cf"><b>بيني وبينك</b><span id="cnt"></span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</main>
-
-<style>
-.ctrl{display:flex;gap:8px}
-.btn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:54px;padding:10px 6px;border-radius:16px;border:1.5px solid #ffffff38;background:#ffffff0f;font-weight:500;font-size:16px;white-space:nowrap;transition:transform .12s,background .2s}
-.btn:hover{background:#ffffff1f}
-.btn:active{transform:scale(.96)}
-.btn svg{width:19px;height:19px;flex:none}
-.btn.main{flex:1.2 1 0;background:var(--paper);color:var(--wine);border-color:var(--paper);font-weight:600}
-.btn.main:hover{background:#fff}
-.prog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--mute)}
-.prog .bar{flex:1;height:4px;border-radius:2px;background:#ffffff1a;overflow:hidden}
-.prog .bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:2px;transition:width .5s ease}
+.view{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(var(--safeT) + 66px) max(20px,env(safe-area-inset-right)) var(--safeB) max(20px,env(safe-area-inset-left));overflow:hidden}
+.dv{background:radial-gradient(ellipse 85% 55% at 50% 50%,#2a1a2c,#120e14 70%) #120e14}
+.lead h2{font:800 clamp(32px,10vw,42px)/1.1 Alexandria,sans-serif;margin:6px 0 0;letter-spacing:-.5px}
+.lead p{margin:8px 0 0;font-size:17px;color:var(--mute)}
+.lead p b{color:#fff;font-weight:600}
+.fan{flex:1 1 auto;min-height:230px;position:relative;container-type:size;margin:10px 0 6px}
+.fc{position:absolute;left:50%;top:50%;height:min(90cqh,340px);aspect-ratio:5/7;border-radius:26px;transform:translate(-50%,-50%) translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));box-shadow:0 22px 44px #0009}
+.fb svg{position:absolute;top:16px;right:16px;width:28px;height:28px;color:#fff}
+.ff{background:#f8f2f4;color:#120e14;display:grid;place-content:center;justify-items:center;gap:2px;text-align:center}
+.ff .em{width:min(118px,34cqh);height:min(118px,34cqh)}
+.ff b{font:800 26px/1.3 Alexandria,sans-serif;margin-top:8px}
+.ff small{font-size:15px;color:#7a6c7e}
+.ff:active{transform:translate(-50%,-50%) scale(.97)}
+.dv.deal .fc{animation:deal .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes deal{from{opacity:0;transform:translate(-50%,-40%) scale(.9)}}
+.ff{animation:breathe 2.8s ease-in-out infinite}
+.dv.deal .ff{animation:deal .5s cubic-bezier(.2,.8,.2,1) both,breathe 2.8s ease-in-out .9s infinite;animation-delay:calc(var(--i)*55ms),.9s}
+@keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.025)}}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0 18px}
+.cat{display:grid;justify-items:center;gap:1px;font-size:14px;font-weight:500;color:#eadfee;line-height:1.3;padding:4px 0}
+.cat .c{width:54px;height:54px;margin-bottom:6px;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--c);transition:background .2s,box-shadow .2s}
+.cat .c svg{width:24px;height:24px;color:#fff}
+.cat small{font-size:13px;color:var(--dim)}
+.cat[aria-pressed=false]{color:#7d7083}
+.cat[aria-pressed=false] .c{background:#2a2230;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #3a3040}
+.cat[aria-pressed=false] .c svg{color:#6d5f74}
+.big{width:100%;height:62px;border-radius:22px;background:#fff;color:var(--bg);display:flex;align-items:center;justify-content:center;gap:10px;font:700 20px Plex,sans-serif;transition:transform .12s}
+.big:active{transform:scale(.97)}
+.prog{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px;color:#b3a7b8}
+.prog .bar{flex:1;height:4px;border-radius:2px;background:#ffffff1c;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:#fff;border-radius:2px;transition:width .5s}
 .prog span{white-space:nowrap}
-@media(max-width:370px){.btn{font-size:15px;gap:5px}.btn svg{display:none}}
 </style>
-<footer>
-  <div class="ctrl" id="ctrl"></div>
+<section class="view dv" id="deck" aria-label="الكوتشينة">
+  <div class="lead"><h2 id="dTurn">دور لاعب ١</h2><p id="dSub"></p></div>
+  <div class="fan" id="fan"></div>
+  <div class="cats" id="cats" role="group" aria-label="أنواع الكروت"></div>
+  <button class="big" id="drawBtn" type="button">اسحب كارت</button>
   <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="left"></span></div>
-</footer>
-</div>
+</section>
 
+<!-- ============ CARD VIEW ============ -->
 <style>
-.sheet{position:fixed;inset:0;background:#0b0409b8;display:none;align-items:flex-end;justify-content:center;z-index:5}
+.cv{background-color:var(--c);background-image:linear-gradient(172deg,#ffffff1c 0%,#ffffff00 40%,#00000026 100%);-webkit-clip-path:circle(0px at var(--ox,50%) var(--oy,55%));clip-path:circle(0px at var(--ox,50%) var(--oy,55%));transition:clip-path .62s cubic-bezier(.65,0,.25,1),-webkit-clip-path .62s cubic-bezier(.65,0,.25,1),background-color .45s ease,transform .38s cubic-bezier(.5,0,.75,.2);transform-origin:50% 100%;z-index:2;pointer-events:none;touch-action:pan-y}
+.cv.show{-webkit-clip-path:circle(160vmax at var(--ox,50%) var(--oy,55%));clip-path:circle(160vmax at var(--ox,50%) var(--oy,55%));pointer-events:auto}
+.cv.out{transform:translateX(-115%) rotate(-7deg)}
+.cv.drag{transition:background-color .45s ease}
+.cv.still{transition:none}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1;margin-top:2px}
+.pill{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#ffffff2b;font-size:15px;font-weight:600;white-space:nowrap}
+.pill svg{width:17px;height:17px}
+.pc{font-weight:500;opacity:.85;padding-inline-start:9px;border-inline-start:1.5px solid #ffffff59}
+.pc:empty{display:none}
+.who{display:flex;align-items:center;gap:6px;font-size:14px;padding:4px;border-radius:999px}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 Alexandria,sans-serif;color:#2a0d1a;background:var(--pc);padding-top:1px}
+.who svg{width:15px;height:15px;opacity:.85}
+.art{flex:1 1 auto;min-height:120px;position:relative;margin:0 calc(-1*max(20px,env(safe-area-inset-left)))}
+.art svg{position:absolute;left:-4%;top:-6%;width:108%;height:112%}
+.qa{position:relative;z-index:1}
+.q{font:800 clamp(26px,7.8vw,34px)/1.42 Alexandria,sans-serif;margin:0;letter-spacing:-.3px;text-wrap:balance}
+.q.l{font-size:clamp(23px,6.9vw,30px)}
+.q.xl{font-size:clamp(21px,6.2vw,27px)}
+.fu{margin:18px 0 0;padding:13px 16px;border-radius:18px;background:#ffffff26;border:1px solid #ffffff33}
+.fu[hidden]{display:none}
+.fu small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#ffffffd9}
+.fu small svg{width:15px;height:15px}
+.fu span{display:block;font-size:17px;font-weight:500;line-height:1.5;margin-top:3px}
+.fu.pop{animation:pop .4s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:translateY(10px) scale(.96);opacity:0}}
+.acts{margin-top:22px}
+.btns{display:flex;gap:10px}
+.btn{flex:1 1 0;height:58px;border-radius:20px;border:1.5px solid #ffffff73;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:600;white-space:nowrap;transition:transform .12s,background .2s}
+.btn:active{transform:scale(.96)}
+.btn svg{width:19px;height:19px}
+.btn.main{flex:1.3 1 0;background:#fff;color:var(--c);border-color:#fff;font-weight:700;font-size:16px;transition:transform .12s,color .45s}
+.hint{text-align:center;font-size:13px;color:#ffffffc7;margin:12px 0 0}
+.cv.show .meta,.cv.show .qa{animation:rise .55s .28s cubic-bezier(.2,.8,.2,1) both}
+.cv.show .art svg{animation:grow .8s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes grow{from{opacity:0;transform:scale(.85)}}
+.cv.swap .art,.cv.swap .qa,.cv.swap .pill{opacity:0;transition:opacity .2s}
+.art,.qa,.pill{transition:opacity .25s}
+.cv.shake .qa{animation:sh .4s ease}
+@keyframes sh{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@media(max-width:370px){.btn{font-size:14px;gap:4px}.btn svg{display:none}}
+</style>
+<section class="view cv" id="cv" aria-live="polite">
+  <div class="meta">
+    <span class="pill"><svg><use id="pillI" href="#i-f"/></svg><span id="pillT"></span><span class="pc" id="pillC"></span></span>
+    <button class="who" id="who" type="button" aria-label="مين بيسأل ومين بيجاوب"><span class="av" id="avA"></span><svg><use href="#i-next"/></svg><span class="av" id="avB"></span></button>
+  </div>
+  <div class="art" id="art" aria-hidden="true"></div>
+  <div class="qa">
+    <p class="q" id="q"></p>
+    <p class="fu" id="fu" hidden><small><svg><use href="#i-deep"/></svg>سؤال متابعة</small><span id="fut"></span></p>
+  </div>
+  <div class="acts"><div class="btns" id="ctrl"></div><p class="hint" id="hint">أو اسحب الشاشة لليسار</p></div>
+</section>
+
+<!-- ============ PLAYERS SHEET ============ -->
+<style>
+.sheet{position:fixed;inset:0;z-index:10;background:#000000b0;display:none;align-items:flex-end;justify-content:center}
 .sheet.open{display:flex}
-.panel{background:#3a1529;width:min(560px,100%);max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0009;animation:up .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-@media(min-width:600px){.sheet{align-items:center}.panel{border-radius:24px;padding:26px}}
-.panel h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 6px;color:var(--paper)}
-.panel .sub2{font-size:15px;color:var(--mute);margin:0 0 18px}
-.pl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:10px;padding:12px;border-radius:18px;background:#ffffff0b;border:1px solid #ffffff14;margin-bottom:10px}
-.pl .av{align-self:center;width:48px;height:48px;border-radius:50%;background:var(--pc);color:#2a0d1a;display:grid;place-items:center;font:400 23px/1 Lalezar,sans-serif;font-style:normal;padding-top:3px}
+.panel{background:var(--panel);width:min(560px,100%);max-height:92%;overflow:auto;border-radius:28px 28px 0 0;padding:24px 20px var(--safeB);box-shadow:0 -10px 40px #000a;animation:up .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(50px);opacity:0}}
+@media(min-width:600px){.sheet{align-items:center}.panel{border-radius:28px;padding:28px}}
+.panel h2{font:800 26px/1.2 Alexandria,sans-serif;margin:0 0 6px}
+.sub2{font-size:15px;color:var(--mute);margin:0 0 18px}
+.pl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:10px;padding:12px;border-radius:20px;background:#ffffff0c;border:1px solid #ffffff14}
+.pl .av{align-self:center;width:50px;height:50px;font-size:22px}
 .plf{display:grid;gap:5px}
 .plf label{font-size:13px;font-weight:600;color:var(--mute)}
-.plf input{font:inherit;font-size:16px;color:var(--ink);background:#ffffff12;border:1.5px solid #ffffff38;border-radius:12px;padding:9px 12px;min-height:46px;width:100%}
-.plf input::placeholder{color:#c99aab}
-.seg{display:flex;border:1.5px solid #ffffff38;border-radius:12px;overflow:hidden}
-.seg button{border:0;background:none;padding:0 14px;min-height:43px;font-size:15px}
-.seg button[aria-pressed=true]{background:var(--paper);color:var(--wine);font-weight:600}
-.vs{display:flex;align-items:center;gap:10px;margin:-2px 0 8px;color:var(--mute);font-size:13px}
+.plf input{font:inherit;font-size:16px;color:#fff;background:#ffffff10;border:1.5px solid #ffffff2e;border-radius:14px;padding:9px 12px;min-height:46px;width:100%}
+.plf input::placeholder{color:#8f8396}
+.seg{display:flex;border:1.5px solid #ffffff2e;border-radius:14px;overflow:hidden}
+.seg button{padding:0 15px;min-height:43px;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--bg);font-weight:600}
+.vs{display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--dim);font-size:13px}
 .vs::before,.vs::after{content:"";flex:1;height:1px;background:#ffffff1c}
-.note{font-size:14px;color:var(--mute);margin:8px 0 18px}
+.note{font-size:14px;color:var(--dim);margin:12px 0 18px}
 .pbtns{display:flex;gap:10px;flex-wrap:wrap}
-.pbtns .btn{flex:1 1 auto}
+.pbtns .big{flex:1 1 auto;width:auto;padding:0 18px;font-size:17px;height:56px}
+.pbtns .ghostb{flex:1 1 auto;height:56px;border-radius:22px;border:1.5px solid #ffffff3d;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="panel">
     <h2 id="shT">مين بيلعب؟</h2>
     <p class="sub2">اكتبوا أساميكم، وكل واحد يختار ولد ولا بنت.</p>
-    <div class="pl"><i class="av" id="av0" style="--pc:#ff8fa8">١</i><div class="plf"><label for="p0n">أنا</label><input id="p0n" maxlength="18" placeholder="اسمك" autocomplete="off" enterkeyhint="next"></div><div class="seg" data-p="0" role="group" aria-label="أنا ولد ولا بنت"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
+    <div class="pl"><i class="av" id="av0" style="--pc:#ffb4c3">١</i><div class="plf"><label for="p0n">أنا</label><input id="p0n" maxlength="18" placeholder="اسمك" autocomplete="off" enterkeyhint="next"></div><div class="seg" data-p="0" role="group" aria-label="أنا ولد ولا بنت"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
     <p class="vs">قدام</p>
-    <div class="pl"><i class="av" id="av1" style="--pc:#c3b3ff">٢</i><div class="plf"><label for="p1n">الشريك</label><input id="p1n" maxlength="18" placeholder="اسم اللي قدامك" autocomplete="off" enterkeyhint="done"></div><div class="seg" data-p="1" role="group" aria-label="الشريك ولد ولا بنت"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
+    <div class="pl"><i class="av" id="av1" style="--pc:#b9c8ff">٢</i><div class="plf"><label for="p1n">الشريك</label><input id="p1n" maxlength="18" placeholder="اسم اللي قدامك" autocomplete="off" enterkeyhint="done"></div><div class="seg" data-p="1" role="group" aria-label="الشريك ولد ولا بنت"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
     <p class="note">الأسئلة بتتكتب لوحدها بصيغة الولد أو البنت حسب اللي بيجاوب، و«أنا» هو اللي بيبدأ في كل دور جديد.</p>
-    <div class="pbtns"><button class="btn main" id="okBtn" type="button">تمام</button></div>
+    <div class="pbtns"><button class="big" id="okBtn" type="button">تمام</button></div>
   </div>
 </div>
 
+<!-- ============ RULES PAGE ============ -->
 <style>
-.page{position:fixed;inset:0;z-index:8;background:var(--table);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;visibility:hidden;transform:translateX(-100%);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s linear .35s}
-.page.open{visibility:visible;transform:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.ptop{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:#2a1221;border-bottom:1px solid #ffffff12}
-.ptop h2{font:400 28px/1 Lalezar,sans-serif;margin:0;color:var(--paper);padding-top:4px}
-.pbody{max-width:640px;margin:0 auto;padding:8px max(18px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
-.hero{margin:8px 0 6px}
-.hero svg{width:100%;height:auto;display:block;max-height:170px}
-.lead{font-size:17px;line-height:1.65;color:#f6dbe3;margin:0 0 6px;text-wrap:balance}
-.pbody h3{font:400 23px/1.1 Lalezar,sans-serif;color:var(--paper);margin:28px 0 12px}
+.page{position:fixed;inset:0;z-index:12;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;visibility:hidden;transform:translateX(-100%);transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear .38s}
+.page.open{visibility:visible;transform:none;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.ptop{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:var(--safeT) max(18px,env(safe-area-inset-right)) 12px max(18px,env(safe-area-inset-left));background:#120e14f2;border-bottom:1px solid #ffffff12}
+.ptop h2{font:800 26px/1 Alexandria,sans-serif;margin:0}
+.ptop .ib{margin-top:6px}
+.pbody{max-width:640px;margin:0 auto;padding:10px max(20px,env(safe-area-inset-right)) calc(var(--safeB) + 10px) max(20px,env(safe-area-inset-left))}
+.hero{margin:0 calc(-1*max(20px,env(safe-area-inset-left))) 0;height:200px;position:relative;container-type:size}
+.hero .fc{height:150px}
+.lead2{font-size:18px;line-height:1.65;margin:6px 0 4px;text-wrap:balance}
+.pbody h3{font:800 22px/1.2 Alexandria,sans-serif;margin:30px 0 12px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff14}
-.steps .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 28%,transparent);color:color-mix(in srgb,var(--c) 60%,#fff)}
+.steps li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:13px;border-radius:18px;background:#ffffff0b;border:1px solid #ffffff12}
+.steps .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:#fff}
 .steps .ic svg{width:22px;height:22px}
-.steps b{display:block;font-weight:600;font-size:16px;color:var(--paper);line-height:1.4}
-.steps span{display:block;font-size:15px;color:#e7c3cf;line-height:1.55}
-.steps em{font-style:normal;color:var(--paper);font-weight:600}
-.pact{list-style:none;margin:0;padding:16px;display:grid;gap:10px;border-radius:18px;background:var(--paper);color:#3a1a2a}
+.steps b{display:block;font-weight:700;font-size:16px;line-height:1.4}
+.steps span{display:block;font-size:15px;color:var(--mute);line-height:1.55}
+.steps em{font-style:normal;color:#fff;font-weight:600}
+.steps small{font-weight:400;color:var(--dim);font-size:13px;margin-inline-start:6px}
+.pact{list-style:none;margin:0;padding:18px;display:grid;gap:10px;border-radius:22px;background:#fff;color:#1b1420}
 .pact li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:16px;font-weight:500;line-height:1.5}
-.pact svg{width:18px;height:18px;color:#e2546e;margin-top:3px}
-.pbody>.btn{width:100%;margin-top:26px}
+.pact svg{width:18px;height:18px;color:#e5405e;margin-top:3px}
+.pbody>.big{margin-top:26px}
 </style>
 <section class="page" id="rules" role="dialog" aria-modal="true" aria-labelledby="rT" aria-hidden="true">
   <header class="ptop">
@@ -308,46 +273,25 @@ svg.i{width:20px;height:20px;flex:none}
     <h2 id="rT">إزاي نلعب؟</h2>
   </header>
   <div class="pbody">
-    <figure class="hero" aria-hidden="true">
-      <svg viewBox="0 0 340 150">
-        <path d="M96 74Q118 36 140 50" fill="none" stroke="#c3b3ff" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
-        <path d="M244 74Q222 36 200 50" fill="none" stroke="#ff8fa8" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
-        <circle cx="62" cy="92" r="34" fill="#c3b3ff"/><circle cx="62" cy="80" r="11" fill="#2a0d1a" opacity=".85"/><path d="M42 116Q42 96 62 96Q82 96 82 116Z" fill="#2a0d1a" opacity=".85"/>
-        <circle cx="278" cy="92" r="34" fill="#ff8fa8"/><circle cx="278" cy="80" r="11" fill="#2a0d1a" opacity=".85"/><path d="M258 116Q258 96 278 96Q298 96 298 116Z" fill="#2a0d1a" opacity=".85"/>
-        <g transform="rotate(-8 170 78)"><rect x="137" y="26" width="72" height="102" rx="10" fill="#6a1b3a"/></g>
-        <g transform="rotate(5 170 76)">
-          <rect x="134" y="22" width="72" height="102" rx="10" fill="#fffaf2"/>
-          <rect x="140" y="28" width="60" height="44" rx="6" fill="#e2546e"/>
-          <path d="M170 63C160 56 155 51 155 45C155 41 158 38 162 38C166 38 168 40 170 43C172 40 174 38 178 38C182 38 185 41 185 45C185 51 180 56 170 63Z" fill="#fff4f1"/>
-          <rect x="146" y="82" width="48" height="5" rx="2.5" fill="#2a1620" opacity=".75"/>
-          <rect x="152" y="92" width="36" height="5" rx="2.5" fill="#2a1620" opacity=".75"/>
-          <rect x="146" y="108" width="48" height="1" fill="#e2546e" opacity=".5"/>
-        </g>
-        <path d="M120 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd6e1"/><path d="M226 120l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#ffd6e1"/><path d="M232 18l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#c3b3ff"/>
-      </svg>
-    </figure>
-    <p class="lead">لعبة كروت لاتنين. كل كارت سؤال أو تحدّي يفتح كلام حقيقي بينكم، ومفيش فايز ولا خسران.</p>
-
+    <div class="hero" id="hero" aria-hidden="true"></div>
+    <p class="lead2">لعبة كروت لاتنين. كل كارت سؤال أو تحدّي يفتح كلام حقيقي بينكم، ومفيش فايز ولا خسران.</p>
     <h3>الدور بيمشي كده</h3>
     <ol class="steps">
-      <li style="--c:#ff8fa8"><span class="ic"><svg><use href="#i-e"/></svg></span><div><b>اسحب الكارت</b><span>اللي عليه الدور يدوس على الكارت المقلوب، ويقراه بصوت عالي للتاني.</span></div></li>
-      <li style="--c:#e2546e"><span class="ic"><svg><use href="#i-f"/></svg></span><div><b>التاني يجاوب بصراحة</b><span>الأسئلة بتتكتب بصيغة اللي بيجاوب، ولد أو بنت، فاقراها زي ما هي.</span></div></li>
-      <li style="--c:#c3b3ff"><span class="ic"><svg><use href="#i-deep"/></svg></span><div><b>عايزين تكملوا الكلام؟</b><span>دوس <em>عمّق</em> وهيطلعلكم سؤال متابعة. تقدر تدوسه كذا مرة.</span></div></li>
-      <li style="--c:#f26430"><span class="ic"><svg><use href="#i-d"/></svg></span><div><b>مش عايز تجاوب؟</b><span>دوس <em>مش هجاوب</em>، والسؤال هيتبدل بكارت جرأة لازم تعمله.</span></div></li>
-      <li style="--c:#f26430"><span class="ic"><svg><use href="#i-x"/></svg></span><div><b>ورفضت الجرأة كمان؟</b><span>يبقى عقاب: التاني يسألك أي سؤال على مزاجه، ولازم تجاوب.</span></div></li>
-      <li style="--c:#fffaf2"><span class="ic"><svg><use href="#i-next"/></svg></span><div><b>اللي بعده</b><span>الكارت بيتشال والدور بيتبدل، فاللي جاوب هو اللي يسحب المرة الجاية.</span></div></li>
+      <li style="--c:#ffffff26"><span class="ic"><svg><use href="#i-e"/></svg></span><div><b>اسحب الكارت</b><span>اللي عليه الدور يدوس على الكوتشينة، والشاشة كلها بتاخد لون نوع الكارت. اقراه بصوت عالي للتاني.</span></div></li>
+      <li style="--c:#e5405e"><span class="ic"><svg><use href="#i-f"/></svg></span><div><b>التاني يجاوب بصراحة</b><span>الأسئلة بتتكتب بصيغة اللي بيجاوب، ولد أو بنت، فاقراها زي ما هي.</span></div></li>
+      <li style="--c:#6a4fe0"><span class="ic"><svg><use href="#i-deep"/></svg></span><div><b>عايزين تكملوا الكلام؟</b><span>دوس <em>عمّق</em> وهيطلعلكم سؤال متابعة. تقدر تدوسه كذا مرة.</span></div></li>
+      <li style="--c:#ff6a2b"><span class="ic"><svg><use href="#i-d"/></svg></span><div><b>مش عايز تجاوب؟</b><span>دوس <em>مش هجاوب</em>، والسؤال هيتبدل بكارت جرأة لازم تعمله.</span></div></li>
+      <li style="--c:#c2410c"><span class="ic"><svg><use href="#i-x"/></svg></span><div><b>ورفضت الجرأة كمان؟</b><span>يبقى عقاب: التاني يسألك أي سؤال على مزاجه، ولازم تجاوب.</span></div></li>
+      <li style="--c:#ffffff26"><span class="ic"><svg><use href="#i-next"/></svg></span><div><b>اللي بعده</b><span>دوس <em>اللي بعده</em> أو اسحب الشاشة لليسار. الكارت بيطير والدور بيتبدل.</span></div></li>
     </ol>
-
     <h3>أنواع الكروت</h3>
     <ol class="steps" id="kinds"></ol>
-
     <h3>زراير هتحتاجها</h3>
     <ol class="steps">
-      <li style="--c:#c3b3ff"><span class="ic"><svg><use href="#i-users"/></svg></span><div><b>مين بيلعب؟</b><span>تكتبوا أساميكم وكل واحد يختار ولد ولا بنت. ودوسك على الشريط اللي فيه دور مين بيفتحها برضه.</span></div></li>
-      <li style="--c:#ff8fa8"><span class="ic"><svg><use href="#i-again"/></svg></span><div><b>دور جديد</b><span>كل الكروت اللي اتسحبت بترجع مكانها وتتخلط، والدور يبدأ من الأول.</span></div></li>
-      <li style="--c:#23978a"><span class="ic"><svg><use href="#i-m"/></svg></span><div><b>المربعات اللي فوق</b><span>دوس على أي نوع عشان تقفله أو تفتحه، والرقم اللي فيه هو الكروت اللي فاضلة منه.</span></div></li>
+      <li style="--c:#ffffff26"><span class="ic"><svg><use href="#i-users"/></svg></span><div><b>مين بيلعب؟</b><span>تكتبوا أساميكم وكل واحد يختار ولد ولا بنت. الدواير اللي فيها أول حرف من أساميكم بتفتحها برضه.</span></div></li>
+      <li style="--c:#ffffff26"><span class="ic"><svg><use href="#i-again"/></svg></span><div><b>دور جديد</b><span>كل الكروت اللي اتسحبت بترجع مكانها وتتخلط، والدور يبدأ من الأول.</span></div></li>
+      <li style="--c:#12a38f"><span class="ic"><svg><use href="#i-m"/></svg></span><div><b>الدواير الملونة تحت الكوتشينة</b><span>دوس على أي نوع عشان تقفله أو تفتحه، والرقم تحته هو الكروت اللي فاضلة منه.</span></div></li>
     </ol>
-
     <h3>اتفاق بينكم</h3>
     <ul class="pact">
       <li><svg><use href="#i-f"/></svg>مفيش إجابة غلط، بس مفيش كدب.</li>
@@ -355,28 +299,30 @@ svg.i{width:20px;height:20px;flex:none}
       <li><svg><use href="#i-f"/></svg>اللي يتقال هنا يفضل بينكم.</li>
       <li><svg><use href="#i-f"/></svg>الموبايل على الترابيزة، والعين في العين.</li>
     </ul>
-    <button class="btn main" id="rulesGo" type="button">يلا نلعب</button>
+    <button class="big" id="rulesGo" type="button">يلا نلعب</button>
   </div>
 </section>
 
+<!-- ============ NEW ROUND DIALOG + TOAST ============ -->
 <style>
 .ask .panel{text-align:center}
-.ask .art2{width:96px;height:96px;margin:4px auto 14px;display:block}
-.ask p{font-size:16px;color:#f3d6df;margin:0 0 20px;text-wrap:balance}
-.ask p b{color:var(--paper);font-weight:600}
-.toast{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 120px);transform:translate(-50%,14px);z-index:6;background:var(--paper);color:var(--wine);padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 10px 30px #0008;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.ask .art2{width:140px;height:110px;margin:0 auto 12px;display:block}
+.ask p{font-size:16px;color:var(--mute);margin:0 0 22px;text-wrap:balance}
+.ask p b{color:#fff;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(var(--safeB) + 130px);transform:translate(-50%,14px);z-index:20;background:#fff;color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 10px 30px #0009;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 <div class="sheet ask" id="ask" role="dialog" aria-modal="true" aria-labelledby="askT">
   <div class="panel">
-    <svg class="art2" viewBox="0 0 96 96" aria-hidden="true">
-      <g transform="rotate(-14 48 54)"><rect x="24" y="16" width="44" height="62" rx="7" fill="#e2546e"/></g>
-      <g transform="rotate(4 48 54)"><rect x="28" y="18" width="44" height="62" rx="7" fill="#8f2648" stroke="#ffd9e3" stroke-opacity=".5"/></g>
-      <g transform="rotate(16 48 54)"><rect x="30" y="16" width="44" height="62" rx="7" fill="#fffaf2"/><circle cx="47" cy="47" r="8" fill="none" stroke="#8f2648" stroke-width="3"/><circle cx="56" cy="47" r="8" fill="none" stroke="#e2546e" stroke-width="3"/></g>
+    <svg class="art2" viewBox="0 0 140 110" aria-hidden="true">
+      <g transform="rotate(-16 70 70)"><rect x="44" y="14" width="52" height="74" rx="9" fill="#6a4fe0"/></g>
+      <g transform="rotate(-6 70 70)"><rect x="44" y="14" width="52" height="74" rx="9" fill="#2f6fe4"/></g>
+      <g transform="rotate(6 70 70)"><rect x="44" y="14" width="52" height="74" rx="9" fill="#ff6a2b"/></g>
+      <g transform="rotate(16 70 70)"><rect x="44" y="14" width="52" height="74" rx="9" fill="#f8f2f4"/><circle cx="70" cy="51" r="15" fill="#e5405e"/><circle cx="66" cy="51" r="6" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="74" cy="51" r="6" fill="none" stroke="#ffd0d9" stroke-width="2.4"/></g>
     </svg>
     <h2 id="askT">نبدأ دور جديد؟</h2>
     <p id="askTxt"></p>
-    <div class="pbtns"><button class="btn main" id="askYes" type="button"><svg><use href="#i-again"/></svg>أيوه، نبدأ من الأول</button><button class="btn" id="askNo" type="button">لأ، نكمّل</button></div>
+    <div class="pbtns"><button class="big" id="askYes" type="button"><svg class="i"><use href="#i-again"/></svg>أيوه، نبدأ من الأول</button><button class="ghostb" id="askNo" type="button">لأ، نكمّل</button></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -384,11 +330,11 @@ svg.i{width:20px;height:20px;flex:none}
 <script>
 {
 const CATS=[
-  {k:'f',n:'مشاعر',c:'#e2546e'},
-  {k:'h',n:'صراحة',c:'#3577d4'},
-  {k:'d',n:'جرأة',c:'#f26430'},
-  {k:'m',n:'ذكريات',c:'#23978a'},
-  {k:'w',n:'أحلام',c:'#5a46b4'}
+  {k:'f',n:'مشاعر',c:'#e5405e'},
+  {k:'h',n:'صراحة',c:'#2f6fe4'},
+  {k:'d',n:'جرأة',c:'#ff6a2b'},
+  {k:'m',n:'ذكريات',c:'#12a38f'},
+  {k:'w',n:'أحلام',c:'#6a4fe0'}
 ];
 /* {مذكر|مؤنث} = حسب اللي بيجاوب ، [مذكر|مؤنث] = حسب اللي بيسأل */
 const Q={
@@ -543,8 +489,8 @@ const FU=[
 ];
 const PEN='رفضت الجرأة؟ يبقى @A [يسألك|تسألك] أي سؤال على [مزاجه|مزاجها]، و{لازم تجاوب|لازم تجاوبي} بصراحة.';
 const TIPS=['اسمع للآخر من غير مقاطعة.','مفيش إجابة غلط… بس مفيش كدب.','دوس «عمّق» عشان الكلام ميقفش.','اللي يرفض يجاوب… ياخد جرأة.','الموبايل على الترابيزة، والعين في العين.','خدوا وقتكم، مفيش استعجال.'];
-const PC=['#ff8fa8','#c3b3ff'];
 const KD={f:'اللي جواكم ناحية بعض، ومش بيتقال كتير.',h:'اعترافات وحاجات اتسكت عليها.',d:'تحديات تتعمل دلوقتي، مش بعدين.',m:'لحظات عشتوها سوا، الحلوة والصعبة.',w:'«لو» والمستقبل اللي بتتخيلوه سوا.'};
+const PC=['#ffb4c3','#b9c8ff'];
 const CARDS=[];
 CATS.forEach(c=>Q[c.k].forEach((t,i)=>CARDS.push({id:c.k+i,c:c.k,i,t})));
 const CM=Object.fromEntries(CATS.map(c=>[c.k,c]));
@@ -555,116 +501,117 @@ const ar=n=>Number(n).toLocaleString('ar-EG');
 const fresh=()=>({p:[{n:'',g:'m'},{n:'',g:'f'}],turn:0,cats:{f:1,h:1,d:1,m:1,w:1},seen:[],cur:null,ref:0,fu:-1,fuo:[],up:false,deep:false});
 let S=fresh(),busy=false;
 const nm=i=>(S.p[i].n||'').trim()||(i?'لاعب ٢':'لاعب ١');
-const ini=i=>{const n=(S.p[i].n||'').trim();return n?[...n][0]:(i?'٢':'١')};
+const ini=i=>{const n=(S.p[i].n||'').trim();return n?[...n][0].toUpperCase():(i?'٢':'١')};
+const fem=i=>S.p[i].g==='f';
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function tpl(s){
   const a=S.turn,b=1-S.turn;
-  return s.replace(/\{([^|{}]*)\|([^{}]*)\}/g,(_,m,f)=>S.p[b].g==='f'?f:m)
-          .replace(/\[([^|\[\]]*)\|([^\[\]]*)\]/g,(_,m,f)=>S.p[a].g==='f'?f:m)
+  return s.replace(/\{([^|{}]*)\|([^{}]*)\}/g,(_,m,f)=>fem(b)?f:m)
+          .replace(/\[([^|\[\]]*)\|([^\[\]]*)\]/g,(_,m,f)=>fem(a)?f:m)
           .replace(/@A/g,nm(a)).replace(/@B/g,nm(b));
 }
 const card=()=>CARDS.find(c=>c.id===S.cur)||null;
 const pool=()=>CARDS.filter(c=>S.cats[c.c]&&!S.seen.includes(c.id));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-/* ---------- card paintings ---------- */
-const rng=seed=>{let s=(seed*7919)%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647};
-const STAR='<path id="st" d="M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z"/>';
-function sparks(r,n,col,maxY){let o='',k=0;for(let i=0;i<n&&k<400;k++){const x=12+r()*276,y=10+r()*(maxY-10);if(Math.hypot(x-150,y-95)<78)continue;const sc=.5+r()*.8;o+=`<use href="#st" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(2)})" fill="${col}" opacity="${(.55+r()*.45).toFixed(2)}"/>`;i++}return o}
-const SV=(inner,defs='')=>`<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${STAR}${defs}</defs>${inner}</svg>`;
-const HEART='M150 148C112 122 92 100 92 78C92 60 106 48 122 48C135 48 145 56 150 67C155 56 165 48 178 48C194 48 208 60 208 78C208 100 188 122 150 148Z';
-const FLAME='M150 24C160 56 194 72 194 114C194 142 174 158 150 158C126 158 106 142 106 114C106 90 120 80 125 60C133 74 137 82 141 86C146 64 143 46 150 24Z';
-function pol(x,y,rot,sky,sun,tape){return `<g transform="rotate(${rot} ${x+43} ${y+50})"><rect x="${x+5}" y="${y+7}" width="86" height="100" rx="3" fill="#053a33" opacity=".35"/><rect x="${x}" y="${y}" width="86" height="100" rx="3" fill="#fdfaf3"/><rect x="${x+7}" y="${y+7}" width="72" height="66" fill="${sky}"/><circle cx="${x+56}" cy="${y+26}" r="9" fill="${sun}"/><path d="M${x+7} ${y+60}Q${x+28} ${y+40} ${x+46} ${y+54}T${x+79} ${y+48}V${y+73}H${x+7}Z" fill="#2a8a7e"/><path d="M${x+7} ${y+73}V${y+64}Q${x+40} ${y+56} ${x+79} ${y+66}V${y+73}Z" fill="#1d6b62"/>${tape?`<rect x="${x+28}" y="${y-7}" width="30" height="13" fill="#fff" opacity=".55" transform="rotate(-6 ${x+43} ${y})"/>`:''}</g>`}
+/* ---------- big paintings, one per category (viewBox 520x420) ---------- */
+const SP=(x,y,s,o)=>`<use href="#i-star" x="${x-12*s}" y="${y-12*s}" width="${24*s}" height="${24*s}" fill="#fff" opacity="${o}"/>`;
+const HEART='M260 380C150 302 92 240 92 178C92 124 132 86 180 86C216 86 244 106 260 140C276 106 304 86 340 86C388 86 428 124 428 178C428 240 370 302 260 380Z';
+const FLAME='M260 34C282 100 352 132 352 222C352 286 310 330 260 330C210 330 168 286 168 222C168 172 198 150 210 108C226 136 234 152 241 162C252 116 246 78 260 34Z';
+const POL=(x,y,r,sky,sun,tape)=>`<g transform="rotate(${r} ${x+82} ${y+98})"><rect x="${x+8}" y="${y+12}" width="164" height="196" rx="6" fill="#003d35" opacity=".3"/><rect x="${x}" y="${y}" width="164" height="196" rx="6" fill="#fdfaf3"/><rect x="${x+12}" y="${y+12}" width="140" height="130" rx="2" fill="${sky}"/><circle cx="${x+106}" cy="${y+50}" r="17" fill="${sun}"/><path d="M${x+12} ${y+116}Q${x+52} ${y+80} ${x+88} ${y+104}T${x+152} ${y+94}V${y+142}H${x+12}Z" fill="#0e8a79"/><path d="M${x+12} ${y+142}V${y+124}Q${x+80} ${y+108} ${x+152} ${y+128}V${y+142}Z" fill="#0a6c5f"/>${tape?`<rect x="${x+56}" y="${y-12}" width="54" height="24" fill="#fff" opacity=".55" transform="rotate(-5 ${x+83} ${y})"/>`:''}</g>`;
 const ART={
-f:r=>SV(`<rect width="300" height="190" fill="url(#gf)"/>${sparks(r,13,'#ffe3e9',140)}
-<circle cx="150" cy="96" r="72" fill="#fff" opacity=".12"/><circle cx="150" cy="96" r="54" fill="#fff" opacity=".12"/>
-<path d="M0 160Q80 138 160 156T300 150V190H0Z" fill="#c63a5a"/><path d="M0 178Q90 162 180 176T300 172V190H0Z" fill="#a8284a"/>
-<ellipse cx="150" cy="160" rx="38" ry="5" fill="#7d1832" opacity=".4"/>
-<path d="${HEART}" fill="#fff4f1"/><g clip-path="url(#hc)"><rect x="150" y="40" width="70" height="120" fill="#f5c4cf"/></g>
-<path d="M108 66C112 58 120 55 127 57" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
-`<radialGradient id="gf" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#ff9aac"/><stop offset="1" stop-color="#d9435f"/></radialGradient><clipPath id="hc"><path d="${HEART}"/></clipPath>`),
-h:r=>SV(`<rect width="300" height="190" fill="url(#gh)"/>${sparks(r,10,'#d9e9ff',150)}
-<circle cx="150" cy="92" r="66" fill="#2353a3"/><path d="M150 26A66 66 0 0 1 150 158Z" fill="#1c468f"/>
-<circle cx="150" cy="92" r="66" fill="none" stroke="#86b6f4" stroke-width="3"/><circle cx="150" cy="92" r="52" fill="none" stroke="#a9cbf8" stroke-opacity=".35" stroke-width="1.5"/>
-${[45,135,225,315].map(a=>`<circle cx="${(150+59*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(92+59*Math.sin(a*Math.PI/180)).toFixed(1)}" r="3" fill="#86b6f4"/>`).join('')}
-<path d="M135 124H165L238 190H62Z" fill="#ffe9a8" opacity=".26"/>
-<circle cx="150" cy="80" r="30" fill="#ffe9a8" opacity=".22"/><circle cx="150" cy="80" r="15" fill="#ffeab0"/><path d="M142 88H158L165 124H135Z" fill="#ffeab0"/>
-${[0,1,2,3,4,5].map(()=>`<circle cx="${(120+r()*60).toFixed(1)}" cy="${(135+r()*45).toFixed(1)}" r="${(1+r()*1.4).toFixed(1)}" fill="#fff6d6" opacity=".8"/>`).join('')}`,
-`<linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f93ea"/><stop offset="1" stop-color="#2a5fb8"/></linearGradient>`),
-d:r=>SV(`<rect width="300" height="190" fill="url(#gd)"/>${sparks(r,9,'#ffe7b8',120)}
-<circle cx="150" cy="104" r="80" fill="#fff" opacity=".1"/><circle cx="150" cy="110" r="56" fill="#ffd36e" opacity=".18"/>
-<path d="M0 166Q150 148 300 166V190H0Z" fill="#a9301b"/>
-<rect x="106" y="148" width="88" height="15" rx="7.5" fill="#5c2416" transform="rotate(-11 150 156)"/><rect x="106" y="148" width="88" height="15" rx="7.5" fill="#742e1c" transform="rotate(11 150 156)"/>
-<path d="${FLAME}" fill="#ffb02e"/><path d="${FLAME}" fill="#ffd75e" transform="translate(150 158) scale(.7) translate(-150 -158)"/><path d="${FLAME}" fill="#fff3c2" transform="translate(150 158) scale(.42) translate(-150 -158)"/>
-${[0,1,2,3,4,5,6].map(()=>`<circle cx="${(110+r()*80).toFixed(1)}" cy="${(14+r()*40).toFixed(1)}" r="${(1.2+r()*1.8).toFixed(1)}" fill="#ffe08a"/>`).join('')}`,
-`<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8549"/><stop offset="1" stop-color="#dc4022"/></linearGradient>`),
-m:r=>SV(`<rect width="300" height="190" fill="url(#gm)"/>${sparks(r,8,'#d8fff7',150)}
-${pol(38,40,-14,'#ffd2a8','#fff3d6',0)}${pol(176,38,11,'#c9e6ff','#ffffff',0)}${pol(107,58,-3,'#ffc3cf','#fff6c9',1)}`,
-`<linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34b5a6"/><stop offset="1" stop-color="#1b7a70"/></linearGradient>`),
-w:r=>SV(`<rect width="300" height="190" fill="url(#gw)"/>
-${Array.from({length:32},()=>`<circle cx="${(r()*300).toFixed(1)}" cy="${(r()*118).toFixed(1)}" r="${(.6+r()*1.5).toFixed(1)}" fill="#fff" opacity="${(.45+r()*.55).toFixed(2)}"/>`).join('')}
-<circle cx="214" cy="56" r="42" fill="#fff1c1" opacity=".1"/><circle cx="214" cy="56" r="27" fill="#fff1c1" mask="url(#mn)"/>
-<path d="M0 128Q70 98 140 120T300 108V190H0Z" fill="#7362d4" opacity=".75"/>
-<path d="M0 150Q90 124 180 146T300 138V190H0Z" fill="#3d2f92"/>
-<path d="M0 172Q60 150 120 158Q170 165 210 176Q260 186 300 178V190H0Z" fill="#1f1856"/>
-<circle cx="102" cy="142" r="5.5" fill="#120d34"/><path d="M95 158Q95 147 102 147Q109 147 109 158Z" fill="#120d34"/>
-<circle cx="116" cy="144" r="5" fill="#120d34"/><path d="M110 159Q110 149 116 149Q122 149 122 159Z" fill="#120d34"/>`,
-`<linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d4abd"/><stop offset="1" stop-color="#2b2170"/></linearGradient><mask id="mn"><rect width="300" height="190" fill="#fff"/><circle cx="226" cy="47" r="23" fill="#000"/></mask>`),
-e:r=>SV(`<rect width="300" height="190" fill="#8f2648"/>${sparks(r,16,'#ffe3e9',150)}
-${CATS.map((c,i)=>`<path d="M${62+i*13} 176A${88-i*13} ${88-i*13} 0 0 1 ${238-i*13} 176" fill="none" stroke="${c.c}" stroke-width="12"/>`).join('')}
-<path d="M0 176H300V190H0Z" fill="#6e1a38"/>`)
+f:()=>`<circle cx="260" cy="225" r="205" fill="#fff" opacity=".07"/><circle cx="260" cy="225" r="150" fill="#fff" opacity=".07"/>
+<path d="${HEART}" fill="#ff8096"/><clipPath id="hc"><path d="${HEART}"/></clipPath><g clip-path="url(#hc)"><rect x="260" y="60" width="200" height="340" fill="#f0607b"/></g>
+<path d="M134 168C140 136 162 116 192 116" fill="none" stroke="#ffd6de" stroke-width="12" stroke-linecap="round"/>
+${SP(52,140,1.1,1)}${SP(470,118,.8,.9)}${SP(86,320,.7,.8)}${SP(450,300,.9,.9)}`,
+h:()=>`<path d="M226 300H294L470 440H50Z" fill="#fff" opacity=".1"/>
+<circle cx="260" cy="200" r="168" fill="#5a8ef0"/><path d="M260 32A168 168 0 0 1 260 368Z" fill="#4a80ea"/>
+<circle cx="260" cy="200" r="168" fill="none" stroke="#a5c3f8" stroke-width="7"/><circle cx="260" cy="200" r="132" fill="none" stroke="#bcd3fa" stroke-opacity=".45" stroke-width="2.5"/>
+${[45,135,225,315].map(a=>`<circle cx="${(260+150*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(200+150*Math.sin(a*Math.PI/180)).toFixed(1)}" r="7" fill="#a5c3f8"/>`).join('')}
+<circle cx="260" cy="172" r="74" fill="#fff" opacity=".14"/><circle cx="260" cy="168" r="38" fill="#fff"/><path d="M238 196H282L298 290H222Z" fill="#fff"/>
+${SP(64,96,1,1)}${SP(468,330,.8,.9)}`,
+d:()=>`<circle cx="260" cy="220" r="190" fill="#fff" opacity=".08"/><circle cx="260" cy="236" r="120" fill="#ffd36e" opacity=".2"/>
+<rect x="160" y="318" width="200" height="34" rx="17" fill="#8f2d0b" transform="rotate(-10 260 335)"/><rect x="160" y="318" width="200" height="34" rx="17" fill="#b23d12" transform="rotate(10 260 335)"/>
+<path d="${FLAME}" fill="#ff9a56"/><path d="${FLAME}" fill="#ffc062" transform="translate(260 330) scale(.7) translate(-260 -330)"/><path d="${FLAME}" fill="#fff1c9" transform="translate(260 330) scale(.42) translate(-260 -330)"/>
+<g fill="#ffe08a"><circle cx="184" cy="58" r="5"/><circle cx="342" cy="80" r="4"/><circle cx="214" cy="20" r="3"/><circle cx="318" cy="30" r="3.5"/><circle cx="372" cy="150" r="3"/></g>`,
+m:()=>`<circle cx="260" cy="220" r="200" fill="#fff" opacity=".07"/>${POL(40,96,-14,'#ffe0c2','#fff4d6',0)}${POL(316,84,12,'#d9f4ff','#ffffff',0)}${POL(178,120,-3,'#ffd2dc','#fff6c9',1)}
+${SP(60,64,.9,1)}${SP(470,360,.8,.9)}`,
+w:()=>`<mask id="mn"><rect width="520" height="420" fill="#fff"/><circle cx="352" cy="96" r="96" fill="#000"/></mask>
+${Array.from({length:26},(_,i)=>{const x=(i*97)%520,y=(i*53)%220+8;return `<circle cx="${x}" cy="${y}" r="${1+(i%3)}" fill="#fff" opacity="${.35+(i%4)*.15}"/>`}).join('')}
+<circle cx="300" cy="150" r="160" fill="#fff" opacity=".07"/><circle cx="300" cy="150" r="112" fill="#fff1c1" mask="url(#mn)"/>
+<path d="M0 300Q130 246 260 284T520 266V440H0Z" fill="#8b74f2" opacity=".75"/>
+<path d="M0 342Q170 300 330 336T520 324V440H0Z" fill="#5338c4"/>
+<path d="M0 384Q110 352 220 362Q320 372 400 392Q470 410 520 400V440H0Z" fill="#3a2591"/>
+<g fill="#1f1350"><circle cx="190" cy="330" r="11"/><path d="M176 364Q176 342 190 342Q204 342 204 364Z"/><circle cx="218" cy="334" r="10"/><path d="M205 366Q205 346 218 346Q231 346 231 366Z"/></g>
+${SP(70,80,1,1)}`,
+e:()=>`${CATS.map((c,i)=>`<circle cx="${60+i*100}" cy="${60+(i%2)*60}" r="${10+i*2}" fill="${c.c}"/><rect x="${30+i*96}" y="${300+(i%2)*40}" width="22" height="22" rx="4" fill="${c.c}" transform="rotate(${i*25} ${41+i*96} ${311+(i%2)*40})"/>`).join('')}
+<circle cx="226" cy="210" r="86" fill="none" stroke="#fff" stroke-width="22"/><circle cx="294" cy="210" r="86" fill="none" stroke="#ff8fa8" stroke-width="22"/><path d="M226 124A86 86 0 0 1 260 131" fill="none" stroke="#fff" stroke-width="22"/>`
 };
+const paint=k=>`<svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid slice">${ART[k]()}</svg>`;
+const EMB='<svg class="em" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#e5405e"/><circle cx="50" cy="60" r="20" fill="none" stroke="#fff" stroke-width="7"/><circle cx="70" cy="60" r="20" fill="none" stroke="#ffd0d9" stroke-width="7"/><path d="M50 40A20 20 0 0 1 60 42.7" fill="none" stroke="#fff" stroke-width="7"/></svg>';
+function fanHTML(list,front){
+  const n=list.length;
+  return list.map((c,i)=>{const t=n>1?i/(n-1):.5,d=t-.5;return `<div class="fc fb" style="--i:${i};--r:${(d*34).toFixed(1)}deg;--x:${(-d*80).toFixed(1)}px;--y:${(Math.abs(d)*34).toFixed(1)}px;background:${c.c}"><svg><use href="#i-${c.k}"/></svg></div>`}).join('')+front(n);
+}
 
 /* ---------- render ---------- */
-const cardEl=$('card'),mover=$('mover');
-function renderFront(){
-  const c=card();let cat,text,label,icon,cnt='',seed=1;
-  if(S.cur==='END'){cat={k:'e',c:'#c94a68'};label='خلصت الكروت';icon='e';text=`عدّيتوا على ${ar(S.seen.length)} كارت سوا. نخلطهم ونبدأ من الأول؟`;seed=99}
-  else if(S.cur==='PEN'){cat=CM.d;label='عقاب';icon='d';text=tpl(PEN);seed=77}
-  else{cat=CM[c.c];label=S.ref?'رفضت؟ يبقى جرأة':cat.n;icon=c.c;text=tpl(c.t);cnt=`${ar(c.i+1)} من ${ar(Q[c.c].length)}`;seed=c.i+3}
-  $('front').style.setProperty('--c',cat.c);
-  $('art').innerHTML=ART[cat.k](rng(seed));
-  $('tagi').setAttribute('href','#i-'+icon);
-  $('tag').textContent=label;
-  $('cnt').textContent=cnt;
-  const q=$('q');q.textContent=text;q.className='q'+(text.length>95?' xl':text.length>60?' l':'');
+const dv=$('deck'),cv=$('cv');
+function renderDeck(){
+  const a=S.turn,b=1-a;
+  $('dTurn').textContent='دور '+nm(a);
+  const p=$('dSub');p.textContent='';
+  const add=(s,bold)=>{const e=document.createElement(bold?'b':'span');e.textContent=s;p.appendChild(e)};
+  add((fem(a)?'اسحبي':'اسحب')+' كارت و'+(fem(a)?'اقريه':'اقراه')+' بصوت عالي، و');add(nm(b),1);add(fem(b)?' تجاوب':' يجاوب');
+  const act=CATS.filter(c=>S.cats[c.k]),total=CARDS.filter(x=>S.cats[x.c]).length,left=pool().length;
+  $('fan').innerHTML=fanHTML(act.length>4?act.slice(1):act,n=>`<button class="fc ff" id="ff" type="button" style="--i:${n}" aria-label="اسحب كارت">${EMB}<b>اسحب</b><small>${left?ar(left)+' كارت مستنيينكم':'خلصت الكروت'}</small></button>`);
+  $('ff').addEventListener('click',draw);
+  $('cats').innerHTML=CATS.map(c=>{const l=CARDS.filter(x=>x.c===c.k&&!S.seen.includes(x.id)).length,on=!!S.cats[c.k];return `<button type="button" class="cat" style="--c:${c.c}" data-k="${c.k}" aria-pressed="${on}" aria-label="${c.n}، فاضل ${ar(l)}"><span class="c"><svg><use href="#i-${c.k}"/></svg></span>${c.n}<small>${on?ar(l):'مقفول'}</small></button>`}).join('');
+  $('left').textContent=`فاضل ${ar(left)} من ${ar(total)}`;
+  $('pbar').style.width=(total?(total-left)/total*100:0)+'%';
+  $('drawBtn').textContent=left?'اسحب كارت':'خلصت الكروت… نشوف؟';
+}
+const B=(act,ic,txt,main)=>`<button class="btn${main?' main':''}" data-act="${act}" type="button">${ic&&!main?`<svg><use href="#i-${ic}"/></svg>`:''}${txt}${main?`<svg><use href="#i-${ic}"/></svg>`:''}</button>`;
+function renderCard(){
+  const c=card(),a=S.turn,b=1-a;let col,k,label,icon,text,cnt='';
+  if(S.cur==='END'){col='#2a1a2c';k='e';label='خلصت الكروت';icon='e';text=`عدّيتوا على ${ar(S.seen.length)} كارت سوا. نخلطهم ونبدأ من الأول؟`}
+  else if(S.cur==='PEN'){col='#c2410c';k='d';label='عقاب';icon='x';text=tpl(PEN)}
+  else{const ct=CM[c.c];col=ct.c;k=c.c;icon=c.c;label=S.ref?'رفضت؟ يبقى جرأة':ct.n;text=tpl(c.t);cnt=`${ar(c.i+1)} من ${ar(Q[c.c].length)}`}
+  cv.style.setProperty('--c',col);
+  document.querySelector('meta[name=theme-color]').setAttribute('content',S.up?col:'#120e14');
+  $('art').innerHTML=paint(k);
+  $('pillI').setAttribute('href','#i-'+icon);
+  $('pillT').textContent=label;$('pillC').textContent=cnt;
+  const A=$('avA'),Bv=$('avB');A.textContent=ini(a);Bv.textContent=ini(b);A.style.setProperty('--pc',PC[a]);Bv.style.setProperty('--pc',PC[b]);
+  $('who').setAttribute('aria-label',`${nm(a)} ${fem(a)?'بتسأل':'بيسأل'} و${nm(b)} ${fem(b)?'بتجاوب':'بيجاوب'}`);
+  const q=$('q');q.textContent=text;q.className='q'+(text.length>95?' xl':text.length>62?' l':'');
   const fu=$('fu');
   if(S.deep&&S.fu>=0){$('fut').textContent=tpl(FU[S.fuo[S.fu]]);fu.hidden=false}else fu.hidden=true;
-  cardEl.classList.toggle('deep',!!S.deep);
-}
-let lastTurn=-1;
-function renderTurn(){
-  const a=S.turn,b=1-a,f=i=>S.p[i].g==='f',t=$('turn');
-  t.innerHTML=`<span class="tok" style="--pc:${PC[a]}"><i></i><span><strong></strong><small>${f(a)?'بتسأل':'بيسأل'}</small></span></span><svg class="i"><use href="#i-next"/></svg><span class="tok" style="--pc:${PC[b]}"><i></i><span><strong></strong><small>${f(b)?'بتجاوب':'بيجاوب'}</small></span></span>`;
-  const is=t.querySelectorAll('.tok i'),ss=t.querySelectorAll('.tok strong');
-  is[0].textContent=ini(a);is[1].textContent=ini(b);ss[0].textContent=nm(a);ss[1].textContent=nm(b);
-  if(lastTurn!==-1&&lastTurn!==a){t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}
-  lastTurn=a;
-}
-function renderChips(){
-  $('cats').innerHTML=CATS.map(c=>{const left=CARDS.filter(x=>x.c===c.k&&!S.seen.includes(x.id)).length;return `<button type="button" class="chip" style="--c:${c.c}" data-k="${c.k}" aria-pressed="${S.cats[c.k]?'true':'false'}" aria-label="${c.n}، فاضل ${ar(left)}"><span class="n"><svg><use href="#i-${c.k}"/></svg><b>${ar(left)}</b></span><span>${c.n}</span></button>`}).join('');
-}
-const B=(act,ic,txt,main)=>`<button class="btn${main?' main':''}" data-act="${act}" type="button"><svg><use href="#i-${ic}"/></svg>${txt}</button>`;
-function renderCtrl(){
-  const c=card();let h;
-  if(!S.up)h=B('draw','e','اسحب كارت',1);
-  else if(S.cur==='END')h=B('again','again','نخلط ونبدأ تاني',1);
+  let h;
+  if(S.cur==='END')h=B('again','again','نخلط ونبدأ تاني',1);
   else if(S.cur==='PEN')h=B('next','next','اللي بعده',1);
   else if(c&&c.c==='d')h=B('refuse','x','مش هعمل')+B('next','next','اللي بعده',1);
   else h=B('refuse','d','مش هجاوب')+B('deep','deep','عمّق')+B('next','next','اللي بعده',1);
   $('ctrl').innerHTML=h;
-  const total=CARDS.filter(x=>S.cats[x.c]).length,left=pool().length;
-  $('left').textContent=`فاضل ${ar(left)} من ${ar(total)}`;
-  $('pbar').style.width=(total?(total-left)/total*100:0)+'%';
-  cardEl.setAttribute('aria-label',S.up?$('q').textContent:'اسحب كارت');
+  $('hint').hidden=S.cur==='END';
 }
-function renderAll(){renderTurn();if(S.cur)renderFront();renderChips();renderCtrl();save()}
+function renderAll(){renderDeck();if(S.cur&&S.up)renderCard();save()}
 
-/* ---------- motion ---------- */
-const done=a=>a&&a.finished?a.finished.catch(()=>{}):Promise.resolve();
-function dealIn(){if(RM||!mover.animate)return Promise.resolve();return done(mover.animate([{transform:'translateY(26px) scale(.92) rotate(2deg)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'}))}
-function throwOut(){if(RM||!mover.animate)return Promise.resolve(null);const a=mover.animate([{transform:'none',opacity:1},{transform:'translate(-118%,-3%) rotate(-15deg)',opacity:0}],{duration:360,easing:'cubic-bezier(.55,0,.8,.25)',fill:'forwards'});return done(a).then(()=>a)}
-function flip(up){S.up=up;cardEl.classList.toggle('up',up)}
+/* ---------- motion helpers ---------- */
+const later=(ms,f)=>setTimeout(f,RM?0:ms);
+function setOrigin(el){const r=(el||$('drawBtn')).getBoundingClientRect();cv.style.setProperty('--ox',(r.left+r.width/2)+'px');cv.style.setProperty('--oy',(r.top+r.height/2)+'px')}
+let dealT=0;
+function deal(){dv.classList.remove('deal');void dv.offsetWidth;dv.classList.add('deal');clearTimeout(dealT);dealT=setTimeout(()=>dv.classList.remove('deal'),1000)}
+function hideCard(after){
+  cv.classList.add('out');
+  later(400,()=>{cv.classList.add('still');cv.classList.remove('show','out','drag');cv.style.transform='';S.up=false;after();renderAll();deal();
+    document.querySelector('meta[name=theme-color]').setAttribute('content','#120e14');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{cv.classList.remove('still');busy=false}))});
+}
+function swap(change){
+  busy=true;cv.classList.add('shake');
+  later(380,()=>{cv.classList.remove('shake');cv.classList.add('swap');
+    later(210,()=>{change();renderCard();cv.classList.remove('swap');renderDeck();save();busy=false})});
+}
 
 /* ---------- actions ---------- */
 function pick(){
@@ -672,80 +619,89 @@ function pick(){
   if(!p.length){S.cur='END'}else{const c=p[Math.floor(Math.random()*p.length)];S.cur=c.id;S.seen.push(c.id)}
   S.ref=0;S.fu=-1;S.deep=false;
 }
-function swapCard(change){
-  busy=true;mover.classList.remove('shake');void mover.offsetWidth;mover.classList.add('shake');
-  setTimeout(()=>{flip(false);setTimeout(()=>{change();renderFront();requestAnimationFrame(()=>requestAnimationFrame(()=>{flip(true);busy=false;renderAll()}))},460)},RM?0:380);
+function draw(){
+  if(busy||S.up)return;busy=true;
+  pick();S.up=true;setOrigin($('ff'));renderCard();
+  requestAnimationFrame(()=>{cv.classList.add('show');renderDeck();save();later(620,()=>{busy=false})});
 }
+function next(){if(busy)return;busy=true;hideCard(()=>{S.turn^=1;S.deep=false})}
 function act(a){
   if(busy)return;
-  if(a==='draw'){pick();renderFront();requestAnimationFrame(()=>{flip(true);renderAll()});return}
-  if(a==='next'){
-    busy=true;
-    throwOut().then(anim=>{
-      S.turn^=1;S.deep=false;cardEl.classList.add('still');flip(false);renderAll();
-      const d=dealIn();if(anim)anim.cancel();
-      requestAnimationFrame(()=>cardEl.classList.remove('still'));
-      d.then(()=>{busy=false});
-    });return}
-  if(a==='again'){S.seen=S.seen.filter(id=>!S.cats[id[0]]);swapCard(pick);return}
+  if(a==='next')return next();
+  if(a==='again'){S.seen=S.seen.filter(id=>!S.cats[id[0]]);return swap(pick)}
   if(a==='refuse'){
     const c=card();
-    swapCard(()=>{
+    return swap(()=>{
       if(!c||c.c==='d'){S.cur='PEN';S.ref=0}
       else{let ds=CARDS.filter(x=>x.c==='d'&&!S.seen.includes(x.id));if(!ds.length)ds=CARDS.filter(x=>x.c==='d');const x=ds[Math.floor(Math.random()*ds.length)];S.cur=x.id;if(!S.seen.includes(x.id))S.seen.push(x.id);S.ref=1}
       S.fu=-1;S.deep=false;
-    });return}
+    });
+  }
   if(a==='deep'){
     if(!S.fuo.length||S.fu>=S.fuo.length-1){S.fuo=shuffle(FU.map((_,i)=>i));S.fu=-1}
-    S.fu++;S.deep=true;renderFront();const fu=$('fu');fu.classList.remove('pop');void fu.offsetWidth;fu.classList.add('pop');save();return}
+    S.fu++;S.deep=true;renderCard();const fu=$('fu');fu.classList.remove('pop');void fu.offsetWidth;fu.classList.add('pop');save();
+  }
 }
 $('ctrl').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act)});
-cardEl.addEventListener('click',()=>{if(!S.up)act('draw')});
-cardEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!S.up){e.preventDefault();act('draw')}});
+$('drawBtn').addEventListener('click',draw);
 $('cats').addEventListener('click',e=>{
   const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
-  if(S.cats[k]&&Object.values(S.cats).filter(Boolean).length===1)return;
-  S.cats[k]=S.cats[k]?0:1;renderChips();renderCtrl();save();
+  if(S.cats[k]&&Object.values(S.cats).filter(Boolean).length===1){toast('لازم يفضل نوع واحد على الأقل');return}
+  S.cats[k]=S.cats[k]?0:1;renderDeck();save();
 });
 
-/* ---------- sheet ---------- */
+/* swipe left on the card to go to the next one */
+let sx=0,sy=0,dx=0,dragging=false,pid=null;
+cv.addEventListener('pointerdown',e=>{if(!S.up||busy||e.target.closest('button'))return;sx=e.clientX;sy=e.clientY;dx=0;dragging=false;pid=e.pointerId});
+cv.addEventListener('pointermove',e=>{
+  if(pid!==e.pointerId)return;const x=e.clientX-sx,y=e.clientY-sy;
+  if(!dragging){if(Math.abs(x)>12&&Math.abs(x)>Math.abs(y)*1.2){dragging=true;cv.classList.add('drag');try{cv.setPointerCapture(pid)}catch(_){}}else return}
+  dx=Math.min(0,x);cv.style.transform=`translateX(${dx}px) rotate(${dx/45}deg)`;
+});
+function endDrag(e){
+  if(pid!==e.pointerId)return;pid=null;if(!dragging)return;dragging=false;
+  if(dx<-90){cv.classList.remove('drag');cv.style.transform='';busy=true;hideCard(()=>{S.turn^=1;S.deep=false})}
+  else{cv.classList.remove('drag');cv.style.transform=''}
+}
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+
+/* ---------- players sheet ---------- */
 const sheet=$('sheet');
 function segs(){document.querySelectorAll('.seg').forEach(s=>{const p=+s.dataset.p;s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.p[p].g===b.dataset.g?'true':'false'))})}
 function avs(){$('av0').textContent=ini(0);$('av1').textContent=ini(1)}
 function openSheet(){$('p0n').value=S.p[0].n;$('p1n').value=S.p[1].n;segs();avs();sheet.classList.add('open')}
-function closeSheet(){sheet.classList.remove('open');document.activeElement&&document.activeElement.blur&&document.activeElement.blur();renderAll()}
+function closeSheet(){sheet.classList.remove('open');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();renderAll()}
 $('playersBtn').addEventListener('click',openSheet);
-$('turn').addEventListener('click',openSheet);
+$('who').addEventListener('click',openSheet);
 $('okBtn').addEventListener('click',closeSheet);
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
-['p0n','p1n'].forEach((id,i)=>{const el=$(id);el.addEventListener('input',e=>{S.p[i].n=e.target.value;avs();renderTurn();save()});el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(i===0)$('p1n').focus();else closeSheet()}})});
+['p0n','p1n'].forEach((id,i)=>{const el=$(id);el.addEventListener('input',e=>{S.p[i].n=e.target.value;avs();save()});el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(i===0)$('p1n').focus();else closeSheet()}})});
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.p[+s.dataset.p].g=b.dataset.g;segs();save()}));
+
+/* ---------- rules page ---------- */
 const rules=$('rules');
-$('kinds').innerHTML=CATS.map(c=>`<li style="--c:${c.c}"><span class="ic"><svg><use href="#i-${c.k}"/></svg></span><div><b>${c.n} <small style="font-weight:400;color:var(--mute)">· ${ar(Q[c.k].length)} كارت</small></b><span>${KD[c.k]}</span></div></li>`).join('');
+$('hero').innerHTML=fanHTML(CATS.slice(1),n=>`<div class="fc ff" style="--i:${n}">${EMB}</div>`);
+$('kinds').innerHTML=CATS.map(c=>`<li style="--c:${c.c}"><span class="ic"><svg><use href="#i-${c.k}"/></svg></span><div><b>${c.n} <small>${ar(Q[c.k].length)} كارت</small></b><span>${KD[c.k]}</span></div></li>`).join('');
 function openRules(){rules.scrollTop=0;rules.setAttribute('aria-hidden','false');rules.classList.add('open');$('rulesBack').focus()}
-function closeRules(){rules.classList.remove('open');rules.setAttribute('aria-hidden','true');$('rulesBtn').focus()}
+function closeRules(){rules.classList.remove('open');rules.setAttribute('aria-hidden','true')}
 $('rulesBtn').addEventListener('click',openRules);
 $('rulesBack').addEventListener('click',closeRules);
 $('rulesGo').addEventListener('click',closeRules);
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(rules.classList.contains('open'))closeRules();else if(sheet.classList.contains('open'))closeSheet()});
-document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.p[+s.dataset.p].g=b.dataset.g;segs();save()}));
+
+/* ---------- new round ---------- */
 let toastT=0;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+function resetState(){S.seen=[];S.cur=null;S.turn=0;S.deep=false;S.ref=0;S.fu=-1;S.fuo=[]}
 function newRound(){
-  if(busy)return;busy=true;
-  (S.up?throwOut():Promise.resolve(null)).then(anim=>{
-    S.seen=[];S.cur=null;S.turn=0;S.deep=false;S.ref=0;S.fu=-1;S.fuo=[];
-    cardEl.classList.add('still');flip(false);renderAll();
-    const d=dealIn();if(anim)anim.cancel();
-    requestAnimationFrame(()=>cardEl.classList.remove('still'));
-    d.then(()=>{busy=false});
-    toast('الكروت رجعت كلها… دور جديد!');
-  });
+  if(busy)return;
+  if(S.up){busy=true;hideCard(resetState)}else{resetState();renderAll();deal()}
+  toast('الكروت رجعت كلها… دور جديد!');
 }
 const ask=$('ask');
 function openAsk(){
   const n=S.seen.length,t=$('askTxt');t.textContent='';
   const add=(s,b)=>{const e=document.createElement(b?'b':'span');e.textContent=s;t.appendChild(e)};
-  if(n){const w=n===1?'كارت واحد':n===2?'كارتين':n<=10?ar(n)+' كروت':ar(n)+' كارت';add('كل الكروت اللي اتسحبت (');add(w,1);add(') هترجع مكانها وتتخلط من تاني، والدور يبدأ من ');}
+  if(n){const w=n===1?'كارت واحد':n===2?'كارتين':n<=10?ar(n)+' كروت':ar(n)+' كارت';add('كل الكروت اللي اتسحبت (');add(w,1);add(') هترجع مكانها وتتخلط من تاني، والدور يبدأ من ')}
   else add('الكروت هتتخلط من تاني، والدور يبدأ من ');
   add(nm(0),1);add('. الأسامي والأنواع اللي اخترتوها هتفضل زي ما هي.');
   ask.classList.add('open');$('askNo').focus();
@@ -755,18 +711,25 @@ $('roundBtn').addEventListener('click',openAsk);
 $('askNo').addEventListener('click',closeAsk);
 $('askYes').addEventListener('click',()=>{closeAsk();newRound()});
 ask.addEventListener('click',e=>{if(e.target===ask)closeAsk()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ask.classList.contains('open'))closeAsk()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(rules.classList.contains('open'))closeRules();else if(ask.classList.contains('open'))closeAsk();else if(sheet.classList.contains('open'))closeSheet();return}
+  if(sheet.classList.contains('open')||ask.classList.contains('open')||rules.classList.contains('open'))return;
+  if(e.key==='ArrowLeft'&&S.up)next();
+});
 
+/* ---------- loading mark (same drawing as the app icon) ---------- */
+$('lmark').innerHTML=`<defs><radialGradient id="ig" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#3a2340"/><stop offset="1" stop-color="#120e14"/></radialGradient></defs><rect width="1024" height="1024" fill="url(#ig)"/>`+
+  [['#6a4fe0',-22,140],['#12a38f',-11,70],['#ff6a2b',22,-140],['#2f6fe4',11,-70]].map(([c,r,x],i)=>`<g class="lc" style="--k:${r>0?4:-4}deg"><g transform="translate(${x} ${Math.abs(x)/5}) rotate(${r} 512 560)"><rect x="342" y="300" width="340" height="476" rx="44" fill="${c}"/></g></g>`).join('')+
+  `<g transform="rotate(0 512 540)"><rect x="342" y="282" width="340" height="476" rx="44" fill="#000" opacity=".25" transform="translate(10 18)"/><rect x="342" y="282" width="340" height="476" rx="44" fill="#f8f2f4"/><circle cx="512" cy="500" r="110" fill="#e5405e"/><circle cx="474" cy="500" r="42" fill="none" stroke="#fff" stroke-width="15"/><circle cx="550" cy="500" r="42" fill="none" stroke="#ffd0d9" stroke-width="15"/><path d="M474 458A42 42 0 0 1 512 469" fill="none" stroke="#fff" stroke-width="15"/></g>`;
 
 /* ---------- start ---------- */
 function start(){
   let saved=null;
   try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){saved=null}
   if(saved&&Array.isArray(saved.p)&&saved.cats)S=Object.assign(fresh(),saved);
-  if(!S.cur){pick();S.up=true}
-  cardEl.classList.add('still');cardEl.classList.toggle('up',!!S.up);
+  if(S.up&&!S.cur)S.up=false;
   renderAll();
-  requestAnimationFrame(()=>requestAnimationFrame(()=>cardEl.classList.remove('still')));
+  if(S.up){cv.classList.add('still','show');renderCard();requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.remove('still')))}
 }
 const load=$('load'),t0=performance.now();
 $('tip').textContent=TIPS[Math.floor(Math.random()*TIPS.length)];
@@ -774,7 +737,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>load.classList.add('go')));
 start();
 const fontsReady=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
 Promise.race([fontsReady,new Promise(r=>setTimeout(r,2500))]).then(()=>{
-  setTimeout(()=>{load.classList.add('out');dealIn();setTimeout(()=>load.remove(),520)},Math.max(0,1700-(performance.now()-t0)));
+  setTimeout(()=>{load.classList.add('out');if(!S.up)deal();setTimeout(()=>load.remove(),520)},Math.max(0,1700-(performance.now()-t0)));
 });
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
