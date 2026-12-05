@@ -1,4 +1,4 @@
-const V='bwb-v7';
+const V='bwb-v8';
 const FILES=[
   './',
   'index.html',
