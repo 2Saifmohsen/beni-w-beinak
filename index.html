@@ -515,39 +515,79 @@ const card=()=>CARDS.find(c=>c.id===S.cur)||null;
 const pool=()=>CARDS.filter(c=>S.cats[c.c]&&!S.seen.includes(c.id));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-/* ---------- big paintings, one per category (viewBox 520x420) ---------- */
-const SP=(x,y,s,o)=>`<use href="#i-star" x="${x-12*s}" y="${y-12*s}" width="${24*s}" height="${24*s}" fill="#fff" opacity="${o}"/>`;
-const HEART='M260 380C150 302 92 240 92 178C92 124 132 86 180 86C216 86 244 106 260 140C276 106 304 86 340 86C388 86 428 124 428 178C428 240 370 302 260 380Z';
+/* ---------- paintings, one per category (viewBox 520x420): moments between two people ---------- */
+const HEAD='M58 420C66 368 84 326 96 292C72 270 42 238 40 190C38 120 82 70 140 66C190 62 222 96 226 140C228 156 232 168 244 186C248 192 244 196 236 197C238 204 236 208 232 211C236 216 234 222 228 224C230 236 226 246 214 248C200 250 192 254 190 264C188 278 194 290 206 300C252 318 290 350 300 420Z';
 const FLAME='M260 34C282 100 352 132 352 222C352 286 310 330 260 330C210 330 168 286 168 222C168 172 198 150 210 108C226 136 234 152 241 162C252 116 246 78 260 34Z';
-const POL=(x,y,r,sky,sun,tape)=>`<g transform="rotate(${r} ${x+82} ${y+98})"><rect x="${x+8}" y="${y+12}" width="164" height="196" rx="6" fill="#003d35" opacity=".3"/><rect x="${x}" y="${y}" width="164" height="196" rx="6" fill="#fdfaf3"/><rect x="${x+12}" y="${y+12}" width="140" height="130" rx="2" fill="${sky}"/><circle cx="${x+106}" cy="${y+50}" r="17" fill="${sun}"/><path d="M${x+12} ${y+116}Q${x+52} ${y+80} ${x+88} ${y+104}T${x+152} ${y+94}V${y+142}H${x+12}Z" fill="#0e8a79"/><path d="M${x+12} ${y+142}V${y+124}Q${x+80} ${y+108} ${x+152} ${y+128}V${y+142}Z" fill="#0a6c5f"/>${tape?`<rect x="${x+56}" y="${y-12}" width="54" height="24" fill="#fff" opacity=".55" transform="rotate(-5 ${x+83} ${y})"/>`:''}</g>`;
+const MASK='M0-80C46-80 68-40 66 0C64 54 36 90 0 96C-36 90-64 54-66 0C-68-40-46-80 0-80ZM-38-12C-30-24-14-24-8-12C-14-2-30-2-38-12ZM38-12C30-24 14-24 8-12C14-2 30-2 38-12Z';
+const dust=(n,seed,col,y0,y1)=>{let s=seed,o='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<n;i++){o+=`<circle cx="${(r()*520).toFixed(1)}" cy="${(y0+r()*(y1-y0)).toFixed(1)}" r="${(.8+r()*2.2).toFixed(1)}" fill="${col}" opacity="${(.25+r()*.6).toFixed(2)}"/>`}return o};
 const ART={
-f:()=>`<circle cx="260" cy="225" r="205" fill="#fff" opacity=".07"/><circle cx="260" cy="225" r="150" fill="#fff" opacity=".07"/>
-<path d="${HEART}" fill="#ff8096"/><clipPath id="hc"><path d="${HEART}"/></clipPath><g clip-path="url(#hc)"><rect x="260" y="60" width="200" height="340" fill="#f0607b"/></g>
-<path d="M134 168C140 136 162 116 192 116" fill="none" stroke="#ffd6de" stroke-width="12" stroke-linecap="round"/>
-${SP(52,140,1.1,1)}${SP(470,118,.8,.9)}${SP(86,320,.7,.8)}${SP(450,300,.9,.9)}`,
-h:()=>`<path d="M226 300H294L470 440H50Z" fill="#fff" opacity=".1"/>
-<circle cx="260" cy="200" r="168" fill="#5a8ef0"/><path d="M260 32A168 168 0 0 1 260 368Z" fill="#4a80ea"/>
-<circle cx="260" cy="200" r="168" fill="none" stroke="#a5c3f8" stroke-width="7"/><circle cx="260" cy="200" r="132" fill="none" stroke="#bcd3fa" stroke-opacity=".45" stroke-width="2.5"/>
-${[45,135,225,315].map(a=>`<circle cx="${(260+150*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(200+150*Math.sin(a*Math.PI/180)).toFixed(1)}" r="7" fill="#a5c3f8"/>`).join('')}
-<circle cx="260" cy="172" r="74" fill="#fff" opacity=".14"/><circle cx="260" cy="168" r="38" fill="#fff"/><path d="M238 196H282L298 290H222Z" fill="#fff"/>
-${SP(64,96,1,1)}${SP(468,330,.8,.9)}`,
-d:()=>`<circle cx="260" cy="220" r="190" fill="#fff" opacity=".08"/><circle cx="260" cy="236" r="120" fill="#ffd36e" opacity=".2"/>
-<rect x="160" y="318" width="200" height="34" rx="17" fill="#8f2d0b" transform="rotate(-10 260 335)"/><rect x="160" y="318" width="200" height="34" rx="17" fill="#b23d12" transform="rotate(10 260 335)"/>
-<path d="${FLAME}" fill="#ff9a56"/><path d="${FLAME}" fill="#ffc062" transform="translate(260 330) scale(.7) translate(-260 -330)"/><path d="${FLAME}" fill="#fff1c9" transform="translate(260 330) scale(.42) translate(-260 -330)"/>
-<g fill="#ffe08a"><circle cx="184" cy="58" r="5"/><circle cx="342" cy="80" r="4"/><circle cx="214" cy="20" r="3"/><circle cx="318" cy="30" r="3.5"/><circle cx="372" cy="150" r="3"/></g>`,
-m:()=>`<circle cx="260" cy="220" r="200" fill="#fff" opacity=".07"/>${POL(40,96,-14,'#ffe0c2','#fff4d6',0)}${POL(316,84,12,'#d9f4ff','#ffffff',0)}${POL(178,120,-3,'#ffd2dc','#fff6c9',1)}
-${SP(60,64,.9,1)}${SP(470,360,.8,.9)}`,
-w:()=>`<mask id="mn"><rect width="520" height="420" fill="#fff"/><circle cx="352" cy="96" r="96" fill="#000"/></mask>
-${Array.from({length:26},(_,i)=>{const x=(i*97)%520,y=(i*53)%220+8;return `<circle cx="${x}" cy="${y}" r="${1+(i%3)}" fill="#fff" opacity="${.35+(i%4)*.15}"/>`}).join('')}
-<circle cx="300" cy="150" r="160" fill="#fff" opacity=".07"/><circle cx="300" cy="150" r="112" fill="#fff1c1" mask="url(#mn)"/>
-<path d="M0 300Q130 246 260 284T520 266V440H0Z" fill="#8b74f2" opacity=".75"/>
-<path d="M0 342Q170 300 330 336T520 324V440H0Z" fill="#5338c4"/>
-<path d="M0 384Q110 352 220 362Q320 372 400 392Q470 410 520 400V440H0Z" fill="#3a2591"/>
-<g fill="#1f1350"><circle cx="190" cy="330" r="11"/><path d="M176 364Q176 342 190 342Q204 342 204 364Z"/><circle cx="218" cy="334" r="10"/><path d="M205 366Q205 346 218 346Q231 346 231 366Z"/></g>
-${SP(70,80,1,1)}`,
-e:()=>`${CATS.map((c,i)=>`<circle cx="${60+i*100}" cy="${60+(i%2)*60}" r="${10+i*2}" fill="${c.c}"/><rect x="${30+i*96}" y="${300+(i%2)*40}" width="22" height="22" rx="4" fill="${c.c}" transform="rotate(${i*25} ${41+i*96} ${311+(i%2)*40})"/>`).join('')}
-<circle cx="226" cy="210" r="86" fill="none" stroke="#fff" stroke-width="22"/><circle cx="294" cy="210" r="86" fill="none" stroke="#ff8fa8" stroke-width="22"/><path d="M226 124A86 86 0 0 1 260 131" fill="none" stroke="#fff" stroke-width="22"/>`
+/* feelings: two profiles, foreheads almost touching, a small light between them */
+f:()=>`<defs><radialGradient id="fg" cx="50%" cy="42%" r="50%"><stop offset="0" stop-color="#ffe3ea" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb3c2" stop-opacity=".45"/><stop offset="1" stop-color="#ff8aa0" stop-opacity="0"/></radialGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a1230"/><stop offset="1" stop-color="#a51f41"/></linearGradient>
+<linearGradient id="fr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#5e0d25"/><stop offset="1" stop-color="#8a1835"/></linearGradient></defs>
+<circle cx="260" cy="190" r="196" fill="#fff" opacity=".06"/><circle cx="260" cy="190" r="140" fill="#fff" opacity=".06"/>
+<circle cx="260" cy="176" r="150" fill="url(#fg)"/>
+${dust(22,11,'#fff',20,300)}
+<path d="${HEAD}" fill="url(#fl)" transform="translate(6 10)"/>
+<path d="${HEAD}" fill="url(#fr)" transform="translate(514 10) scale(-1 1)"/>
+<path d="M260 214C246 204 238 196 238 186C238 179 243 174 249 174C254 174 258 177 260 182C262 177 266 174 271 174C277 174 282 179 282 186C282 196 274 204 260 214Z" fill="#fff"/>`,
+
+/* honesty: a mask lifted away from a face, light where the face was hidden */
+h:()=>`<defs><radialGradient id="hg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="hp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f2a6e"/><stop offset="1" stop-color="#1b44a8"/></linearGradient>
+<linearGradient id="hm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".5" stop-color="#d9e5ff"/><stop offset="1" stop-color="#c6d7ff"/></linearGradient></defs>
+<circle cx="250" cy="190" r="196" fill="#fff" opacity=".06"/><circle cx="250" cy="190" r="138" fill="#fff" opacity=".06"/>
+<circle cx="214" cy="170" r="120" fill="url(#hg)"/>
+${dust(18,7,'#fff',20,300)}
+<path d="${HEAD}" fill="url(#hp)" transform="translate(-34 12)"/>
+<g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"><path d="M234 150Q252 140 266 150"/><path d="M238 178Q260 170 276 182"/><path d="M234 206Q254 204 268 216"/></g>
+<g transform="translate(350 168) rotate(16)"><path d="${MASK}" fill="#0b2366" opacity=".25" transform="translate(8 10)"/><path d="${MASK}" fill="url(#hm)" fill-rule="evenodd"/><path d="M0 0L-7 30H7" fill="none" stroke="#9db8f5" stroke-width="2.5" stroke-linejoin="round"/></g>`,
+
+/* dare: one struck match, an upright flame, a thin line of smoke */
+d:()=>`<g transform="translate(-14 34)"><defs><radialGradient id="dg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2c4" stop-opacity=".7"/><stop offset=".5" stop-color="#ffc56b" stop-opacity=".25"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+<linearGradient id="df" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+<linearGradient id="dw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbe3bd"/><stop offset=".5" stop-color="#fbe3bd"/><stop offset=".5" stop-color="#e9c48e"/><stop offset="1" stop-color="#e9c48e"/></linearGradient></defs>
+<circle cx="276" cy="200" r="196" fill="#fff" opacity=".06"/><circle cx="276" cy="200" r="136" fill="#fff" opacity=".06"/>
+<circle cx="286" cy="110" r="150" fill="url(#dg)"/>
+<path d="M290 22C278 4 300-12 288-30" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(286 176) rotate(28)"><rect x="-10" y="0" width="20" height="300" rx="6" fill="#a8380f" opacity=".35" transform="translate(10 8)"/><rect x="-10" y="0" width="20" height="300" rx="6" fill="url(#dw)"/><ellipse cx="0" cy="-2" rx="17" ry="24" fill="#7d1a08"/><ellipse cx="-5" cy="-9" rx="5" ry="8" fill="#b23515"/></g>
+<path d="${FLAME}" fill="url(#df)" transform="translate(286 170) scale(.5) translate(-260 -330)"/>
+<path d="${FLAME}" fill="#ffd36b" transform="translate(286 170) scale(.34) translate(-260 -330)"/>
+<path d="${FLAME}" fill="#fff6dc" transform="translate(286 170) scale(.19) translate(-260 -330)"/>
+<g fill="#ffe7a8"><circle cx="228" cy="96" r="3"/><circle cx="350" cy="72" r="2.4"/><circle cx="246" cy="44" r="2"/><circle cx="336" cy="128" r="2.6"/><circle cx="208" cy="150" r="1.8"/></g></g>`,
+
+/* memories: an old photo of two people sitting close at sunset, another photo behind */
+m:()=>`<defs><clipPath id="mc"><rect x="-108" y="-108" width="216" height="186"/></clipPath>
+<linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb995"/><stop offset=".7" stop-color="#ffe2c4"/></linearGradient></defs>
+<circle cx="260" cy="200" r="196" fill="#fff" opacity=".06"/><circle cx="260" cy="200" r="136" fill="#fff" opacity=".06"/>
+${dust(16,5,'#fff',10,320)}
+<g transform="translate(330 184) rotate(11)"><rect x="-124" y="-124" width="248" height="268" rx="6" fill="#00463e" opacity=".28" transform="translate(10 12)"/><rect x="-124" y="-124" width="248" height="268" rx="6" fill="#f6f2e9"/><rect x="-108" y="-108" width="216" height="186" fill="#7fcfc2"/><path d="M-108 30Q-40-10 20 20T108 0V78H-108Z" fill="#3e9d8f"/></g>
+<g transform="translate(220 196) rotate(-6)">
+<rect x="-124" y="-124" width="248" height="268" rx="6" fill="#00463e" opacity=".3" transform="translate(10 14)"/>
+<rect x="-124" y="-124" width="248" height="268" rx="6" fill="#fdfaf3"/>
+<g clip-path="url(#mc)"><rect x="-108" y="-108" width="216" height="186" fill="url(#ms)"/><circle cx="30" cy="10" r="46" fill="#fff4e0"/>
+<path d="M-108 40Q-30 6 40 24T108 22V78H-108Z" fill="#0d6b5f"/>
+<g fill="#063d36"><circle cx="-6" cy="-2" r="11"/><path d="M-26 36C-26 16-18 8-6 8C6 8 14 16 14 36Z"/><circle cx="18" cy="2" r="10" transform="rotate(-14 18 2)"/><path d="M2 38C2 20 8 12 18 12C30 12 36 20 36 38Z"/></g></g>
+<path d="M-92 108C-70 98-56 116-34 104S2 98 18 108" fill="none" stroke="#6d8f8a" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="-40" y="-136" width="80" height="26" fill="#fff" opacity=".55" transform="rotate(-4)"/></g>`,
+
+/* dreams: two people on a hill under a huge moon, one head on the other's shoulder */
+w:()=>`<defs><radialGradient id="wg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="wm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9ddff"/></linearGradient></defs>
+${dust(34,3,'#fff',0,250)}
+<circle cx="300" cy="200" r="190" fill="url(#wg)"/>
+<circle cx="300" cy="200" r="128" fill="url(#wm)"/>
+<g fill="#d8c9ff" opacity=".55"><circle cx="262" cy="166" r="18"/><circle cx="336" cy="232" r="12"/><circle cx="322" cy="150" r="8"/><circle cx="250" cy="246" r="9"/></g>
+<path d="M92 60L178 104" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M60 44L92 60" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+<path d="M0 316Q130 278 270 300T520 286V440H0Z" fill="#4b33b5"/>
+<path d="M0 352Q150 318 300 340T520 338V440H0Z" fill="#2c1b7a"/>
+<g fill="#160b45"><circle cx="232" cy="296" r="17"/><path d="M198 348C198 320 212 312 232 312C252 312 264 322 266 348Z"/><circle cx="260" cy="306" r="15" transform="rotate(-18 260 306)"/><path d="M244 350C246 328 256 320 270 320C286 320 294 330 296 350Z"/></g>`,
+
+/* end of the deck: the two rings with confetti in the category colours */
+e:()=>`${dust(30,9,'#fff',10,400)}${CATS.map((c,i)=>`<circle cx="${60+i*100}" cy="${60+(i%2)*60}" r="${8+i*2}" fill="${c.c}"/><rect x="${30+i*96}" y="${300+(i%2)*40}" width="20" height="20" rx="4" fill="${c.c}" transform="rotate(${i*25} ${40+i*96} ${310+(i%2)*40})"/>`).join('')}
+<circle cx="226" cy="210" r="86" fill="none" stroke="#fff" stroke-width="20"/><circle cx="294" cy="210" r="86" fill="none" stroke="#ff8fa8" stroke-width="20"/><path d="M226 124A86 86 0 0 1 260 131" fill="none" stroke="#fff" stroke-width="20"/>`
 };
+
 const paint=k=>`<svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid slice">${ART[k]()}</svg>`;
 const EMB='<svg class="em" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#e5405e"/><circle cx="50" cy="60" r="20" fill="none" stroke="#fff" stroke-width="7"/><circle cx="70" cy="60" r="20" fill="none" stroke="#ffd0d9" stroke-width="7"/><path d="M50 40A20 20 0 0 1 60 42.7" fill="none" stroke="#fff" stroke-width="7"/></svg>';
 function fanHTML(list,front){
