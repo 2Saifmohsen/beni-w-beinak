@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22101b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بيني وبينك">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1284x2778.png">
+<title>بيني وبينك</title>
+<style>
+@font-face{font-family:"El Messiri";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/el-messiri-arabic-500-normal.woff2) format("woff2")}
+@font-face{font-family:"El Messiri";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/el-messiri-arabic-600-normal.woff2) format("woff2")}
+@font-face{font-family:"El Messiri";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/el-messiri-arabic-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Lalezar";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lalezar-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/readex-pro-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/readex-pro-arabic-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/readex-pro-arabic-600-normal.woff2) format("woff2")}
+/* VOICE occasion: intimate, warm, a little playful
+   IDEA a deck of illustrated conversation cards laid on a wine-dark table
+   PICTURE the drawn card itself, large and centred, with a painted scene per category
+   COLOUR wine table #22101b, paper #fffaf2; rose, blue, flame, teal, night violet per category
+   TYPE Lalezar for the name and labels, El Messiri for questions, Readex Pro for controls
+   LAYOUT one screen: name and players, category chips, the card, the buttons; same order on a phone */
+:root{color-scheme:dark;--bg:#22101b;--ink:#fbe9ee;--mute:#dcb0bf;--paper:#fffaf2;--pink:#ff8fa8;--wine:#5a1630}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse 90% 70% at 50% 45%,#4a1d33,var(--bg) 75%) var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip;overflow-y:auto;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+button,.card,.chip{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{height:100%;min-height:620px;display:grid;grid-template-rows:auto auto minmax(360px,1fr) auto;max-width:760px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font:400 34px/1.05 Lalezar,"El Messiri",sans-serif;margin:0;color:var(--paper)}
+.who{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1.5px solid #ffffff38;background:#ffffff12;border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;display:inline-flex;align-items:center;gap:8px;max-width:100%}
+.pill:hover{background:#ffffff22}
+.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<div class="app">
+<header class="top">
+  <h1 class="brand">بيني وبينك</h1>
+  <div class="who">
+    <button class="pill" id="playersBtn" type="button"><span id="pnames">لاعب ١ و لاعب ٢</span></button>
+    <button class="pill" id="rulesBtn" type="button">إزاي نلعب؟</button>
+  </div>
+</header>
+
+<style>
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 32%,transparent);font-size:14px;font-weight:500}
+.chip[aria-pressed=false]{background:transparent;border-color:#ffffff30;color:var(--mute)}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.chip[aria-pressed=false] i{background:transparent;border:1.5px solid #ffffff60}
+.chip b{font-weight:400;opacity:.8;font-size:13px}
+</style>
+<nav class="cats" id="cats" aria-label="أنواع الكروت"></nav>
+
+<style>
+.stage{position:relative;container-type:size;display:grid;place-items:center}
+.turn{position:absolute;top:2px;inset-inline:0;text-align:center;font-size:15px;color:var(--mute);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.turn strong{color:var(--paper);font-weight:600}
+.slot{position:relative;width:min(86vw,330px);width:min(94cqw,410px,calc((100cqh - 44px)*.714));aspect-ratio:5/7;margin-top:30px;perspective:1400px;container-type:inline-size}
+.ghost{position:absolute;inset:0;border-radius:20px;background:#7d2140;box-shadow:0 10px 24px #0006}
+.ghost.g1{transform:rotate(-5deg) translate(12px,6px)}
+.ghost.g2{transform:rotate(4deg) translate(-10px,9px);background:#6b1c37}
+.card{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.card.up{transform:rotateY(180deg)}
+.card.still{transition:none}
+.card:not(.up){cursor:pointer}
+.side{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 18px 40px #0009}
+.back svg{position:absolute;inset:0;width:100%;height:100%}
+.bk{position:absolute;inset-inline:0;bottom:15%;text-align:center;display:grid;gap:4px}
+.bk span:first-child{font:400 clamp(26px,11cqi,40px)/1 Lalezar,sans-serif;color:var(--paper)}
+.bk span:last-child{font-size:14px;color:#ffd6e1}
+.front{transform:rotateY(180deg);background:var(--paper);color:#2a1620;padding:9px;display:grid;grid-template-rows:52% minmax(0,1fr);transition:grid-template-rows .35s}
+.card.deep .front{grid-template-rows:26% minmax(0,1fr)}
+.art{border-radius:13px;overflow:hidden;position:relative;background:var(--c)}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.no{position:absolute;top:8px;inset-inline-start:8px;min-width:32px;height:32px;padding:0 8px;border-radius:16px;background:#fffaf2;color:var(--c);font:400 17px/32px Lalezar,sans-serif;text-align:center}
+.txt{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:10px 8px 8px;overflow-y:auto}
+.tag{display:flex;align-items:center;gap:7px;font:400 17px/1.1 Lalezar,sans-serif;color:var(--c);margin:0}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.q{font:600 clamp(17px,7cqi,27px)/1.5 "El Messiri",serif;margin:0;text-wrap:balance}
+.q.l{font-size:clamp(16px,6.2cqi,24px)}
+.q.xl{font-size:clamp(15px,5.6cqi,21px)}
+.fu{margin:2px 0 0;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,#fff);font-size:15px;line-height:1.5}
+.fu[hidden]{display:none}
+.fu small{display:block;font-size:13px;color:color-mix(in srgb,var(--c) 75%,#000);font-weight:600}
+</style>
+<main class="stage">
+  <p class="turn" id="turn" aria-live="polite"></p>
+  <div class="slot">
+    <div class="ghost g1"></div><div class="ghost g2"></div>
+    <div class="card" id="card" role="button" tabindex="0" aria-label="اسحب كارت">
+      <div class="side back">
+        <svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><pattern id="lat" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H22M0 0V22" stroke="#b8466f" stroke-width="1.3"/></pattern>
+          <radialGradient id="bg0" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#a52f57"/><stop offset="1" stop-color="#7c1f3f"/></radialGradient></defs>
+          <rect width="250" height="350" fill="url(#bg0)"/>
+          <rect width="250" height="350" fill="url(#lat)" opacity=".55"/>
+          <rect x="12" y="12" width="226" height="326" rx="14" fill="none" stroke="#ffd9e3" stroke-opacity=".6" stroke-width="1.5"/>
+          <rect x="19" y="19" width="212" height="312" rx="9" fill="none" stroke="#ffd9e3" stroke-opacity=".3"/>
+          <circle cx="125" cy="150" r="66" fill="#6e1a38"/>
+          <circle cx="125" cy="150" r="66" fill="none" stroke="#ffd9e3" stroke-opacity=".55" stroke-width="1.5"/>
+          <circle cx="125" cy="150" r="58" fill="none" stroke="#ffd9e3" stroke-opacity=".25" stroke-dasharray="2 5"/>
+          <circle cx="108" cy="150" r="27" fill="none" stroke="#fffaf2" stroke-width="6"/>
+          <circle cx="142" cy="150" r="27" fill="none" stroke="#ff8fa8" stroke-width="6"/>
+          <path d="M108 123A27 27 0 0 1 125 129" fill="none" stroke="#fffaf2" stroke-width="6"/>
+        </svg>
+        <div class="bk"><span>بيني وبينك</span><span>اضغط عشان تسحب كارت</span></div>
+      </div>
+      <div class="side front" id="front">
+        <div class="art"><div id="art"></div><span class="no" id="no"></span></div>
+        <div class="txt">
+          <p class="tag"><i></i><span id="tag"></span></p>
+          <p class="q" id="q"></p>
+          <p class="fu" id="fu" hidden><small>سؤال متابعة</small><span id="fut"></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<style>
+.foot{padding-top:12px}
+.ctrl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{min-height:50px;padding:10px 18px;border-radius:14px;border:1.5px solid #ffffff40;background:#ffffff10;font-weight:500;font-size:16px;white-space:nowrap}
+.btn:hover{background:#ffffff22}
+.btn:active{transform:translateY(1px)}
+.btn.main{background:var(--paper);color:var(--wine);border-color:var(--paper);font-weight:600;min-width:9em}
+.btn.main:hover{background:#fff}
+.left{text-align:center;font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:430px){.ctrl .btn{flex:1 1 0;padding:10px 6px;font-size:15px}.ctrl .btn.main{flex:1.35 1 0;min-width:0}}
+</style>
+<footer class="foot">
+  <div class="ctrl" id="ctrl"></div>
+  <p class="left" id="left"></p>
+</footer>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;background:#0b0409b8;display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet.open{display:flex}
+.panel{background:#3a1529;width:min(560px,100%);max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px max(22px,env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0009}
+@media(min-width:600px){.sheet{align-items:center}.panel{border-radius:22px;padding:24px 26px}}
+.panel h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 12px;color:var(--paper)}
+.panel h2+.rules{margin-top:4px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:10px}
+.prow input{font:inherit;font-size:16px;color:var(--ink);background:#ffffff12;border:1.5px solid #ffffff38;border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+.prow input::placeholder{color:#d9a9ba}
+.seg{display:flex;border:1.5px solid #ffffff38;border-radius:12px;overflow:hidden}
+.seg button{border:0;background:none;padding:0 16px;min-height:44px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--wine);font-weight:600}
+.note{font-size:14px;color:var(--mute);margin:2px 0 18px}
+.rules{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:9px}
+.rules li{padding-inline-start:20px;position:relative;font-size:15px;color:#f6dbe3}
+.rules li::before{content:"";position:absolute;inset-inline-start:3px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.pbtns{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="panel">
+    <h2 id="shT">مين بيلعب؟</h2>
+    <div class="prow"><input id="p0n" maxlength="18" placeholder="اسم اللاعب الأول" aria-label="اسم اللاعب الأول" autocomplete="off"><div class="seg" data-p="0"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
+    <div class="prow"><input id="p1n" maxlength="18" placeholder="اسم اللاعب التاني" aria-label="اسم اللاعب التاني" autocomplete="off"><div class="seg" data-p="1"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
+    <p class="note">الأسئلة بتتكتب لوحدها بصيغة الولد أو البنت حسب اللي بيجاوب.</p>
+    <h2>القواعد</h2>
+    <ul class="rules">
+      <li>اللي عليه الدور يسحب الكارت ويقراه بصوت عالي للتاني، والتاني يجاوب.</li>
+      <li>مفيش إجابة غلط، بس مفيش كدب. واسمع للآخر من غير مقاطعة.</li>
+      <li>مش عايز تجاوب؟ اضغط «مش هجاوب» وخد كارت جرأة بداله.</li>
+      <li>رفضت الجرأة كمان؟ التاني يسألك أي سؤال يختاره، ولازم تجاوب.</li>
+      <li>«عمّق» بيطلعلك سؤال متابعة عشان الكلام يفضل مفتوح. اضغطه أكتر من مرة.</li>
+    </ul>
+    <div class="pbtns"><button class="btn main" id="okBtn" type="button">يلا نلعب</button><button class="btn" id="resetBtn" type="button">نخلط الكروت من الأول</button></div>
+  </div>
+</div>
+
+<script>
+{
+const CATS=[
+  {k:'f',n:'مشاعر',c:'#e2546e'},
+  {k:'h',n:'صراحة',c:'#3577d4'},
+  {k:'d',n:'جرأة',c:'#f26430'},
+  {k:'m',n:'ذكريات',c:'#23978a'},
+  {k:'w',n:'لو وأحلام',c:'#5a46b4'}
+];
+/* {مذكر|مؤنث} = حسب اللي بيجاوب ، [مذكر|مؤنث] = حسب اللي بيسأل */
+const Q={
+f:[
+'إيه حاجة صغيرة بعملها من غير ما آخد بالي، وبتفرق {معاك|معاكي} جداً؟',
+'إمتى آخر مرة {حسيت|حسيتي} إنك لوحدك، وأنا [قاعد|قاعدة] جنبك؟',
+'إيه حاجة نفسك أفهمها عنك من غير ما {تشرحها|تشرحيها}؟',
+'إيه أكتر لحظة {كنت فخور|كنتي فخورة} فيها بيا؟',
+'إيه اللي بيخليك {تحس|تحسي} بالأمان معايا؟ وإيه اللي بيهزّ الأمان ده؟',
+'في حاجة {بتزعل|بتزعلي} منها و{بتسكت|بتسكتي} عشان مش {عايز تكبّرها|عايزة تكبّريها}؟',
+'إيه كلمة قلتهالك ولسه {فاكرها|فاكراها} لحد النهارده؟',
+'إمتى بتبقى {محتاجني|محتاجاني} أكتر حاجة، بس مش {بتطلب|بتطلبي}؟',
+'لما {بتزعل|بتزعلي}، {عايزني|عايزاني} أعمل إيه بالظبط؟ وإيه اللي بيزوّد الزعل لو عملته؟',
+'إيه أكتر حاجة {خايف تخسرها|خايفة تخسريها} فينا؟',
+'إمتى أول مرة {حسيت|حسيتي} إن اللي بينا بقى بجد؟',
+'إيه أكتر لحظة {حسيت|حسيتي} فيها إني مش فاهمك خالص؟',
+'في إحساس جواك ناحيتي ومش {لاقي|لاقية} له كلام؟ حاول {توصفه|توصفيه}.',
+'إيه اللي بيخليك {تحس إنك متشاف ومتقدّر|تحسي إنك متشافة ومتقدّرة}؟',
+'{حاسس|حاسة} إن في حاجة بينا محتاجة تتصلّح ومحدش فينا بيتكلم فيها؟',
+'إمتى آخر مرة {كنت محتاج|كنتي محتاجة} حضن و{مقلتش|مقلتيش}؟',
+'لو {تقدر تحس|تقدري تحسي} باللي أنا [حاسس|حاسة] بيه يوم واحد، {تفتكر هتكتشف|تفتكري هتكتشفي} إيه؟',
+'إيه أكتر حاجة بتطمنك لما الدنيا تبقى صعبة؟ وأنا جزء منها ولا لأ؟',
+'إيه اللي بيخليك {تحبني|تحبيني} حتى في أسوأ أيامي؟',
+'إيه أكتر كلمة نفسك {تسمعها|تسمعيها} مني ومش بقولها كفاية؟'
+],
+h:[
+'إيه أول انطباع {خدته|خدتيه} عني؟ وطلع صح ولا غلط؟',
+'في حاجة {كدبت|كدبتي} عليا فيها عشان متزعلنيش؟ {قولها|قوليها} دلوقتي.',
+'إيه عادة فيا بتضايقك ومش {بتقولها|بتقوليها}؟',
+'لو {تقدر تغيّر|تقدري تغيّري} حاجة واحدة في طريقة كلامي {معاك|معاكي}، هتبقى إيه؟',
+'في كلمة قلتها جرحتك وأنا مش [واخد|واخدة] بالي؟',
+'إيه حاجة {بتغير|بتغيري} منها ومش {بتبيّن|بتبيّني}؟',
+'في رأي {قلتلي|قلتيلي} عليه «ماشي» {وانت مش موافق|وانتي مش موافقة} أصلاً؟',
+'إيه حاجة نفسك أعملها و{مكسوف تطلبها|مكسوفة تطلبيها}؟',
+'إمتى {حسيت|حسيتي} إنك بتدّي أكتر ما {بتاخد|بتاخدي}؟',
+'في حاجة لسه مش {مسامحني|مسامحاني} عليها من جوه؟',
+'إيه أكتر حاجة بتقلقك بخصوص مستقبلنا؟',
+'لو أقرب حد ليك سألك عن عيوبي بصراحة، {هتقوله|هتقوليله} إيه؟',
+'في حاجة {بتعملها عشاني وانت مش بتحبها|بتعمليها عشاني وانتي مش بتحبيها}؟',
+'إمتى آخر مرة {كنت عايز تقول|كنتي عايزة تقولي} «لأ» و{قلت|قلتي} «حاضر»؟',
+'{بتعمل|بتعملي} إيه لما {تبقى زعلان|تبقي زعلانة} مني ومش {عايز تبيّن|عايزة تبيّني}؟',
+'في حاجة من ماضيك لسه بتأثر على طريقة حبك دلوقتي؟',
+'أنا ببقى [مختلف|مختلفة] إزاي قدام الناس عن لما بنكون لوحدنا؟',
+'إيه خناقة بينا {كنت عارف إنك غلطان|كنتي عارفة إنك غلطانة} فيها بس {معترفتش|معترفتيش}؟',
+'{بتصدق|بتصدقي} كل «أنا [كويس|كويسة]» بقولها؟ ولا {عارف|عارفة} إمتى بتبقى مش حقيقية؟',
+'إيه حاجة {عرفتها|عرفتيها} عني وعمرك ما {قلتلي|قلتيلي} إنك {عارفها|عارفاها}؟'
+],
+d:[
+'{بص|بصي} في عيني ٣٠ ثانية من غير ما {تتكلم|تتكلمي} ولا {تضحك|تضحكي}.',
+'{قولّي|قوليلي} ٣ حاجات {بتحبها|بتحبيها} فيا، {وانت باصص|وانتي باصّة} في عيني.',
+'{اكتبلي|اكتبيلي} رسالة دلوقتي و{ابعتهالي|ابعتيهالي}، وأنا هقراها بعد اللعبة بس.',
+'{قلّدني|قلّديني} وأنا [زعلان|زعلانة]… بكل التفاصيل.',
+'{افتح|افتحي} الجاليري، ورّيني صورة لينا وراها حكاية، واحكيهالي.',
+'{سجّلّي|سجّليلي} ڤويس دلوقتي، فيه حاجة {عايزني|عايزاني} أسمعها في يوم وحش.',
+'{احضني|احضنيني} لحد ما {تعد|تعدّي} لعشرة… ببطء.',
+'غنّيلي حتة من أغنية بتفكرك بيا.',
+'{اعتذرلي|اعتذريلي} عن حاجة عمرك ما {اعتذرت|اعتذرتي} عنها.',
+'{اوصفني|اوصفيني} في ٣ كلمات بس، وبعدين {اشرح|اشرحي} كل كلمة.',
+'{قول|قولي} جملة كان نفسك {تقولها|تقوليها} من زمان {ومستني|ومستنية} الوقت المناسب.',
+'{اوعدني|اوعديني} بحاجة صغيرة {هتعملها|هتعمليها} الأسبوع ده، {وقولها|وقوليها} بصوت عالي.',
+'احكيلي موقف محرج حصلك وعمرك ما {حكيته|حكيتيه} لحد.',
+'{اختار|اختاري} أغنية تبقى «أغنيتنا»، و{شغّلها|شغّليها} دلوقتي.',
+'{امسك|امسكي} إيدي و{قول|قولي} حاجة {كنت خايف تقولها|كنتي خايفة تقوليها}.',
+'{قول|قولي} «بحبك» بأغرب طريقة تيجي في بالك.',
+'{خطّطلي|خطّطيلي} خروجة كاملة في دقيقة واحدة… بكل التفاصيل.',
+'{اسألني|اسأليني} أي سؤال {عايزه|عايزاه}، وأنا لازم أجاوب بصراحة.',
+'{ارسم|ارسمي} حاجة بتمثلني على ورقة في دقيقة، و{اشرح|اشرحي} ليه.',
+'{مثّل|مثّلي} أول مرة {شفتني|شفتيني} فيها، و{قول|قولي} إيه اللي كان في دماغك ساعتها.'
+],
+m:[
+'إيه أول حاجة لفتت نظرك فيا؟',
+'لو {تقدر ترجع|تقدري ترجعي} للحظة واحدة لينا {وتعيشها|وتعيشيها} تاني، هتبقى إيه؟',
+'إيه أكتر يوم ضحكنا فيه مع بعض لحد ما تعبنا؟',
+'إيه موقف صعب عدّى علينا وطلعنا منه أقرب؟',
+'إيه أبسط حاجة عملتهالك وفرقت {معاك|معاكي} أكتر من أي هدية؟',
+'{فاكر|فاكرة} أول خناقة بينا؟ اتعلمنا منها إيه؟',
+'إيه مكان روحناه سوا بقاله مكانة خاصة عندك؟',
+'إيه أكتر حاجة اتغيرت فيك من ساعة ما {عرفتني|عرفتيني}؟',
+'{فاكر|فاكرة} أول رسالة بينا؟ {كنت حاسس|كنتي حاسة} بإيه وقتها؟',
+'إمتى {كنت محتاجني ولقيتني|كنتي محتاجاني ولقيتيني} جنبك؟',
+'إمتى {كنت محتاجني|كنتي محتاجاني} وأنا [مكنتش موجود|مكنتش موجودة]؟ {قولها|قوليها} بصراحة.',
+'إيه الذكرى اللي لما {بتفتكرها بتضحك|بتفتكريها بتضحكي} لوحدك؟',
+'إيه أصعب فترة عدّينا بيها؟ وإيه اللي خلانا نكمل؟',
+'إيه أغرب موقف حصلنا سوا ولسه بنحكيه؟',
+'إيه حاجة من طفولتك لسه مأثرة على شخصيتك النهارده؟',
+'احكيلي عن أسعد يوم في حياتك… حتى لو قبل ما نتعرف.',
+'إيه أكتر حاجة {اتعلمتها|اتعلمتيها} مني؟',
+'إمتى {حسيت|حسيتي} إني اتغيرت؟ للأحسن ولا للأوحش؟'
+],
+w:[
+'لو ده آخر يوم لينا مع بعض، هتقضيه إزاي؟',
+'{شايفنا|شايفانا} فين بعد ٥ سنين؟ احكيلي يوم عادي فيهم.',
+'لو {تقدر تمسح|تقدري تمسحي} ذكرى واحدة بينا، {هتمسح|هتمسحي} إيه؟ ولا {هتسيب|هتسيبي} كله زي ما هو؟',
+'لو حد سألك «إيه سر علاقتكم؟»، {هتقوله|هتقوليله} إيه؟',
+'لو اتعرفنا من أول وجديد، {هتعمل|هتعملي} إيه مختلف؟',
+'لو نقدر نسافر أي مكان بكرة، {هتختار|هتختاري} فين؟ وليه معايا أنا بالذات؟',
+'إيه الحلم اللي نفسك نحققه سوا؟',
+'لو بعدنا عن بعض سنة كاملة، إيه أكتر حاجة هتوحشك فيا؟',
+'لو حكايتنا فيلم، هيبقى اسمه إيه؟ ونوعه إيه؟',
+'لو {تقدر تبعت|تقدري تبعتي} جواب لنفسك قبل ما نتعرف، {هتكتبله|هتكتبيلها} إيه؟',
+'لو اتخانقنا خناقة كبيرة، إيه الحاجة اللي {عايزني|عايزاني} أفتكرها ساعتها؟',
+'إيه عادة {عايزنا|عايزانا} نبطّلها قبل السنة الجاية؟ وإيه عادة نبدأها؟',
+'لو {تقدر تقرا|تقدري تقري} أفكاري دقيقة واحدة، {هتدوّر|هتدوّري} على إيه؟',
+'إيه اللي نفسك ميتغيرش فينا أبداً، مهما الدنيا اتغيرت؟',
+'لو كتبنا ٣ قواعد لعلاقتنا، إيه هي؟',
+'لو الدنيا كلها بقت ضدي، {هتعمل|هتعملي} إيه؟',
+'إيه حاجة نفسك {تجربها|تجربيها} لأول مرة… معايا؟',
+'لو عندك أمنية واحدة لينا تتحقق النهارده، هتبقى إيه؟'
+]};
+const FU=[
+'ليه بالظبط؟ {قول|قولي} السبب الحقيقي، مش أول حاجة جت في بالك.',
+'إمتى أول مرة {حسيت|حسيتي} بكده؟',
+'احكي موقف واحد حصل فعلاً.',
+'في حاجة {مقلتهاش|مقلتيهاش} في إجابتك؟',
+'لو كنت سألتك نفس السؤال من سنة، كانت إجابتك هتبقى هي هي؟',
+'{حاسس|حاسة} بإيه {وانت بتقول|وانتي بتقولي} ده دلوقتي؟',
+'{عايزني|عايزاني} أعمل إيه بعد ما سمعت ده؟',
+'دلوقتي دور @A [يجاوب|تجاوب] على نفس السؤال.',
+'@A، الإجابة دي فاجئتك؟ [قول|قولي] بصراحة.',
+'لو {تقدر تغيّر|تقدري تغيّري} حاجة واحدة في الموضوع ده، هتبقى إيه؟',
+'إيه الحتة اللي {خايف|خايفة} أفهمها غلط في اللي {قلته|قلتيه}؟',
+'ده بيأثر علينا إزاي النهارده؟'
+];
+const PEN='رفضت الجرأة؟ يبقى @A [يسألك|تسألك] أي سؤال على [مزاجه|مزاجها]، و{لازم تجاوب|لازم تجاوبي} بصراحة.';
+const CARDS=[];
+CATS.forEach(c=>Q[c.k].forEach((t,i)=>CARDS.push({id:c.k+i,c:c.k,i,t})));
+const CM=Object.fromEntries(CATS.map(c=>[c.k,c]));
+const KEY='bwb-v1';
+const $=id=>document.getElementById(id);
+const ar=n=>Number(n).toLocaleString('ar-EG');
+const fresh=()=>({p:[{n:'',g:'m'},{n:'',g:'f'}],turn:0,cats:{f:1,h:1,d:1,m:1,w:1},seen:[],cur:null,ref:0,fu:-1,fuo:[],up:false,deep:false});
+let S=fresh(),busy=false;
+const nm=i=>(S.p[i].n||'').trim()||(i?'لاعب ٢':'لاعب ١');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function tpl(s){
+  const a=S.turn,b=1-S.turn;
+  return s.replace(/\{([^|{}]*)\|([^{}]*)\}/g,(_,m,f)=>S.p[b].g==='f'?f:m)
+          .replace(/\[([^|\[\]]*)\|([^\[\]]*)\]/g,(_,m,f)=>S.p[a].g==='f'?f:m)
+          .replace(/@A/g,nm(a)).replace(/@B/g,nm(b));
+}
+const card=()=>CARDS.find(c=>c.id===S.cur)||null;
+const pool=()=>CARDS.filter(c=>S.cats[c.c]&&!S.seen.includes(c.id));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- drawings ---------- */
+const rng=seed=>{let s=(seed*7919)%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647};
+const STAR='<path id="st" d="M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z"/>';
+function sparks(r,n,col,maxY){let o='',k=0;for(let i=0;i<n&&k<400;k++){const x=12+r()*276,y=10+r()*(maxY-10);if(Math.hypot(x-150,y-95)<78)continue;const sc=.5+r()*.8;o+=`<use href="#st" x="0" y="0" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(2)})" fill="${col}" opacity="${(.55+r()*.45).toFixed(2)}"/>`;i++}return o}
+const SV=(inner,defs='')=>`<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${STAR}${defs}</defs>${inner}</svg>`;
+const HEART='M150 148C112 122 92 100 92 78C92 60 106 48 122 48C135 48 145 56 150 67C155 56 165 48 178 48C194 48 208 60 208 78C208 100 188 122 150 148Z';
+const FLAME='M150 24C160 56 194 72 194 114C194 142 174 158 150 158C126 158 106 142 106 114C106 90 120 80 125 60C133 74 137 82 141 86C146 64 143 46 150 24Z';
+function pol(x,y,rot,sky,sun,tape){return `<g transform="rotate(${rot} ${x+43} ${y+50})"><rect x="${x+5}" y="${y+7}" width="86" height="100" rx="3" fill="#053a33" opacity=".35"/><rect x="${x}" y="${y}" width="86" height="100" rx="3" fill="#fdfaf3"/><rect x="${x+7}" y="${y+7}" width="72" height="66" fill="${sky}"/><circle cx="${x+56}" cy="${y+26}" r="9" fill="${sun}"/><path d="M${x+7} ${y+60}Q${x+28} ${y+40} ${x+46} ${y+54}T${x+79} ${y+48}V${y+73}H${x+7}Z" fill="#2a8a7e"/><path d="M${x+7} ${y+73}V${y+64}Q${x+40} ${y+56} ${x+79} ${y+66}V${y+73}Z" fill="#1d6b62"/>${tape?`<rect x="${x+28}" y="${y-7}" width="30" height="13" fill="#fff" opacity=".55" transform="rotate(-6 ${x+43} ${y})"/>`:''}</g>`}
+const ART={
+f:r=>SV(`<rect width="300" height="190" fill="url(#gf)"/>${sparks(r,13,'#ffe3e9',140)}
+<circle cx="150" cy="96" r="72" fill="#fff" opacity=".12"/><circle cx="150" cy="96" r="54" fill="#fff" opacity=".12"/>
+<path d="M0 160Q80 138 160 156T300 150V190H0Z" fill="#c63a5a"/><path d="M0 178Q90 162 180 176T300 172V190H0Z" fill="#a8284a"/>
+<ellipse cx="150" cy="160" rx="38" ry="5" fill="#7d1832" opacity=".4"/>
+<path d="${HEART}" fill="#fff4f1"/><g clip-path="url(#hc)"><rect x="150" y="40" width="70" height="120" fill="#f5c4cf"/></g>
+<path d="M108 66C112 58 120 55 127 57" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+`<radialGradient id="gf" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#ff9aac"/><stop offset="1" stop-color="#d9435f"/></radialGradient><clipPath id="hc"><path d="${HEART}"/></clipPath>`),
+h:r=>SV(`<rect width="300" height="190" fill="url(#gh)"/>${sparks(r,10,'#d9e9ff',150)}
+<circle cx="150" cy="92" r="66" fill="#2353a3"/><path d="M150 26A66 66 0 0 1 150 158Z" fill="#1c468f"/>
+<circle cx="150" cy="92" r="66" fill="none" stroke="#86b6f4" stroke-width="3"/><circle cx="150" cy="92" r="52" fill="none" stroke="#a9cbf8" stroke-opacity=".35" stroke-width="1.5"/>
+${[45,135,225,315].map(a=>`<circle cx="${(150+59*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(92+59*Math.sin(a*Math.PI/180)).toFixed(1)}" r="3" fill="#86b6f4"/>`).join('')}
+<path d="M135 124H165L238 190H62Z" fill="#ffe9a8" opacity=".26"/>
+<circle cx="150" cy="80" r="30" fill="#ffe9a8" opacity=".22"/><circle cx="150" cy="80" r="15" fill="#ffeab0"/><path d="M142 88H158L165 124H135Z" fill="#ffeab0"/>
+${[0,1,2,3,4,5].map(i=>`<circle cx="${(120+r()*60).toFixed(1)}" cy="${(135+r()*45).toFixed(1)}" r="${(1+r()*1.4).toFixed(1)}" fill="#fff6d6" opacity=".8"/>`).join('')}`,
+`<linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f93ea"/><stop offset="1" stop-color="#2a5fb8"/></linearGradient>`),
+d:r=>SV(`<rect width="300" height="190" fill="url(#gd)"/>${sparks(r,9,'#ffe7b8',120)}
+<circle cx="150" cy="104" r="80" fill="#fff" opacity=".1"/><circle cx="150" cy="110" r="56" fill="#ffd36e" opacity=".18"/>
+<path d="M0 166Q150 148 300 166V190H0Z" fill="#a9301b"/>
+<rect x="106" y="148" width="88" height="15" rx="7.5" fill="#5c2416" transform="rotate(-11 150 156)"/><rect x="106" y="148" width="88" height="15" rx="7.5" fill="#742e1c" transform="rotate(11 150 156)"/>
+<path d="${FLAME}" fill="#ffb02e"/><path d="${FLAME}" fill="#ffd75e" transform="translate(150 158) scale(.7) translate(-150 -158)"/><path d="${FLAME}" fill="#fff3c2" transform="translate(150 158) scale(.42) translate(-150 -158)"/>
+${[0,1,2,3,4,5,6].map(i=>`<circle cx="${(110+r()*80).toFixed(1)}" cy="${(14+r()*40).toFixed(1)}" r="${(1.2+r()*1.8).toFixed(1)}" fill="#ffe08a"/>`).join('')}`,
+`<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8549"/><stop offset="1" stop-color="#dc4022"/></linearGradient>`),
+m:r=>SV(`<rect width="300" height="190" fill="url(#gm)"/>${sparks(r,8,'#d8fff7',150)}
+${pol(38,40,-14,'#ffd2a8','#fff3d6',0)}${pol(176,38,11,'#c9e6ff','#ffffff',0)}${pol(107,58,-3,'#ffc3cf','#fff6c9',1)}`,
+`<linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34b5a6"/><stop offset="1" stop-color="#1b7a70"/></linearGradient>`),
+w:r=>SV(`<rect width="300" height="190" fill="url(#gw)"/>
+${Array.from({length:32},()=>`<circle cx="${(r()*300).toFixed(1)}" cy="${(r()*118).toFixed(1)}" r="${(.6+r()*1.5).toFixed(1)}" fill="#fff" opacity="${(.45+r()*.55).toFixed(2)}"/>`).join('')}
+<circle cx="214" cy="56" r="42" fill="#fff1c1" opacity=".1"/><circle cx="214" cy="56" r="27" fill="#fff1c1" mask="url(#mn)"/>
+<path d="M0 128Q70 98 140 120T300 108V190H0Z" fill="#7362d4" opacity=".75"/>
+<path d="M0 150Q90 124 180 146T300 138V190H0Z" fill="#3d2f92"/>
+<path d="M0 172Q60 150 120 158Q170 165 210 176Q260 186 300 178V190H0Z" fill="#1f1856"/>
+<circle cx="102" cy="142" r="5.5" fill="#120d34"/><path d="M95 158Q95 147 102 147Q109 147 109 158Z" fill="#120d34"/>
+<circle cx="116" cy="144" r="5" fill="#120d34"/><path d="M110 159Q110 149 116 149Q122 149 122 159Z" fill="#120d34"/>`,
+`<linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d4abd"/><stop offset="1" stop-color="#2b2170"/></linearGradient><mask id="mn"><rect width="300" height="190" fill="#fff"/><circle cx="226" cy="47" r="23" fill="#000"/></mask>`),
+e:r=>SV(`<rect width="300" height="190" fill="#8f2648"/>${sparks(r,16,'#ffe3e9',150)}
+${CATS.map((c,i)=>`<path d="M${62+i*13} 176A${88-i*13} ${88-i*13} 0 0 1 ${238-i*13} 176" fill="none" stroke="${c.c}" stroke-width="12"/>`).join('')}
+<path d="M0 176H300V190H0Z" fill="#6e1a38"/>`)
+};
+
+/* ---------- render ---------- */
+const cardEl=$('card');
+function renderFront(){
+  const c=card();let cat,text,label,no='',seed=1;
+  if(S.cur==='END'){cat={k:'e',c:'#c94a68'};label='خلصتوا الكروت';text=`عدّيتوا على ${ar(S.seen.length)} كارت سوا. نخلطهم ونبدأ من الأول؟`;seed=99}
+  else if(S.cur==='PEN'){cat=CM.d;label='عقاب';text=tpl(PEN);seed=77}
+  else{cat=CM[c.c];label=S.ref?'رفضت؟ يبقى جرأة':cat.n;text=tpl(c.t);no=ar(c.i+1);seed=c.i+3}
+  $('front').style.setProperty('--c',cat.c);
+  $('art').innerHTML=ART[cat.k](rng(seed));
+  $('no').textContent=no;$('no').hidden=!no;
+  $('tag').textContent=label;
+  const q=$('q');q.textContent=text;q.className='q'+(text.length>95?' xl':text.length>60?' l':'');
+  if(S.deep&&S.fu>=0){$('fut').textContent=tpl(FU[S.fuo[S.fu]]);$('fu').hidden=false}else $('fu').hidden=true;
+  cardEl.classList.toggle('deep',!!S.deep);
+}
+function renderTurn(){
+  const a=S.turn,b=1-a,t=$('turn');t.textContent='';
+  const add=(s,strong)=>{const e=document.createElement(strong?'strong':'span');e.textContent=s;t.appendChild(e)};
+  add('دور ');add(nm(a),1);add('، '+(S.p[a].g==='f'?'اسألي':'اسأل')+' ');add(nm(b),1);
+  $('pnames').textContent=nm(0)+' و '+nm(1);
+}
+function renderChips(){
+  $('cats').innerHTML=CATS.map(c=>{const left=CARDS.filter(x=>x.c===c.k&&!S.seen.includes(x.id)).length;return `<button type="button" class="chip" style="--c:${c.c}" data-k="${c.k}" aria-pressed="${S.cats[c.k]?'true':'false'}"><i></i>${c.n} <b>${ar(left)}</b></button>`}).join('');
+}
+function renderCtrl(){
+  const c=card();let h;
+  if(!S.up)h='<button class="btn main" data-act="draw" type="button">اسحب كارت</button>';
+  else if(S.cur==='END')h='<button class="btn main" data-act="again" type="button">نخلط ونبدأ تاني</button>';
+  else if(S.cur==='PEN')h='<button class="btn main" data-act="next" type="button">اللي بعده ←</button>';
+  else if(c&&c.c==='d')h='<button class="btn" data-act="refuse" type="button">مش هعمل</button><button class="btn main" data-act="next" type="button">اللي بعده ←</button>';
+  else h='<button class="btn" data-act="refuse" type="button">مش هجاوب</button><button class="btn" data-act="deep" type="button">عمّق</button><button class="btn main" data-act="next" type="button">اللي بعده ←</button>';
+  $('ctrl').innerHTML=h;
+  const total=CARDS.filter(x=>S.cats[x.c]).length;
+  $('left').textContent=`فاضل ${ar(pool().length)} كارت من ${ar(total)}`;
+  cardEl.setAttribute('aria-label',S.up?$('q').textContent:'اسحب كارت');
+}
+function renderAll(){renderTurn();if(S.cur)renderFront();renderChips();renderCtrl();save()}
+
+/* ---------- actions ---------- */
+function pick(){
+  const p=pool();
+  if(!p.length){S.cur='END'}else{const c=p[Math.floor(Math.random()*p.length)];S.cur=c.id;S.seen.push(c.id)}
+  S.ref=0;S.fu=-1;S.deep=false;
+}
+function flip(up){S.up=up;cardEl.classList.toggle('up',up)}
+function swapCard(change){busy=true;flip(false);setTimeout(()=>{change();renderFront();renderTurn();requestAnimationFrame(()=>requestAnimationFrame(()=>{flip(true);busy=false;renderAll()}))},460)}
+function act(a){
+  if(busy)return;
+  if(a==='draw'){pick();renderFront();requestAnimationFrame(()=>{flip(true);renderAll()});return}
+  if(a==='next'){busy=true;flip(false);renderCtrl();setTimeout(()=>{S.turn^=1;busy=false;renderAll()},460);return}
+  if(a==='again'){S.seen=S.seen.filter(id=>!S.cats[id[0]]);swapCard(pick);return}
+  if(a==='refuse'){
+    const c=card();
+    swapCard(()=>{
+      if(!c||c.c==='d'){S.cur='PEN';S.ref=0}
+      else{let ds=CARDS.filter(x=>x.c==='d'&&!S.seen.includes(x.id));if(!ds.length)ds=CARDS.filter(x=>x.c==='d');const x=ds[Math.floor(Math.random()*ds.length)];S.cur=x.id;if(!S.seen.includes(x.id))S.seen.push(x.id);S.ref=1}
+      S.fu=-1;S.deep=false;
+    });return}
+  if(a==='deep'){
+    if(!S.fuo.length||S.fu>=S.fuo.length-1){S.fuo=shuffle(FU.map((_,i)=>i));S.fu=-1}
+    S.fu++;S.deep=true;renderFront();save();return}
+}
+$('ctrl').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act)});
+cardEl.addEventListener('click',()=>{if(!S.up)act('draw')});
+cardEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!S.up){e.preventDefault();act('draw')}});
+$('cats').addEventListener('click',e=>{
+  const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
+  if(S.cats[k]&&Object.values(S.cats).filter(Boolean).length===1)return;
+  S.cats[k]=S.cats[k]?0:1;renderChips();renderCtrl();save();
+});
+
+/* ---------- sheet ---------- */
+const sheet=$('sheet');
+function segs(){document.querySelectorAll('.seg').forEach(s=>{const p=+s.dataset.p;s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.p[p].g===b.dataset.g?'true':'false'))})}
+function openSheet(focusRules){$('p0n').value=S.p[0].n;$('p1n').value=S.p[1].n;segs();sheet.classList.add('open');if(focusRules)$('okBtn').focus();else $('p0n').focus()}
+function closeSheet(){sheet.classList.remove('open');renderAll()}
+$('playersBtn').addEventListener('click',()=>openSheet(0));
+$('rulesBtn').addEventListener('click',()=>openSheet(1));
+$('okBtn').addEventListener('click',closeSheet);
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
+['p0n','p1n'].forEach((id,i)=>$(id).addEventListener('input',e=>{S.p[i].n=e.target.value;renderTurn();save()}));
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.p[+s.dataset.p].g=b.dataset.g;segs();save()}));
+$('resetBtn').addEventListener('click',()=>{S.seen=[];S.cur=null;S.turn=0;S.deep=false;flip(false);closeSheet()});
+
+/* ---------- start ---------- */
+function start(d){
+  let saved=d&&d.p?d:null;
+  if(!saved){try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){saved=null}}
+  if(saved&&Array.isArray(saved.p)&&saved.cats)S=Object.assign(fresh(),saved);
+  if(!S.cur){pick();S.up=true}
+  cardEl.classList.add('still');cardEl.classList.toggle('up',!!S.up);
+  renderAll();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>cardEl.classList.remove('still')));
+}
+start({});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
